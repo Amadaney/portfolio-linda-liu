@@ -1,0 +1,34 @@
+# --- Salida de build y archivos generados (se recrean solos, no se versionan) ---
+dist/
+.astro/
+.netlify/
+
+# --- Dependencias (se instalan con `npm install`) ---
+node_modules/
+
+# --- Logs ---
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# --- Secretos: NUNCA al repo ---
+# Hoy el sitio no usa ninguna variable secreta, pero dejamos esto desde el
+# primer commit para que un .env creado "por si acaso" nunca se suba.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*service-account*.json
+*credentials*.json
+
+# --- Sistema operativo / editores ---
+.DS_Store
+.idea/
+*.swp
+
+# --- Archivos de trabajo locales ---
+# Originales pesados de arte, fotos y sprites (.psd, .aseprite, .kra).
+# Al repo solo van las versiones exportadas y optimizadas.
+_originales/
