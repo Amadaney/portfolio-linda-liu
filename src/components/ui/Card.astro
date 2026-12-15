@@ -1,0 +1,23 @@
+---
+/* Tarjeta base. Si es interactiva (abre un modal en la Fase 2), el borde
+   se ilumina al pasar el mouse o al recibir foco. */
+interface Props { interactive?: boolean }
+const { interactive = false } = Astro.props;
+---
+<article class:list={["card", { interactive }]}><slot /></article>
+
+<style>
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    transition: transform var(--dur-base) var(--ease-out), border-color var(--dur-base) ease;
+  }
+  .interactive:hover,
+  .interactive:focus-within {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+  }
+</style>

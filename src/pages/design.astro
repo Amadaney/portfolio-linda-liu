@@ -1,0 +1,120 @@
+---
+/*
+ * Muestrario del sistema de diseño (Fase 1). Sirve para ver tokens y
+ * componentes en los dos temas antes de armar la landing. noindex: no
+ * aparece en Google.
+ */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ThemeToggle from "../components/ui/ThemeToggle.astro";
+import Button from "../components/ui/Button.astro";
+import Tag from "../components/ui/Tag.astro";
+import Card from "../components/ui/Card.astro";
+
+const colores = ["bg", "surface", "surface-2", "line", "text", "muted", "accent", "accent-soft", "glow"];
+---
+<BaseLayout title="Design system · Linda Liu" description="Design tokens and components." noindex>
+  <header class="sky">
+    <span class="star" style="top:18%;left:12%"></span>
+    <span class="star" style="top:30%;left:48%"></span>
+    <span class="star" style="top:12%;left:72%"></span>
+    <span class="star" style="top:44%;left:88%"></span>
+    <div class="container sky-inner">
+      <div class="sky-top">
+        <span class="pixel-label">Design system · Fase 1</span>
+        <ThemeToggle />
+      </div>
+      <span class="celestial" aria-hidden="true"></span>
+      <h1 data-reveal>Two skies, <em>one</em> portfolio.</h1>
+      <p class="lead" data-reveal>Sun mode is the illustrated sunset. Moon mode is the lavender night. Toggle above to compare.</p>
+    </div>
+    <svg class="clouds" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C120 25 200 100 320 62 S520 15 640 62 S860 110 980 55 S1220 25 1320 62 S1440 55 1440 55 V120 H0Z" /></svg>
+  </header>
+
+  <main id="main" class="container stack">
+    <section>
+      <h2>Color</h2>
+      <ul class="swatches">
+        {colores.map((c) => (
+          <li><span class="chip" style={`background: var(--${c})`}></span><code>--{c}</code></li>
+        ))}
+      </ul>
+    </section>
+
+    <section>
+      <h2>Type</h2>
+      <p class="pixel-label" style="color: var(--accent)">Web developer · Ecuador</p>
+      <p class="display">Websites that make small businesses <em>look big.</em></p>
+      <p>Body text uses the system font: fast, readable and never downloaded. <span style="color: var(--muted)">Muted text is for secondary details.</span> <a href="#">This is a link.</a></p>
+    </section>
+
+    <section>
+      <h2>Buttons &amp; tags</h2>
+      <div class="row">
+        <Button href="#">See projects</Button>
+        <Button href="#" variant="ghost">Download CV</Button>
+        <Tag>Live</Tag>
+        <Tag>In progress</Tag>
+        <Tag tone="neutral">Thesis</Tag>
+      </div>
+    </section>
+
+    <section>
+      <h2>Cards</h2>
+      <div class="cards">
+        {[
+          ["Coyote Bohemio", "Bilingual menu and admin panel for a restaurant in New York.", "Live"],
+          ["Nail Studio", "Online booking for a nail salon in the US.", "In progress"],
+          ["EmocionaU", "AI chat platform for student emotional support.", "Thesis"],
+        ].map(([title, text, tag], i) => (
+          <div data-reveal style={`transition-delay: ${i * 80}ms`}>
+            <Card interactive>
+              <div class="thumb" aria-hidden="true"></div>
+              <div class="card-body">
+                <h3>{title}</h3>
+                <p>{text}</p>
+                <Tag>{tag}</Tag>
+              </div>
+            </Card>
+          </div>
+        ))}
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .sky {
+    position: relative;
+    overflow: hidden;
+    background: var(--sky);
+    color: var(--sky-text);
+    padding: var(--space-6) 0 var(--space-10);
+  }
+  .sky-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-8); }
+  .sky-inner { position: relative; }
+  .star { position: absolute; width: 3px; height: 3px; background: #fff; opacity: 0.7; }
+  .celestial {
+    position: absolute; right: 6%; top: 70px;
+    width: clamp(80px, 12vw, 130px); aspect-ratio: 1; border-radius: 50%;
+    background: var(--celestial); box-shadow: var(--celestial-glow);
+  }
+  h1 { font-size: var(--text-hero); font-weight: 400; max-width: 14ch; }
+  h1 em, .display em { font-style: italic; font-weight: 600; color: var(--glow); }
+  .lead { margin-top: var(--space-4); font-size: var(--text-lg); color: var(--sky-muted); max-width: 40ch; }
+  .clouds { position: absolute; bottom: -1px; left: 0; width: 100%; height: 90px; fill: var(--bg); }
+  :global([data-theme="dark"]) .clouds { display: none; }
+
+  .stack { display: grid; gap: var(--space-8); padding-block: var(--space-8) var(--space-10); }
+  h2 { font-size: var(--text-2xl); margin-bottom: var(--space-5); }
+  .swatches { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--space-4); }
+  .swatches li { display: grid; gap: var(--space-2); font-size: var(--text-sm); color: var(--muted); }
+  .chip { height: 56px; border-radius: var(--radius-md); border: 1px solid var(--line); }
+  .display { font-family: var(--font-display); font-size: var(--text-2xl); line-height: 1.1; margin: var(--space-3) 0 var(--space-4); }
+  .display em { color: var(--accent); }
+  .row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-5); }
+  .thumb { aspect-ratio: 16 / 10; background: linear-gradient(135deg, var(--surface-2), var(--accent-soft)); }
+  .card-body { padding: var(--space-5); display: grid; gap: var(--space-2); justify-items: start; }
+  .card-body h3 { font-size: var(--text-xl); }
+  .card-body p { color: var(--muted); }
+</style>

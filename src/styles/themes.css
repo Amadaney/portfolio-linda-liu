@@ -1,0 +1,52 @@
+/*
+ * Temas: ☀️ Atardecer (claro) y 🌙 Noche lavanda (oscuro).
+ * El tema activo se guarda en <html data-theme="light|dark">. Lo pone un
+ * script mínimo en el <head> ANTES de pintar, así no hay parpadeo.
+ * Los valores están explicados y verificados en DESIGN.md y scripts/contraste.mjs.
+ */
+
+/* ☀️ Atardecer: también es el valor por defecto si el script no corre */
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #FBF7F4;
+  --surface: #FFFFFF;
+  --surface-2: #F4EEF6;
+  --line: #E8DFEA;
+  --text: #2B2238;
+  --muted: #6E647C;
+  --accent: #6A4FC7;
+  --on-accent: #FFFFFF;
+  --accent-soft: #F1ECFB;
+  --glow: #FFE2C8;
+  --shadow-card: 0 10px 30px -18px rgb(43 34 56 / 0.35);
+
+  /* Cielo del héroe: texto claro encima */
+  --sky: linear-gradient(180deg, #2B2440 0%, #5A3F7A 45%, #B9718C 80%, #E8B49A 100%);
+  --sky-text: #FFFFFF;
+  --sky-muted: #F3E9F5;
+  --celestial: radial-gradient(circle at 35% 35%, #FFF3E2, #F5C9A8 70%);
+  --celestial-glow: 0 0 80px rgb(255 226 200 / 0.55);
+}
+
+/* 🌙 Noche lavanda */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #17171D;
+  --surface: #24232D;
+  --surface-2: #2C2A38;
+  --line: #34323F;
+  --text: #F0EFF4;
+  --muted: #A9A6B8;
+  --accent: #A995F5;
+  --on-accent: #17171D;
+  --accent-soft: #E6DDFB;
+  --glow: #E6DDFB;
+  --shadow-card: none;
+
+  --sky: radial-gradient(120% 90% at 70% 0%, #3B2F6B 0%, #17171D 60%);
+  --sky-text: #F0EFF4;
+  --sky-muted: #C9C6D6;
+  --celestial: radial-gradient(circle at 65% 35%, #F7F3FF, #CFC4F5 60%, #A995F5 100%);
+  --celestial-glow: 0 0 70px rgb(169 149 245 / 0.45);
+}
