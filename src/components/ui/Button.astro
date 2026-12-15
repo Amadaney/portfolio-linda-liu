@@ -1,0 +1,40 @@
+---
+/*
+ * Botón/enlace con 2 variantes. Si recibe href es un <a> (navega);
+ * si no, es un <button> (hace una acción). Usar la etiqueta correcta
+ * importa para la accesibilidad y el teclado.
+ */
+interface Props {
+  href?: string;
+  variant?: "primary" | "ghost";
+  external?: boolean;
+  download?: boolean;
+}
+const { href, variant = "primary", external = false, download = false } = Astro.props;
+const rel = external ? "noopener noreferrer" : undefined;
+const target = external ? "_blank" : undefined;
+---
+{href ? (
+  <a class:list={["btn", variant]} href={href} rel={rel} target={target} download={download || undefined}><slot /></a>
+) : (
+  <button type="button" class:list={["btn", variant]}><slot /></button>
+)}
+
+<style>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 0.85rem 1.5rem;
+    border-radius: var(--radius-pill);
+    font: 600 var(--text-base) / 1 var(--font-body);
+    text-decoration: none;
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    transition: transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast) ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(0) scale(0.98); }
+  .primary { background: var(--accent); color: var(--on-accent); }
+  .ghost { background: transparent; color: var(--text); border-color: var(--line); }
+</style>

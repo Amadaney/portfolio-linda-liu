@@ -32,3 +32,7 @@ pnpm-debug.log*
 # Originales pesados de arte, fotos y sprites (.psd, .aseprite, .kra).
 # Al repo solo van las versiones exportadas y optimizadas.
 _originales/
+
+# --- Local de Claude y bocetos con la foto provisional (no van al repo público) ---
+.claude/
+propuestas-diseno/

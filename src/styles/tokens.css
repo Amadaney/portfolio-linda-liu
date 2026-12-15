@@ -1,0 +1,51 @@
+/*
+ * Tokens: las decisiones de diseño que NO cambian con el tema
+ * (espacios, radios, tipografía, tiempos). Los colores viven en themes.css.
+ * Usar siempre tokens en vez de números sueltos hace que el sitio se vea
+ * coherente y que cambiar algo (por ejemplo, el radio) sea editar una línea.
+ */
+:root {
+  /* Espaciado en escala de 4 px */
+  --space-1: 0.25rem;  /* 4 */
+  --space-2: 0.5rem;   /* 8 */
+  --space-3: 0.75rem;  /* 12 */
+  --space-4: 1rem;     /* 16 */
+  --space-5: 1.5rem;   /* 24 */
+  --space-6: 2rem;     /* 32 */
+  --space-7: 3rem;     /* 48 */
+  --space-8: 4rem;     /* 64 */
+  --space-9: 6rem;     /* 96 */
+  --space-10: 8rem;    /* 128 */
+
+  --gutter: 1.5rem;
+  --content-max: 1120px;
+
+  /* Radios */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  /* Tipografía: solo 2 familias descargadas + la del sistema para el texto */
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-pixel: "Pixelify Sans", ui-monospace, monospace;
+
+  /* Escala tipográfica fluida: crece con la pantalla sin media queries */
+  --text-sm: 0.875rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.1875rem;
+  --text-xl: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  --text-2xl: clamp(2rem, 1.5rem + 2vw, 2.5rem);
+  --text-hero: clamp(2.75rem, 1.6rem + 4.6vw, 4.75rem);
+
+  /* Movimiento */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur-base: 300ms;
+  --dur-slow: 600ms;
+}
+
+@media (max-width: 640px) {
+  :root { --gutter: 1rem; }
+}

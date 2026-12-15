@@ -1,0 +1,19 @@
+---
+/* Chip de estado ("Live", "In progress", "Thesis"). Usa la fuente pixel: es
+   uno de los pocos lugares donde está permitida (texto corto). */
+interface Props { tone?: "accent" | "neutral" }
+const { tone = "accent" } = Astro.props;
+---
+<span class:list={["tag", "pixel-label", tone]}><slot /></span>
+
+<style>
+  .tag {
+    display: inline-block;
+    padding: 0.3rem 0.65rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.75rem;
+    line-height: 1;
+  }
+  .accent { background: var(--surface-2); color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); }
+  .neutral { background: var(--surface-2); color: var(--muted); border: 1px solid var(--line); }
+</style>

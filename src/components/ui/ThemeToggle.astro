@@ -1,0 +1,66 @@
+---
+/*
+ * Botón sol/luna. Cambia el tema y avisa al resto de la página con el evento
+ * "themechange" (los gatitos lo escucharán en la Fase 3: sol = juegan,
+ * luna = duermen). Son dos botones con aria-pressed para que un lector de
+ * pantalla diga cuál está activo.
+ */
+interface Props { lang?: "en" | "es" }
+const { lang = "en" } = Astro.props;
+const t = lang === "es"
+  ? { group: "Tema", light: "Atardecer (claro)", dark: "Noche (oscuro)" }
+  : { group: "Theme", light: "Sunset (light)", dark: "Night (dark)" };
+---
+<div class="toggle" role="group" aria-label={t.group}>
+  <button type="button" data-theme-set="light" aria-pressed="false">
+    <span aria-hidden="true">☀︎</span><span class="sr-only">{t.light}</span>
+  </button>
+  <button type="button" data-theme-set="dark" aria-pressed="false">
+    <span aria-hidden="true">☾</span><span class="sr-only">{t.dark}</span>
+  </button>
+</div>
+
+<style>
+  .toggle {
+    display: inline-flex;
+    gap: 2px;
+    padding: 4px;
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--surface) 70%, transparent);
+    border: 1px solid var(--line);
+    backdrop-filter: blur(8px);
+  }
+  button {
+    width: 38px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--muted);
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease, transform var(--dur-fast) ease;
+  }
+  button:hover { color: var(--text); }
+  button:active { transform: scale(0.92); }
+  button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+</style>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-theme-set]");
+
+  function apply(theme: string, save: boolean) {
+    document.documentElement.dataset.theme = theme;
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.themeSet === theme)));
+    if (save) {
+      try { localStorage.setItem("theme", theme); } catch {}
+    }
+    document.dispatchEvent(new CustomEvent("themechange", { detail: { theme } }));
+  }
+
+  // Estado inicial: el que dejó el script anti-parpadeo del <head>.
+  apply(document.documentElement.dataset.theme ?? "light", false);
+  buttons.forEach((b) => b.addEventListener("click", () => apply(b.dataset.themeSet!, true)));
+</script>

@@ -1,0 +1,28 @@
+/*
+ * Movimiento: solo transform y opacity (son baratas para el navegador:
+ * no obligan a recalcular el diseño de la página).
+ * Un elemento con [data-reveal] entra suave cuando aparece en pantalla;
+ * el JS que agrega .is-visible está en src/lib/reveal.js.
+ */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
+}
+[data-reveal="left"]  { transform: translateX(-24px); }
+[data-reveal="right"] { transform: translateX(24px); }
+[data-reveal].is-visible { opacity: 1; transform: none; }
+
+/* Si no hay JS, todo se ve igual (nunca esconder contenido sin JS) */
+.no-js [data-reveal] { opacity: 1; transform: none; }
+
+/* Respeto a quien pidió menos movimiento: nada se desplaza */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  [data-reveal] { opacity: 1; transform: none; }
+}
