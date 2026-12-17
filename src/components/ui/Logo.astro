@@ -1,0 +1,23 @@
+---
+/*
+ * Logo de Linda: flor de loto con una estrella fugaz.
+ * Un solo color (currentColor), así funciona sobre el cielo, en sol y en luna.
+ * La estrella usa --logo-star si existe (dorado del atardecer), si no el mismo color.
+ */
+interface Props { size?: number; class?: string }
+const { size = 28, class: className } = Astro.props;
+---
+<svg class:list={["logo", className]} width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+  <g fill="currentColor">
+    <path opacity="0.45" d="M16 23C10 24 5 22.3 3 18.8c4.2-1 9 .6 13 4.2z" />
+    <path opacity="0.45" d="M16 23c6 1 11-.7 13-4.2-4.2-1-9 .6-13 4.2z" />
+    <path opacity="0.72" d="M16 23c-5-1-8.6-5-9.2-10.2 4.4.9 7.8 4.6 9.2 10.2z" />
+    <path opacity="0.72" d="M16 23c5-1 8.6-5 9.2-10.2-4.4.9-7.8 4.6-9.2 10.2z" />
+    <path d="M16 7c3.4 4.3 3.9 10.4 0 16-3.9-5.6-3.4-11.7 0-16z" />
+    <path opacity="0.5" d="M9 26.6h14a.9.9 0 010 1.8H9a.9.9 0 010-1.8z" />
+  </g>
+  <g fill="var(--logo-star, currentColor)">
+    <path d="M25.5 1.6l.75 2.15 2.15.75-2.15.75-.75 2.15-.75-2.15-2.15-.75 2.15-.75z" />
+    <path opacity="0.55" d="M20.6 8.3l2.9-2.2.4.5-2.9 2.2z" />
+  </g>
+</svg>

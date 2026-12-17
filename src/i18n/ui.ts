@@ -44,6 +44,7 @@ export const ui = {
     "projects.stack": "Stack",
     "projects.visit": "Visit site",
     "projects.repo": "See the code",
+    "projects.paper": "Read the thesis",
     "projects.noDemo": "No public demo",
     "projects.counter": "of",
 
@@ -81,6 +82,7 @@ export const ui = {
     "contact.title.em": "look big?",
     "contact.lead": "Tell me what you sell and who buys it. I reply within a day, in English or Spanish.",
     "contact.email": "Email me",
+    "contact.whatsapp": "WhatsApp me",
     "contact.copy": "Copy email",
     "contact.copied": "Copied!",
 
@@ -125,6 +127,7 @@ export const ui = {
     "projects.stack": "Tecnologías",
     "projects.visit": "Visitar sitio",
     "projects.repo": "Ver el código",
+    "projects.paper": "Leer la tesis",
     "projects.noDemo": "Sin demo pública",
     "projects.counter": "de",
 
@@ -162,6 +165,7 @@ export const ui = {
     "contact.title.em": "en grande?",
     "contact.lead": "Cuéntame qué vendes y a quién. Respondo en menos de un día, en español o inglés.",
     "contact.email": "Escríbeme",
+    "contact.whatsapp": "Escríbeme por WhatsApp",
     "contact.copy": "Copiar correo",
     "contact.copied": "¡Copiado!",
 

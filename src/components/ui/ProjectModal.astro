@@ -57,7 +57,12 @@ const id = `project-${p.slug}`;
             {t("projects.repo")} <span aria-hidden="true">↗</span><span class="sr-only"> {t("external")}</span>
           </a>
         )}
-        {!p.site && !p.repo && <span class="no-demo">{t("projects.noDemo")}</span>}
+        {p.paper && (
+          <a class="btn-link ghost" href={p.paper} target="_blank" rel="noopener noreferrer">
+            {t("projects.paper")} <span aria-hidden="true">↗</span><span class="sr-only"> {t("external")}</span>
+          </a>
+        )}
+        {!p.site && !p.repo && !p.paper && <span class="no-demo">{t("projects.noDemo")}</span>}
       </div>
     </div>
   </div>
@@ -65,6 +70,8 @@ const id = `project-${p.slug}`;
 
 <style>
   .modal {
+    /* El reset global (* { margin: 0 }) le quita al <dialog> su centrado nativo. */
+    margin: auto;
     width: min(100% - 2 * var(--gutter), 760px);
     max-height: min(92dvh, 900px);
     padding: 0;

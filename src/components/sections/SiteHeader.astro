@@ -5,6 +5,7 @@
  * (clase .is-scrolled, la pone el script de abajo).
  */
 import ThemeToggle from "../ui/ThemeToggle.astro";
+import Logo from "../ui/Logo.astro";
 import { useTranslations, homePath, type Lang } from "../../i18n/ui";
 
 interface Props { lang: Lang; showArt: boolean }
@@ -22,7 +23,7 @@ const links = [
 ---
 <header class="site-header" data-header>
   <div class="container bar">
-    <a class="brand" href={homePath(lang)}>Linda Liu</a>
+    <a class="brand" href={homePath(lang)}><Logo size={30} />Linda Liu</a>
     <nav aria-label={t("nav.label")}>
       <ul>
         {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
@@ -67,6 +68,9 @@ const links = [
     color: inherit;
     text-decoration: none;
     margin-right: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
   }
   nav ul { list-style: none; padding: 0; display: flex; gap: var(--space-1); }
   nav a, .lang {

@@ -1,18 +1,33 @@
 {
   "name": "Linda Liu",
   "fullName": "Linda Amadaney Liu Pin",
-  "jobTitle": { "en": "Web developer", "es": "Desarrolladora web" },
+  "jobTitle": {
+    "en": "Web developer",
+    "es": "Desarrolladora web"
+  },
   "email": "linliu.dev@gmail.com",
   "linkedin": "https://www.linkedin.com/in/linda-liu-pin-b01486410",
   "github": "https://github.com/Amadaney",
   "cv": "/cv/linda-liu-cv.pdf",
-  "location": { "city": "Jipijapa", "region": "Manabí", "country": "Ecuador" },
+  "location": {
+    "city": "Jipijapa",
+    "region": "Manabí",
+    "country": "Ecuador"
+  },
   "photo": {
     "_comment": "Para cambiar la foto: npm run foto -- ruta/a/foto.png (crea los 3 tamaños con estos mismos nombres).",
     "base": "/images/linda",
-    "widths": [360, 540, 720],
+    "widths": [
+      360,
+      540,
+      720
+    ],
     "width": 720,
     "height": 960
   },
-  "showPrices": true
+  "showPrices": true,
+  "whatsapp": {
+    "number": "593989965239",
+    "display": "+593 98 996 5239"
+  }
 }

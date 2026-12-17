@@ -86,32 +86,34 @@
   },
   {
     "slug": "emocionau",
-    "name": "EmocionaU",
+    "name": "PsicoChat",
     "status": "thesis",
     "tag": {
       "en": "Thesis",
       "es": "Tesis"
     },
     "kind": {
-      "en": "Student wellbeing platform · UNESUM",
-      "es": "Plataforma de bienestar estudiantil · UNESUM"
+      "en": "Thesis · intelligent dialogue platform · UNESUM",
+      "es": "Tesis · plataforma de diálogo inteligente · UNESUM"
     },
     "summary": {
-      "en": "My degree project: an AI chat, a forum and an admin panel to support students' emotional wellbeing.",
-      "es": "Mi proyecto de titulación: chat con IA, foro y panel de administración para el bienestar emocional de estudiantes."
+      "en": "My degree project for UNESUM's University Welfare Department: an AI chat, a forum and an admin panel for students' emotional wellbeing.",
+      "es": "Mi proyecto de titulación para Bienestar Universitario de la UNESUM: chat con IA, foro y panel de administración para el bienestar emocional de estudiantes."
     },
     "details": {
       "en": [
         "Conversational assistant built on the ChatGPT API, with a careful, supportive tone.",
         "Student forum and an admin panel to moderate posts.",
         "Direct contact with the university's psychologists through WhatsApp.",
-        "Firebase for the database and hosting."
+        "Firebase for the database and hosting.",
+        "Designed from surveys with students and interviews with the welfare staff; it showed good acceptance."
       ],
       "es": [
         "Asistente conversacional con la API de ChatGPT, con un tono cuidadoso y de apoyo.",
         "Foro para estudiantes y panel de administración para moderar publicaciones.",
         "Contacto directo con los psicólogos de la universidad por WhatsApp.",
-        "Firebase para la base de datos y el hosting."
+        "Firebase para la base de datos y el hosting.",
+        "Diseñada a partir de encuestas a estudiantes y entrevistas al personal de Bienestar; tuvo buena aceptación."
       ]
     },
     "stack": [
@@ -121,14 +123,15 @@
       "ChatGPT API",
       "Firebase"
     ],
-    "site": null,
+    "site": "https://plataforma-de-dialogo-foro.web.app/",
     "repo": null,
-    "image": null,
+    "image": "/images/projects/psicochat",
     "art": "chat",
     "note": {
       "en": "Academic project. It does not replace a mental health professional, and no real student data is shown here.",
       "es": "Proyecto académico. No sustituye a un profesional de salud mental y aquí no se muestran datos reales de estudiantes."
-    }
+    },
+    "paper": "https://repositorio.unesum.edu.ec/handle/53000/9568"
   },
   {
     "slug": "dulce-cacao",
