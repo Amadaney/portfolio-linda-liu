@@ -74,3 +74,23 @@ a { color: var(--accent); text-underline-offset: 0.2em; }
   padding: var(--space-2) var(--space-4); border-radius: var(--radius-pill);
 }
 .skip-link:focus { top: var(--space-4); }
+
+/* --- Secciones de la landing (Fase 2) --- */
+.section {
+  padding-block: var(--space-10);
+  /* Al saltar desde el menú, el título no queda tapado por la barra fija */
+  scroll-margin-top: 56px;
+}
+.section-head { display: grid; gap: var(--space-3); max-width: 46rem; margin-bottom: var(--space-7); }
+.section-head h2 { font-size: clamp(2.1rem, 1.5rem + 2.4vw, 3.25rem); }
+.section-head h2 em { font-style: italic; color: var(--accent); }
+.eyebrow { color: var(--accent); }
+.section-lead { color: var(--muted); font-size: var(--text-lg); max-width: 40rem; }
+
+@media (max-width: 640px) {
+  .section { padding-block: var(--space-8); }
+  .section-head { margin-bottom: var(--space-6); }
+}
+
+/* Con un diálogo abierto, la página de atrás no se desplaza */
+html:has(dialog[open]) { overflow: hidden; }

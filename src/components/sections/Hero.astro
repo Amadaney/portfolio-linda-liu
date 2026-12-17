@@ -1,0 +1,189 @@
+---
+/*
+ * Héroe: el cielo cambia con el tema (☀️ atardecer con sol y nubes,
+ * 🌙 noche con luna y estrellas). La foto vive en un arco y el sol/luna
+ * queda detrás de ella, como luz de contra.
+ * La foto se cambia con `npm run foto -- ruta.png` (ver profile.json).
+ */
+import Button from "../ui/Button.astro";
+import profile from "../../data/profile.json";
+import { useTranslations, type Lang } from "../../i18n/ui";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const { photo } = profile;
+const srcset = photo.widths.map((w) => `${photo.base}-${w}.webp ${w}w`).join(", ");
+
+// Estrellas en posiciones fijas (no aleatorias: así el HTML es siempre igual).
+const stars = [
+  [8, 14, 2], [16, 32, 3], [23, 9, 2], [31, 24, 2], [38, 6, 3], [46, 18, 2], [53, 34, 2],
+  [61, 8, 2], [68, 27, 3], [74, 13, 2], [82, 30, 2], [88, 7, 3], [94, 21, 2], [12, 46, 2],
+  [27, 52, 2], [57, 48, 2], [91, 44, 2], [4, 28, 3], [43, 40, 2], [78, 50, 2],
+];
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="sky-layer" aria-hidden="true">
+    {stars.map(([x, y, s], i) => (
+      <span class="star" style={`left:${x}%;top:${y}%;--s:${s}px;--d:${(i % 5) * 0.7}s`}></span>
+    ))}
+    <svg class="cloud cloud-a" viewBox="0 0 220 70"><path d="M20 60h180c12 0 18-10 12-18-5-7-14-8-20-5-2-14-16-22-30-17-6-14-24-19-38-11-10 6-14 16-13 24-8-6-22-4-26 6-14-4-27 4-27 15 0 3 1 6 2 6z" /></svg>
+    <svg class="cloud cloud-b" viewBox="0 0 220 70"><path d="M20 60h180c12 0 18-10 12-18-5-7-14-8-20-5-2-14-16-22-30-17-6-14-24-19-38-11-10 6-14 16-13 24-8-6-22-4-26 6-14-4-27 4-27 15 0 3 1 6 2 6z" /></svg>
+  </div>
+
+  <div class="container hero-grid">
+    <div class="copy">
+      <p class="pixel-label hero-eyebrow" data-reveal>{t("hero.eyebrow")}</p>
+      <h1 id="hero-title" data-reveal style="transition-delay: 80ms">
+        <span class="h-name">{profile.name}</span>{" "}
+        <span class="h-line">{t("hero.title.before")} <em>{t("hero.title.em")}</em></span>
+      </h1>
+      <p class="lead" data-reveal style="transition-delay: 160ms">{t("hero.lead")}</p>
+      <div class="actions on-sky" data-reveal style="transition-delay: 240ms">
+        <Button href="#projects">{t("hero.ctaProjects")} <span aria-hidden="true">↓</span></Button>
+        <Button href={profile.cv} variant="ghost" download>{t("hero.ctaCv")}</Button>
+      </div>
+      <ul class="facts" data-reveal style="transition-delay: 320ms">
+        <li><span class="dot" aria-hidden="true"></span>{t("hero.timezone")}</li>
+        <li>{t("hero.languages")}</li>
+      </ul>
+    </div>
+
+    <div class="portrait-wrap" data-reveal="right" style="transition-delay: 120ms">
+      <span class="celestial" aria-hidden="true"></span>
+      <figure class="portrait" data-cat-perch="photo">
+        <img
+          src={`${photo.base}-540.webp`}
+          srcset={srcset}
+          sizes="(max-width: 860px) 70vw, 400px"
+          width={photo.width}
+          height={photo.height}
+          alt={t("hero.photoAlt")}
+          fetchpriority="high"
+          decoding="async"
+        />
+      </figure>
+    </div>
+  </div>
+
+  <svg class="clouds-edge" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C120 25 200 100 320 62 S520 15 640 62 S860 110 980 55 S1220 25 1320 62 S1440 55 1440 55 V120 H0Z" /></svg>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 100svh;
+    display: grid;
+    align-items: center;
+    padding: calc(68px + var(--space-7)) 0 var(--space-10);
+    background: var(--sky);
+    color: var(--sky-text);
+  }
+
+  /* ☀️ Mismos colores del atardecer de DESIGN.md, con las paradas corridas
+     hacia abajo: el rosa y el durazno quedan detrás de las nubes y todo el
+     texto queda sobre la parte oscura (contraste AA). */
+  :global([data-theme="light"]) .hero {
+    background: linear-gradient(180deg, #2B2440 0%, #5A3F7A 40%, #835482 72%, #B9718C 88%, #E8B49A 100%);
+  }
+
+  /* --- Cielo --- */
+  .sky-layer { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  .star {
+    position: absolute;
+    width: var(--s); height: var(--s);
+    background: #fff;
+    opacity: 0.75;
+    animation: twinkle 4s ease-in-out var(--d) infinite;
+  }
+  :global([data-theme="light"]) .star { opacity: 0.45; }
+  :global([data-theme="light"]) .star:nth-child(n + 12) { display: none; }
+  @keyframes twinkle { 50% { opacity: 0.2; } }
+
+  .cloud { position: absolute; fill: #fff; opacity: 0.16; animation: drift 60s linear infinite alternate; }
+  .cloud-a { width: 220px; left: 6%; top: 62%; }
+  .cloud-b { width: 160px; right: 38%; top: 20%; opacity: 0.1; animation-duration: 80s; }
+  :global([data-theme="dark"]) .cloud { display: none; }
+  @keyframes drift { to { transform: translateX(80px); } }
+
+  .clouds-edge { position: absolute; bottom: -1px; left: 0; width: 100%; height: 90px; fill: var(--bg); }
+  :global([data-theme="dark"]) .clouds-edge { display: none; }
+  :global([data-theme="dark"]) .hero { border-bottom: 1px solid var(--line); }
+
+  /* --- Contenido --- */
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: var(--space-8);
+    align-items: center;
+  }
+  .hero-eyebrow { color: var(--sky-muted); }
+  h1 { margin-top: var(--space-4); }
+  .h-name {
+    display: block;
+    font-size: var(--text-xl);
+    font-weight: 400;
+    font-style: italic;
+    letter-spacing: 0;
+    color: var(--sky-muted);
+    margin-bottom: var(--space-3);
+  }
+  .h-line { display: block; font-size: var(--text-hero); font-weight: 400; max-width: 13ch; }
+  h1 em { font-style: italic; font-weight: 600; color: var(--glow); white-space: nowrap; }
+  .lead { margin-top: var(--space-5); font-size: var(--text-lg); color: var(--sky-muted); max-width: 36rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
+  /* El botón fantasma sobre el cielo usa el color del cielo, no el de la página */
+  .on-sky :global(.ghost) { color: var(--sky-text); border-color: color-mix(in srgb, var(--sky-text) 45%, transparent); }
+  .on-sky :global(.ghost:hover) { background: color-mix(in srgb, var(--sky-text) 10%, transparent); }
+  .on-sky :global(.primary) { box-shadow: 0 10px 30px -10px rgb(0 0 0 / 0.45); }
+
+  .facts { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-6); font-size: var(--text-sm); }
+  .facts li {
+    display: inline-flex; align-items: center; gap: var(--space-2);
+    padding: 0.4rem 0.85rem;
+    border-radius: var(--radius-pill);
+    /* Pastilla oscura propia: se lee aunque caiga sobre el rosa del cielo */
+    background: rgb(23 20 38 / 0.5);
+    border: 1px solid rgb(255 255 255 / 0.14);
+    color: var(--sky-text);
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #8FE3B0; box-shadow: 0 0 0 4px rgb(143 227 176 / 0.2); }
+
+  /* --- Foto en arco con el sol/luna detrás --- */
+  .portrait-wrap { position: relative; justify-self: center; width: min(100%, 400px); }
+  .celestial {
+    position: absolute;
+    z-index: 0;
+    width: 62%; aspect-ratio: 1;
+    top: -6%; right: -14%;
+    border-radius: 50%;
+    background: var(--celestial);
+    box-shadow: var(--celestial-glow);
+  }
+  .portrait {
+    position: relative;
+    z-index: 1;
+    aspect-ratio: 3 / 4;
+    border-radius: 999px 999px var(--radius-lg) var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--sky-text) 35%, transparent);
+    background:
+      radial-gradient(90% 60% at 50% 20%, rgb(255 255 255 / 0.28), transparent 70%),
+      linear-gradient(180deg, color-mix(in srgb, var(--glow) 55%, transparent), color-mix(in srgb, var(--accent) 35%, transparent));
+    box-shadow: 0 40px 80px -40px rgb(0 0 0 / 0.6);
+  }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+
+  @media (max-width: 860px) {
+    .cloud { display: none; }
+    .hero { min-height: auto; padding-top: calc(68px + var(--space-6)); }
+    .hero-grid { grid-template-columns: 1fr; gap: var(--space-7); }
+    .portrait-wrap { order: -1; width: min(62vw, 280px); justify-self: start; }
+    .celestial { right: -22%; }
+  }
+  @media (max-width: 480px) {
+    .actions :global(.btn) { flex: 1 1 100%; justify-content: center; }
+  }
+</style>

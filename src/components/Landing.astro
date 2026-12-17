@@ -1,0 +1,58 @@
+---
+/*
+ * La landing completa. La usan src/pages/index.astro (inglés) y
+ * src/pages/es/index.astro (español): mismo diseño, distinto idioma.
+ */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "./sections/SiteHeader.astro";
+import Hero from "./sections/Hero.astro";
+import Projects from "./sections/Projects.astro";
+import Services from "./sections/Services.astro";
+import Certificates from "./sections/Certificates.astro";
+import Art from "./sections/Art.astro";
+import About from "./sections/About.astro";
+import Contact from "./sections/Contact.astro";
+import SiteFooter from "./sections/SiteFooter.astro";
+import profile from "../data/profile.json";
+import art from "../data/art.json";
+import { useTranslations, pick, type Lang } from "../i18n/ui";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const showArt = art.items.length > 0;
+
+// Datos estructurados (schema.org/Person): ayudan a Google a entender quién es Linda.
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  alternateName: profile.fullName,
+  jobTitle: pick(profile.jobTitle, lang),
+  url: new URL(lang === "es" ? "/es/" : "/", Astro.site).href,
+  image: new URL(`${profile.photo.base}-720.webp`, Astro.site).href,
+  email: `mailto:${profile.email}`,
+  sameAs: [profile.linkedin, profile.github],
+  address: { "@type": "PostalAddress", addressLocality: profile.location.city, addressRegion: profile.location.region, addressCountry: "EC" },
+  alumniOf: { "@type": "CollegeOrUniversity", name: "Universidad Estatal del Sur de Manabí (UNESUM)" },
+  knowsLanguage: ["es", "en"],
+  knowsAbout: ["Web development", "Astro", "Next.js", "React", "TypeScript", "Supabase", "Accessibility", "Prompt engineering"],
+};
+---
+<BaseLayout title={t("meta.title")} description={t("meta.description")} lang={lang} alternates={{ en: "/", es: "/es/" }}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(person)} />
+  <div id="top"></div>
+  <SiteHeader lang={lang} showArt={showArt} />
+  <main id="main">
+    <Hero lang={lang} />
+    <Projects lang={lang} />
+    <Services lang={lang} />
+    <Certificates lang={lang} />
+    <Art lang={lang} />
+    <About lang={lang} />
+    <Contact lang={lang} />
+  </main>
+  <SiteFooter lang={lang} />
+  <!-- Escenario de Daemon y Crystal (Fase 3). Se llena desde src/components/cats/. -->
+  <div id="cats-stage" aria-hidden="true"></div>
+</BaseLayout>

@@ -1,0 +1,12 @@
+---
+/* Encabezado común de sección: etiqueta pixel + título (con percha para los
+   gatitos de la Fase 3) + bajada opcional. */
+interface Props { eyebrow: string; title: string; id: string; lead?: string }
+const { eyebrow, title, id, lead } = Astro.props;
+---
+<div class="section-head" data-reveal>
+  <p class="pixel-label eyebrow">{eyebrow}</p>
+  <h2 id={id} data-cat-perch>{title}</h2>
+  {lead && <p class="section-lead">{lead}</p>}
+  <slot />
+</div>

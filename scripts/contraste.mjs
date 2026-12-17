@@ -28,6 +28,8 @@ const parejas = [
   ["skyMuted", "sky45", 4.5, "Párrafo del héroe (medio)"],
   ["skyText", "sky60", 4.5, "Texto del héroe (lo más bajo)"],
   ["glow", "sky45", 3, "Palabra destacada (texto grande)"],
+  ["skyMuted", "sky60", 4.5, "Texto secundario del contacto (fondo más claro)"],
+  ["onAccent", "accent", 4.5, "Botón de correo en el contacto"],
 ];
 
 function luminancia(hex) {

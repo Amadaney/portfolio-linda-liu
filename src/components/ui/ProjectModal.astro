@@ -1,0 +1,173 @@
+---
+/*
+ * Detalle de un proyecto en un <dialog> nativo:
+ * - showModal() deja el resto de la página inerte y Esc lo cierra.
+ * - El script además encierra el Tab dentro del diálogo y, al cerrar,
+ *   devuelve el foco a la tarjeta que lo abrió.
+ */
+import Tag from "./Tag.astro";
+import ProjectArt from "./ProjectArt.astro";
+import { useTranslations, pick, type Lang } from "../../i18n/ui";
+
+interface Props { project: any; lang: Lang }
+const { project: p, lang } = Astro.props;
+const t = useTranslations(lang);
+const id = `project-${p.slug}`;
+---
+<dialog class="modal" id={id} aria-labelledby={`${id}-title`}>
+  <div class="sheet">
+    <button type="button" class="close" data-close-modal aria-label={t("projects.close")}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+    </button>
+    <div class="media">
+      {p.image ? (
+        <img src={`${p.image}-1120.webp`} width="1120" height="630" alt="" loading="lazy" decoding="async" />
+      ) : (
+        <ProjectArt kind={p.art ?? "chat"} name={p.name} />
+      )}
+    </div>
+    <div class="content">
+      <div class="meta">
+        <Tag tone={p.status === "demo" ? "neutral" : "accent"}>{pick(p.tag, lang)}</Tag>
+        <span class="kind">{pick(p.kind, lang)}</span>
+      </div>
+      <h3 id={`${id}-title`}>{p.name}</h3>
+      <p class="summary">{pick(p.summary, lang)}</p>
+
+      <h4>{t("projects.built")}</h4>
+      <ul class="built">
+        {pick<string[]>(p.details, lang).map((d) => <li>{d}</li>)}
+      </ul>
+
+      <h4>{t("projects.stack")}</h4>
+      <ul class="stack">
+        {p.stack.map((s: string) => <li>{s}</li>)}
+      </ul>
+
+      {p.note && <p class="note">{pick(p.note, lang)}</p>}
+
+      <div class="links">
+        {p.site && (
+          <a class="btn-link primary" href={p.site} target="_blank" rel="noopener noreferrer">
+            {t("projects.visit")} <span aria-hidden="true">↗</span><span class="sr-only"> {t("external")}</span>
+          </a>
+        )}
+        {p.repo && (
+          <a class="btn-link ghost" href={p.repo} target="_blank" rel="noopener noreferrer">
+            {t("projects.repo")} <span aria-hidden="true">↗</span><span class="sr-only"> {t("external")}</span>
+          </a>
+        )}
+        {!p.site && !p.repo && <span class="no-demo">{t("projects.noDemo")}</span>}
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<style>
+  .modal {
+    width: min(100% - 2 * var(--gutter), 760px);
+    max-height: min(92dvh, 900px);
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 40px 120px -30px rgb(0 0 0 / 0.55);
+    overscroll-behavior: contain;
+  }
+  .modal::backdrop { background: rgb(23 23 29 / 0.6); backdrop-filter: blur(4px); }
+  .modal[open] { animation: pop var(--dur-base) var(--ease-out); }
+  .modal[open]::backdrop { animation: fade var(--dur-base) ease; }
+  @keyframes pop { from { opacity: 0; transform: translateY(16px) scale(0.98); } }
+  @keyframes fade { from { opacity: 0; } }
+
+  .sheet { position: relative; }
+  .close {
+    position: absolute; top: var(--space-3); right: var(--space-3); z-index: 2;
+    width: 44px; height: 44px;
+    display: grid; place-items: center;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+  .close:hover { transform: rotate(90deg); }
+  .close svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  .media { aspect-ratio: 16 / 9; background: var(--surface-2); border-bottom: 1px solid var(--line); overflow: hidden; }
+  .media img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .content { display: grid; gap: var(--space-3); padding: var(--space-6); }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+  .kind { font-size: var(--text-sm); color: var(--muted); }
+  h3 { font-size: var(--text-2xl); }
+  .summary { font-size: var(--text-lg); color: var(--muted); }
+  h4 { margin-top: var(--space-4); font: 600 var(--text-sm) / 1.2 var(--font-body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .built { padding-left: 1.2em; display: grid; gap: var(--space-2); }
+  .built li::marker { color: var(--accent); }
+  .stack { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .stack li { font-size: 0.8125rem; padding: 0.25rem 0.7rem; border-radius: var(--radius-pill); background: var(--surface-2); }
+  .note {
+    margin-top: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    background: var(--surface-2);
+    font-size: var(--text-sm);
+  }
+  .links { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-4); }
+  .btn-link {
+    display: inline-flex; align-items: center; gap: var(--space-2);
+    min-height: 44px; padding: 0 1.25rem;
+    border-radius: var(--radius-pill);
+    font-weight: 600; text-decoration: none;
+    border: 1.5px solid transparent;
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+  .btn-link:hover { transform: translateY(-2px); }
+  .btn-link.primary { background: var(--accent); color: var(--on-accent); }
+  .btn-link.ghost { color: var(--text); border-color: var(--line); }
+  .no-demo { font-size: var(--text-sm); color: var(--muted); }
+
+  @media (max-width: 640px) {
+    .content { padding: var(--space-5); }
+  }
+</style>
+
+<script>
+  // Un solo script para todos los diálogos (Astro lo incluye una vez).
+  let opener: HTMLElement | null = null;
+
+  const focusables = (root: HTMLElement) =>
+    [...root.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')].filter(
+      (el) => el.offsetParent !== null
+    );
+
+  document.querySelectorAll<HTMLButtonElement>("[data-open-modal]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const dialog = document.getElementById(btn.dataset.openModal!) as HTMLDialogElement | null;
+      if (!dialog) return;
+      opener = btn;
+      dialog.showModal();
+      dialog.querySelector<HTMLElement>("[data-close-modal]")?.focus();
+    });
+  });
+
+  document.querySelectorAll<HTMLDialogElement>("dialog.modal").forEach((dialog) => {
+    dialog.querySelector("[data-close-modal]")?.addEventListener("click", () => dialog.close());
+    // Clic en el fondo oscuro (fuera de la hoja) también cierra.
+    dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
+    // Atrapa el foco: Tab en el último vuelve al primero y viceversa.
+    dialog.addEventListener("keydown", (e) => {
+      if (e.key !== "Tab") return;
+      const items = focusables(dialog);
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+    // Al cerrar (botón, Esc o fondo) el foco vuelve a la tarjeta.
+    dialog.addEventListener("close", () => { opener?.focus(); opener = null; });
+  });
+</script>
