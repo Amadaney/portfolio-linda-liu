@@ -1,0 +1,80 @@
+---
+/*
+ * Página de prueba de los gatitos (Fase 3). No sale en Google (noindex).
+ * Tiene perchas de ejemplo (data-cat-perch) y el botón sol/luna para ver
+ * cómo juegan de día y duermen juntos de noche.
+ */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ThemeToggle from "../components/ui/ThemeToggle.astro";
+import Card from "../components/ui/Card.astro";
+import Cats from "../components/cats/Cats.astro";
+---
+<BaseLayout title="Gatitos · Linda Liu" description="Página de prueba de Daemon y Crystal." lang="es" noindex>
+  <header class="top container">
+    <span class="pixel-label">Fase 3 · Gatitos</span>
+    <ThemeToggle lang="es" />
+  </header>
+
+  <main id="main" class="container stack">
+    <section class="intro">
+      <h1>Daemon y <em>Crystal</em></h1>
+      <p>Pasa el mouse sobre ellos (o tócalos en el celular). Con ☀︎ juegan y pasean; con ☾ se juntan a dormir. Las cajas con borde punteado son perchas: Crystal sube a ellas más seguido que Daemon.</p>
+    </section>
+
+    <div class="shelf" data-cat-perch>
+      <span class="perch-tag pixel-label">Percha 1 · repisa</span>
+    </div>
+
+    <div class="cards">
+      {[
+        ["Coyote Bohemio", "Menú bilingüe y panel para un restaurante en Nueva York."],
+        ["Nail Studio", "Reservas en línea para un salón de uñas en EE. UU."],
+      ].map(([title, text]) => (
+        <div class="perch-wrap" data-cat-perch>
+          <Card>
+            <div class="card-body">
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </div>
+          </Card>
+        </div>
+      ))}
+    </div>
+
+    <p class="note">Baja con el scroll: si una percha sale de la pantalla, el gato que estaba arriba reaparece en el suelo.</p>
+    <div class="spacer" aria-hidden="true"></div>
+    <div class="shelf narrow" data-cat-perch>
+      <span class="perch-tag pixel-label">Percha 2 · angosta</span>
+    </div>
+    <div class="spacer" aria-hidden="true"></div>
+  </main>
+
+  <!-- Contenedor que dejará la Fase 2 en la landing -->
+  <div id="cats-stage"></div>
+  <Cats lang="es" />
+</BaseLayout>
+
+<style>
+  .top { display: flex; justify-content: space-between; align-items: center; padding-block: var(--space-5); }
+  .stack { display: grid; gap: var(--space-8); padding-bottom: var(--space-10); }
+  .intro { display: grid; gap: var(--space-4); max-width: 60ch; padding-top: var(--space-6); }
+  h1 { font-size: var(--text-hero); font-weight: 400; }
+  h1 em { font-style: italic; font-weight: 600; color: var(--accent); }
+  .shelf {
+    height: 56px;
+    width: min(100%, 520px);
+    margin-left: auto;
+    border: 2px dashed var(--line);
+    border-radius: var(--radius-md);
+    display: grid;
+    place-items: center;
+  }
+  .shelf.narrow { width: 220px; margin-left: 10%; }
+  .perch-tag { color: var(--muted); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-5); }
+  .perch-wrap { border-top: 2px dashed var(--line); padding-top: var(--space-2); }
+  .card-body { padding: var(--space-5); display: grid; gap: var(--space-2); }
+  .card-body h3 { font-size: var(--text-xl); }
+  .card-body p, .note { color: var(--muted); }
+  .spacer { height: 70vh; }
+</style>
