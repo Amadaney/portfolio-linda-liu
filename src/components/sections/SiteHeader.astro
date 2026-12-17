@@ -1,0 +1,102 @@
+---
+/*
+ * Barra superior: nombre, enlaces a las secciones, cambio de idioma y el
+ * botón sol/luna. Va encima del cielo; al bajar se vuelve sólida
+ * (clase .is-scrolled, la pone el script de abajo).
+ */
+import ThemeToggle from "../ui/ThemeToggle.astro";
+import { useTranslations, homePath, type Lang } from "../../i18n/ui";
+
+interface Props { lang: Lang; showArt: boolean }
+const { lang, showArt } = Astro.props;
+const t = useTranslations(lang);
+const other: Lang = lang === "en" ? "es" : "en";
+
+const links = [
+  { href: "#projects", label: t("nav.projects") },
+  { href: "#services", label: t("nav.services") },
+  ...(showArt ? [{ href: "#art", label: t("nav.art") }] : []),
+  { href: "#about", label: t("nav.about") },
+  { href: "#contact", label: t("nav.contact") },
+];
+---
+<header class="site-header" data-header>
+  <div class="container bar">
+    <a class="brand" href={homePath(lang)}>Linda Liu</a>
+    <nav aria-label={t("nav.label")}>
+      <ul>
+        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="tools">
+      <a class="lang" href={homePath(other)} hreflang={other} lang={other}>
+        <span aria-hidden="true">{t("nav.langShort")}</span>
+        <span class="sr-only">{t("nav.langSwitch")}</span>
+      </a>
+      <ThemeToggle lang={lang} />
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    color: var(--sky-text);
+    transition: background-color var(--dur-base) ease, color var(--dur-base) ease, box-shadow var(--dur-base) ease;
+  }
+  .site-header.is-scrolled {
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: var(--text);
+    box-shadow: 0 1px 0 var(--line);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+    min-height: 68px;
+  }
+  .brand {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: inherit;
+    text-decoration: none;
+    margin-right: auto;
+  }
+  nav ul { list-style: none; padding: 0; display: flex; gap: var(--space-1); }
+  nav a, .lang {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 var(--space-3);
+    border-radius: var(--radius-pill);
+    color: inherit;
+    text-decoration: none;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    opacity: 0.88;
+    transition: opacity var(--dur-fast) ease, background-color var(--dur-fast) ease;
+  }
+  nav a:hover, .lang:hover { opacity: 1; background: color-mix(in srgb, currentColor 12%, transparent); }
+  .tools { display: flex; align-items: center; gap: var(--space-2); }
+  .lang { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); letter-spacing: 0.06em; }
+
+  @media (max-width: 860px) {
+    nav { display: none; }
+  }
+</style>
+
+<script>
+  // Fondo sólido al bajar: así el texto de la barra siempre se lee.
+  const header = document.querySelector<HTMLElement>("[data-header]");
+  if (header) {
+    const update = () => header.classList.toggle("is-scrolled", window.scrollY > 24);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+  }
+</script>

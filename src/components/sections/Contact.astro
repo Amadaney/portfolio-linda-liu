@@ -1,0 +1,135 @@
+---
+/* Contacto: cierra la página con el mismo cielo del héroe (efecto "libro"). */
+import profile from "../../data/profile.json";
+import { useTranslations, type Lang } from "../../i18n/ui";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const linkedinLabel = profile.linkedin.replace("https://www.", "");
+const githubLabel = profile.github.replace("https://", "");
+---
+<section id="contact" class="section contact" aria-labelledby="contact-title">
+  <span class="celestial" aria-hidden="true"></span>
+  <div class="container inner">
+    <p class="pixel-label eyebrow" data-reveal>{t("contact.eyebrow")}</p>
+    <h2 id="contact-title" data-cat-perch data-reveal>
+      {t("contact.title.before")} <em>{t("contact.title.em")}</em>
+    </h2>
+    <p class="lead" data-reveal>{t("contact.lead")}</p>
+
+    <div class="email-row" data-reveal>
+      <a class="email" href={`mailto:${profile.email}`}>
+        <span class="label">{t("contact.email")}</span>
+        <span class="address">{profile.email}</span>
+      </a>
+      <button type="button" class="copy" data-copy={profile.email} data-copied-label={t("contact.copied")}>
+        <span data-copy-text>{t("contact.copy")}</span>
+      </button>
+      <span class="sr-only" role="status" data-copy-status></span>
+    </div>
+
+    <ul class="socials" data-reveal>
+      <li>
+        <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 110 5 2.5 2.5 0 010-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-1.9 3.7-1.9 4 0 4.7 2.5 4.7 5.8V21h-4v-5.3c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z" /></svg>
+          {linkedinLabel}<span class="sr-only"> {t("external")}</span>
+        </a>
+      </li>
+      <li>
+        <a href={profile.github} target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 015 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0012 2z" /></svg>
+          {githubLabel}<span class="sr-only"> {t("external")}</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .contact {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: var(--sky);
+    color: var(--sky-text);
+    padding-block: var(--space-10);
+  }
+  /* ☀️ En el cierre el degradado se queda en la parte oscura del atardecer
+     (hasta #835482): así todo el texto cumple AA (ver scripts/contraste.mjs). */
+  :global([data-theme="light"]) .contact { background: linear-gradient(180deg, #2B2440 0%, #5A3F7A 55%, #835482 100%); }
+  .celestial {
+    position: absolute; z-index: -1;
+    width: clamp(220px, 32vw, 420px); aspect-ratio: 1;
+    right: -6%; bottom: -30%;
+    border-radius: 50%;
+    background: var(--celestial);
+    box-shadow: var(--celestial-glow);
+    opacity: 0.9;
+  }
+  .inner { display: grid; gap: var(--space-4); justify-items: start; }
+  .eyebrow { color: var(--sky-muted); }
+  h2 { font-size: clamp(2.4rem, 1.4rem + 4vw, 4.25rem); font-weight: 400; max-width: 16ch; }
+  h2 em { font-style: italic; font-weight: 600; color: var(--glow); }
+  .lead { font-size: var(--text-lg); color: var(--sky-muted); max-width: 34rem; }
+
+  .email-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-top: var(--space-4); }
+  .email {
+    display: grid; gap: 2px;
+    padding: var(--space-3) var(--space-6);
+    border-radius: var(--radius-pill);
+    background: var(--accent);
+    color: var(--on-accent);
+    text-decoration: none;
+    box-shadow: 0 16px 40px -16px rgb(0 0 0 / 0.5);
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+  .email:hover { transform: translateY(-2px); }
+  .email .label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; }
+  .email .address { font-family: var(--font-display); font-size: clamp(1.15rem, 1rem + 1vw, 1.6rem); font-weight: 600; }
+  .copy {
+    min-height: 44px; padding: 0 1.2rem;
+    border-radius: var(--radius-pill);
+    border: 1.5px solid color-mix(in srgb, var(--sky-text) 45%, transparent);
+    background: transparent;
+    color: var(--sky-text);
+    font: 600 var(--text-sm) / 1 var(--font-body);
+    cursor: pointer;
+    transition: background-color var(--dur-fast) ease;
+  }
+  .copy:hover { background: color-mix(in srgb, var(--sky-text) 10%, transparent); }
+
+  .socials { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin-top: var(--space-3); }
+  .socials a {
+    display: inline-flex; align-items: center; gap: var(--space-2);
+    min-height: 44px;
+    color: var(--sky-text);
+    text-decoration-color: color-mix(in srgb, var(--sky-text) 40%, transparent);
+  }
+  .socials a:hover { text-decoration-color: currentColor; }
+  .socials svg { width: 20px; height: 20px; fill: currentColor; }
+  .contact :global(:focus-visible) { outline-color: var(--sky-text); }
+
+  @media (max-width: 520px) {
+    .email { width: 100%; padding-inline: var(--space-5); }
+    .email .address { font-size: 1.05rem; word-break: break-all; }
+  }
+</style>
+
+<script>
+  // Copiar el correo con un clic; avisa en pantalla y al lector de pantalla.
+  const btn = document.querySelector<HTMLButtonElement>("[data-copy]");
+  const text = btn?.querySelector<HTMLElement>("[data-copy-text]");
+  const status = document.querySelector<HTMLElement>("[data-copy-status]");
+  btn?.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(btn.dataset.copy!);
+      const original = text!.textContent;
+      text!.textContent = btn.dataset.copiedLabel!;
+      if (status) status.textContent = btn.dataset.copiedLabel!;
+      setTimeout(() => { text!.textContent = original; if (status) status.textContent = ""; }, 2000);
+    } catch {
+      window.location.href = `mailto:${btn.dataset.copy}`;
+    }
+  });
+</script>

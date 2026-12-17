@@ -1,0 +1,63 @@
+---
+/* Miniatura ilustrada para proyectos sin captura pública (Nail Studio y
+   EmocionaU). Solo colores del tema, así funciona en sol y luna. */
+interface Props { kind: string; name: string }
+const { kind, name } = Astro.props;
+---
+<div class="art" aria-hidden="true">
+  {kind === "nails" ? (
+    <svg viewBox="0 0 320 180">
+      <g class="cal">
+        <rect x="70" y="40" width="180" height="104" rx="14" />
+        <path d="M70 66h180" />
+        {[0, 1, 2, 3, 4, 5].map((c) => [0, 1].map((r) => (
+          <rect class:list={["slot", { picked: c === 3 && r === 0 }]} x={84 + c * 27} y={78 + r * 30} width="20" height="22" rx="5" />
+        )))}
+      </g>
+      <g class="nails">
+        {[0, 1, 2, 3, 4].map((i) => <rect x={36 + i * 14} y={118 - Math.abs(2 - i) * 5} width="10" height="18" rx="5" class={`n${i}`} />)}
+      </g>
+    </svg>
+  ) : (
+    <svg viewBox="0 0 320 180">
+      <rect class="bubble" x="60" y="34" width="150" height="44" rx="18" />
+      <path class="line" d="M78 52h96M78 62h64" />
+      <rect class="bubble me" x="120" y="92" width="140" height="40" rx="18" />
+      <path class="line me-line" d="M138 108h84M138 118h50" />
+      <path class="heart" d="M252 52c-6-8-18-4-16 6 1 6 16 15 16 15s15-9 16-15c2-10-10-14-16-6z" />
+    </svg>
+  )}
+  <span class="name">{name}</span>
+</div>
+
+<style>
+  .art {
+    position: relative;
+    width: 100%; height: 100%;
+    display: grid; place-items: center;
+    background:
+      radial-gradient(70% 90% at 85% 10%, color-mix(in srgb, var(--glow) 70%, transparent), transparent 60%),
+      linear-gradient(135deg, var(--surface-2), var(--accent-soft));
+  }
+  :global([data-theme="dark"]) .art {
+    background:
+      radial-gradient(70% 90% at 85% 10%, color-mix(in srgb, var(--accent) 35%, transparent), transparent 60%),
+      linear-gradient(135deg, var(--surface-2), var(--surface));
+  }
+  svg { width: 88%; height: auto; }
+  .cal rect:first-child { fill: var(--surface); stroke: var(--line); stroke-width: 2; }
+  .cal path { stroke: var(--line); stroke-width: 2; }
+  .slot { fill: var(--surface-2); }
+  .slot.picked { fill: var(--accent); }
+  .nails rect { fill: var(--accent); opacity: 0.85; }
+  .nails .n1, .nails .n3 { opacity: 0.55; }
+  .bubble { fill: var(--surface); stroke: var(--line); stroke-width: 2; }
+  .bubble.me { fill: var(--accent); stroke: none; }
+  .line { stroke: var(--line); stroke-width: 6; stroke-linecap: round; }
+  .me-line { stroke: var(--on-accent); opacity: 0.6; }
+  .heart { fill: var(--accent); opacity: 0.7; }
+  .name {
+    position: absolute; left: var(--space-4); bottom: var(--space-3);
+    font-family: var(--font-display); font-style: italic; font-size: 1.1rem; color: var(--muted);
+  }
+</style>

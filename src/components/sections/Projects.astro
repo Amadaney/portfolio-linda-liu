@@ -1,0 +1,185 @@
+---
+/*
+ * Proyectos: carrusel con CSS scroll-snap (se desliza con el dedo, el
+ * trackpad o las flechas del teclado) y botones anterior/siguiente.
+ * Cada tarjeta abre un <dialog> con el detalle técnico.
+ * Para agregar un proyecto: una entrada nueva en src/data/projects.json.
+ */
+import SectionHead from "../ui/SectionHead.astro";
+import Tag from "../ui/Tag.astro";
+import ProjectArt from "../ui/ProjectArt.astro";
+import ProjectModal from "../ui/ProjectModal.astro";
+import projects from "../../data/projects.json";
+import { useTranslations, pick, type Lang } from "../../i18n/ui";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<section id="projects" class="section projects" aria-labelledby="projects-title">
+  <div class="container">
+    <SectionHead id="projects-title" eyebrow={t("projects.eyebrow")} title={t("projects.title")} lead={t("projects.lead")} />
+    <div class="controls" data-carousel-controls>
+      <button type="button" class="arrow" data-dir="-1" aria-label={t("projects.prev")} aria-controls="projects-track">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+      </button>
+      <button type="button" class="arrow" data-dir="1" aria-label={t("projects.next")} aria-controls="projects-track">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+      </button>
+    </div>
+  </div>
+
+  <ul id="projects-track" class="track" role="list" tabindex="0" aria-label={t("projects.title")} data-carousel data-reveal>
+    {projects.map((p) => (
+      <li class="slide" data-cat-perch="card">
+        <article class="card">
+          <div class="thumb">
+            {p.image ? (
+              <img src={`${p.image}-640.webp`} srcset={`${p.image}-640.webp 640w, ${p.image}-1120.webp 1120w`} sizes="(max-width: 640px) 85vw, 380px" width="640" height="360" alt="" loading="lazy" decoding="async" />
+            ) : (
+              <ProjectArt kind={p.art ?? "chat"} name={p.name} />
+            )}
+          </div>
+          <div class="body">
+            <div class="meta">
+              <Tag tone={p.status === "demo" ? "neutral" : "accent"}>{pick(p.tag, lang)}</Tag>
+              <span class="kind">{pick(p.kind, lang)}</span>
+            </div>
+            <h3>{p.name}</h3>
+            <p class="summary">{pick(p.summary, lang)}</p>
+            <ul class="stack" aria-label={t("projects.stack")}>
+              {p.stack.slice(0, 3).map((s) => <li>{s}</li>)}
+            </ul>
+            <button type="button" class="open" data-open-modal={`project-${p.slug}`} aria-haspopup="dialog">
+              <span aria-hidden="true">{t("projects.details")}</span>
+              <span class="sr-only">{t("projects.detailsOf")} {p.name}</span>
+              <span class="arrow-mini" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </article>
+      </li>
+    ))}
+  </ul>
+  <p class="container counter" aria-hidden="true"><span data-carousel-count>1</span> {t("projects.counter")} {projects.length}</p>
+
+  {projects.map((p) => <ProjectModal project={p} lang={lang} />)}
+</section>
+
+<style>
+  .projects .container { position: relative; }
+  .controls { position: absolute; right: 0; bottom: var(--space-7); display: flex; gap: var(--space-2); }
+  .arrow {
+    width: 48px; height: 48px;
+    display: grid; place-items: center;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    transition: transform var(--dur-fast) var(--ease-out), border-color var(--dur-fast) ease, opacity var(--dur-fast) ease;
+  }
+  .arrow svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .arrow:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--accent); color: var(--accent); }
+  .arrow:active:not(:disabled) { transform: scale(0.94); }
+  .arrow:disabled { opacity: 0.35; cursor: default; }
+
+  /* El carrusel ocupa todo el ancho, pero la primera tarjeta arranca
+     alineada con el contenido (mismo borde izquierdo que el título). */
+  .track {
+    --edge: max(var(--gutter), calc((100vw - var(--content-max)) / 2));
+    list-style: none;
+    margin: 0;
+    padding: var(--space-2) var(--edge) var(--space-6);
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: clamp(270px, 82vw, 360px);
+    gap: var(--space-5);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--edge);
+    scrollbar-width: none;
+  }
+  .track::-webkit-scrollbar { display: none; }
+  .track:focus-visible { outline-offset: -3px; border-radius: var(--radius-lg); }
+  .slide { scroll-snap-align: start; display: flex; }
+
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    transition: transform var(--dur-base) var(--ease-out), border-color var(--dur-base) ease;
+  }
+  .card:hover, .card:focus-within { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+  .thumb { aspect-ratio: 16 / 9; overflow: hidden; background: var(--surface-2); border-bottom: 1px solid var(--line); }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform var(--dur-slow) var(--ease-out); }
+  .card:hover .thumb img { transform: scale(1.03); }
+  .body { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-5); flex: 1; }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+  .kind { font-size: var(--text-sm); color: var(--muted); }
+  h3 { font-size: var(--text-xl); }
+  .summary { color: var(--muted); }
+  .stack { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: auto; }
+  .stack li { font-size: 0.8125rem; padding: 0.2rem 0.6rem; border-radius: var(--radius-pill); background: var(--surface-2); color: var(--text); }
+
+  /* El botón cubre toda la tarjeta (clic en cualquier parte), pero el foco
+     se dibuja en la tarjeta entera para que se vea bien. */
+  .open {
+    display: inline-flex; align-items: center; gap: var(--space-2);
+    align-self: flex-start;
+    min-height: 44px;
+    padding: 0;
+    border: 0; background: none;
+    color: var(--accent);
+    font: 600 var(--text-base) / 1 var(--font-body);
+    cursor: pointer;
+  }
+  .open::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+  .open:focus-visible { outline: none; }
+  .card:has(.open:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .arrow-mini { transition: transform var(--dur-fast) var(--ease-out); }
+  .card:hover .arrow-mini { transform: translateX(4px); }
+
+  .counter { font-size: var(--text-sm); color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  @media (max-width: 640px) {
+    .controls { position: static; margin-top: calc(-1 * var(--space-3)); margin-bottom: var(--space-5); }
+  }
+</style>
+
+<script>
+  // Flechas del carrusel: avanzan una tarjeta y se apagan en los extremos.
+  const track = document.querySelector<HTMLElement>("[data-carousel]");
+  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-carousel-controls] [data-dir]");
+  const count = document.querySelector<HTMLElement>("[data-carousel-count]");
+
+  if (track) {
+    const step = () => {
+      const slide = track.querySelector<HTMLElement>(".slide");
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      return slide ? slide.offsetWidth + gap : track.clientWidth;
+    };
+    const update = () => {
+      const max = track.scrollWidth - track.clientWidth - 2;
+      buttons.forEach((b) => {
+        b.disabled = b.dataset.dir === "-1" ? track.scrollLeft <= 2 : track.scrollLeft >= max;
+      });
+      if (count) count.textContent = String(Math.min(Math.round(track.scrollLeft / step()) + 1, track.children.length));
+    };
+    buttons.forEach((b) =>
+      b.addEventListener("click", () => {
+        const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        track.scrollBy({ left: Number(b.dataset.dir) * step(), behavior: reduce ? "auto" : "smooth" });
+      })
+    );
+    track.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  }
+</script>

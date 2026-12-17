@@ -1,0 +1,351 @@
+[
+  {
+    "slug": "coyote-bohemio",
+    "name": "Coyote Bohemio",
+    "status": "live",
+    "tag": {
+      "en": "Live client",
+      "es": "Cliente real"
+    },
+    "kind": {
+      "en": "Ecua-Mex restaurant · Ridgewood, NY",
+      "es": "Restaurante Ecua-Mex · Ridgewood, NY"
+    },
+    "summary": {
+      "en": "A bilingual website and QR menu the restaurant uses with its guests every day, plus an owner panel.",
+      "es": "Web y menú QR bilingües que el restaurante usa con sus clientes todos los días, más un panel para la dueña."
+    },
+    "details": {
+      "en": [
+        "Bilingual menu (Spanish and English) that guests open from a QR code at the table.",
+        "Printable PDF menu and banners generated from the same data, so the paper and the web never disagree.",
+        "Admin panel where the owner edits prices, photos, categories and sold-out dishes without touching code.",
+        "Database with row-level security: anyone can read the menu, only the admin can change it."
+      ],
+      "es": [
+        "Menú bilingüe (español e inglés) que los clientes abren con un QR en la mesa.",
+        "Menú en PDF para imprimir y pancartas que salen de los mismos datos: el papel y la web siempre coinciden.",
+        "Panel de administración donde la dueña cambia precios, fotos, categorías y platos agotados sin tocar código.",
+        "Base de datos con seguridad por filas: cualquiera lee el menú, solo la administradora lo cambia."
+      ]
+    },
+    "stack": [
+      "Next.js 15",
+      "React 19",
+      "TypeScript",
+      "Supabase",
+      "Tailwind CSS"
+    ],
+    "site": "https://coyotebohemio.netlify.app",
+    "repo": null,
+    "image": "/images/projects/coyote-bohemio",
+    "note": null
+  },
+  {
+    "slug": "nail-studio",
+    "name": "Nail Studio",
+    "status": "progress",
+    "tag": {
+      "en": "In progress",
+      "es": "En desarrollo"
+    },
+    "kind": {
+      "en": "Nail salon bookings · United States",
+      "es": "Reservas para salón de uñas · EE. UU."
+    },
+    "summary": {
+      "en": "Online booking for a nail salon: pick a service and a free time, and the salon gets the appointment.",
+      "es": "Reservas en línea para un salón de uñas: eliges servicio y hora libre, y al salón le llega la cita."
+    },
+    "details": {
+      "en": [
+        "Bilingual booking flow in New York time, written for a US clientele.",
+        "A rule inside the database makes double bookings impossible, even if two people click at the same moment.",
+        "Row-level security in PostgreSQL and form validation with Zod.",
+        "Unit tests with Vitest for the schedule logic."
+      ],
+      "es": [
+        "Flujo de reservas bilingüe en hora de Nueva York, pensado para clientes de EE. UU.",
+        "Una regla dentro de la base de datos impide reservas duplicadas, aunque dos personas hagan clic al mismo tiempo.",
+        "Seguridad por filas en PostgreSQL y validación de formularios con Zod.",
+        "Pruebas unitarias con Vitest para la lógica de horarios."
+      ]
+    },
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "Supabase (RLS)",
+      "Zod",
+      "Vitest"
+    ],
+    "site": null,
+    "repo": "https://github.com/Amadaney/nail-studio",
+    "image": null,
+    "art": "nails",
+    "note": null
+  },
+  {
+    "slug": "emocionau",
+    "name": "EmocionaU",
+    "status": "thesis",
+    "tag": {
+      "en": "Thesis",
+      "es": "Tesis"
+    },
+    "kind": {
+      "en": "Student wellbeing platform · UNESUM",
+      "es": "Plataforma de bienestar estudiantil · UNESUM"
+    },
+    "summary": {
+      "en": "My degree project: an AI chat, a forum and an admin panel to support students' emotional wellbeing.",
+      "es": "Mi proyecto de titulación: chat con IA, foro y panel de administración para el bienestar emocional de estudiantes."
+    },
+    "details": {
+      "en": [
+        "Conversational assistant built on the ChatGPT API, with a careful, supportive tone.",
+        "Student forum and an admin panel to moderate posts.",
+        "Direct contact with the university's psychologists through WhatsApp.",
+        "Firebase for the database and hosting."
+      ],
+      "es": [
+        "Asistente conversacional con la API de ChatGPT, con un tono cuidadoso y de apoyo.",
+        "Foro para estudiantes y panel de administración para moderar publicaciones.",
+        "Contacto directo con los psicólogos de la universidad por WhatsApp.",
+        "Firebase para la base de datos y el hosting."
+      ]
+    },
+    "stack": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "ChatGPT API",
+      "Firebase"
+    ],
+    "site": null,
+    "repo": null,
+    "image": null,
+    "art": "chat",
+    "note": {
+      "en": "Academic project. It does not replace a mental health professional, and no real student data is shown here.",
+      "es": "Proyecto académico. No sustituye a un profesional de salud mental y aquí no se muestran datos reales de estudiantes."
+    }
+  },
+  {
+    "slug": "dulce-cacao",
+    "name": "Dulce Cacao",
+    "status": "demo",
+    "tag": {
+      "en": "Demo",
+      "es": "Demo"
+    },
+    "kind": {
+      "en": "Chocolate shop · WhatsApp orders",
+      "es": "Chocolatería · pedidos por WhatsApp"
+    },
+    "summary": {
+      "en": "A one-page shop: customers build an order and send it to the shop as a ready-made WhatsApp message.",
+      "es": "Tienda de una página: el cliente arma su pedido y lo envía a la tienda como mensaje de WhatsApp listo."
+    },
+    "details": {
+      "en": [
+        "Catalog from a JSON file with category filter and accent-proof search (\"reposteria\" finds \"Repostería\").",
+        "Cart saved in the browser, total in USD, pickup or delivery.",
+        "\"Order by WhatsApp\" builds the whole message: items, total, name and note.",
+        "Native dialog for the cart, visible focus and 8:1 text contrast."
+      ],
+      "es": [
+        "Catálogo desde un JSON con filtro por categoría y buscador que ignora tildes (\"reposteria\" encuentra \"Repostería\").",
+        "Carrito guardado en el navegador, total en USD, retiro o envío.",
+        "\"Pedir por WhatsApp\" arma todo el mensaje: productos, total, nombre y nota.",
+        "Diálogo nativo para el carrito, foco visible y contraste de texto 8:1."
+      ]
+    },
+    "stack": [
+      "Astro",
+      "JavaScript",
+      "CSS"
+    ],
+    "site": "https://dulce-cacao-demo.netlify.app",
+    "repo": "https://github.com/Amadaney/tienda-whatsapp-demo",
+    "image": "/images/projects/dulce-cacao",
+    "note": {
+      "en": "Fictional business made as a reusable template. Phone, reviews and hours are examples.",
+      "es": "Negocio ficticio hecho como plantilla reutilizable. Teléfono, reseñas y horarios son de ejemplo."
+    }
+  },
+  {
+    "slug": "costa-viva",
+    "name": "Costa Viva Terrenos",
+    "status": "demo",
+    "tag": {
+      "en": "Demo",
+      "es": "Demo"
+    },
+    "kind": {
+      "en": "Beach real estate · Manabí, Ecuador",
+      "es": "Inmobiliaria de playa · Manabí, Ecuador"
+    },
+    "summary": {
+      "en": "Beach lots and houses with filters, a detail view with photos and map, and a WhatsApp button.",
+      "es": "Terrenos y casas de playa con filtros, ficha con fotos y mapa, y botón de WhatsApp."
+    },
+    "details": {
+      "en": [
+        "Filters by type, area and max price, sort by price; the result count is announced to screen readers.",
+        "Detail dialog with gallery, key facts, an OpenStreetMap map (no API key) and a pre-filled WhatsApp message.",
+        "Shareable links that open a property directly.",
+        "Structured data for listings and FAQ so search engines understand the page."
+      ],
+      "es": [
+        "Filtros por tipo, zona y precio máximo, orden por precio; el número de resultados se anuncia a lectores de pantalla.",
+        "Ficha con galería, datos clave, mapa de OpenStreetMap (sin clave de API) y mensaje de WhatsApp listo.",
+        "Enlaces para compartir que abren una propiedad directamente.",
+        "Datos estructurados de propiedades y preguntas frecuentes para que Google entienda la página."
+      ]
+    },
+    "stack": [
+      "Astro",
+      "JavaScript",
+      "CSS",
+      "JSON-LD"
+    ],
+    "site": "https://costa-viva-demo.netlify.app",
+    "repo": "https://github.com/Amadaney/inmobiliaria-costa-demo",
+    "image": "/images/projects/costa-viva",
+    "note": {
+      "en": "Fictional agency. Properties, prices and testimonials are made up; photos are free-licensed stand-ins.",
+      "es": "Inmobiliaria ficticia. Propiedades, precios y testimonios son inventados; las fotos son de licencia libre."
+    }
+  },
+  {
+    "slug": "filo-barba",
+    "name": "Filo & Barba",
+    "status": "demo",
+    "tag": {
+      "en": "Demo",
+      "es": "Demo"
+    },
+    "kind": {
+      "en": "Barbershop · Queens, NY",
+      "es": "Barbería · Queens, NY"
+    },
+    "summary": {
+      "en": "Book a chair in three steps (service, barber, time) and the shop gets the booking on WhatsApp.",
+      "es": "Reserva en tres pasos (servicio, barbero, hora) y la barbería recibe la cita por WhatsApp."
+    },
+    "details": {
+      "en": [
+        "Three-step booking with free times from a schedule file, in New York time.",
+        "Barber profiles with specialty, years and languages.",
+        "Gallery with a keyboard-friendly photo viewer (Esc closes, arrows move).",
+        "Tests for the schedule logic, AA contrast, reduced-motion support."
+      ],
+      "es": [
+        "Reserva en tres pasos con horas libres desde un archivo de horarios, en hora de Nueva York.",
+        "Perfiles de barberos con especialidad, años de experiencia e idiomas.",
+        "Galería con visor de fotos que funciona con teclado (Esc cierra, flechas avanzan).",
+        "Pruebas de la lógica de horarios, contraste AA y respeto al movimiento reducido."
+      ]
+    },
+    "stack": [
+      "Astro",
+      "TypeScript",
+      "CSS",
+      "Vitest"
+    ],
+    "site": "https://filo-barba-demo.netlify.app",
+    "repo": "https://github.com/Amadaney/barberia-demo",
+    "image": "/images/projects/filo-barba",
+    "note": {
+      "en": "Fictional barbershop. Names, prices and reviews are made up.",
+      "es": "Barbería ficticia. Nombres, precios y reseñas son inventados."
+    }
+  },
+  {
+    "slug": "sonrisa-clara",
+    "name": "Sonrisa Clara Dental",
+    "status": "demo",
+    "tag": {
+      "en": "Demo",
+      "es": "Demo"
+    },
+    "kind": {
+      "en": "Dental office · Houston, TX",
+      "es": "Clínica dental · Houston, TX"
+    },
+    "summary": {
+      "en": "Patients request a visit in English or Spanish and check insurance before they call.",
+      "es": "Los pacientes piden cita en inglés o español y revisan los seguros antes de llamar."
+    },
+    "details": {
+      "en": [
+        "Emergency banner with click-to-call, always at the top.",
+        "Appointment form with accessible validation that sends nothing to a server: it opens WhatsApp with the message ready.",
+        "Services, first-visit steps, team, insurance and FAQ (\"Do you speak Spanish?\").",
+        "Dentist structured data, hreflang and Open Graph."
+      ],
+      "es": [
+        "Aviso de emergencias con botón para llamar, siempre arriba.",
+        "Formulario de cita con validación accesible que no envía nada a un servidor: abre WhatsApp con el mensaje listo.",
+        "Servicios, pasos de la primera visita, equipo, seguros y preguntas frecuentes (\"¿Hablan español?\").",
+        "Datos estructurados de dentista, hreflang y Open Graph."
+      ]
+    },
+    "stack": [
+      "Astro",
+      "TypeScript",
+      "CSS"
+    ],
+    "site": "https://sonrisa-clara-demo.netlify.app",
+    "repo": "https://github.com/Amadaney/clinica-dental-demo",
+    "image": "/images/projects/sonrisa-clara",
+    "note": {
+      "en": "Fictional clinic. Doctors, phone, reviews and hours are made up.",
+      "es": "Clínica ficticia. Doctores, teléfono, reseñas y horarios son inventados."
+    }
+  },
+  {
+    "slug": "brillo-cleaning",
+    "name": "Brillo Cleaning Co.",
+    "status": "demo",
+    "tag": {
+      "en": "Demo",
+      "es": "Demo"
+    },
+    "kind": {
+      "en": "Home cleaning · Charlotte, NC",
+      "es": "Limpieza de casas · Charlotte, NC"
+    },
+    "summary": {
+      "en": "An instant quote: pick rooms and extras, watch the price update and book it on WhatsApp.",
+      "es": "Cotizador al instante: eliges cuartos y extras, ves el precio cambiar y reservas por WhatsApp."
+    },
+    "details": {
+      "en": [
+        "Live price in USD for standard, deep or move-out cleaning, with weekly and monthly discounts.",
+        "On phones, a bar with the total stays on screen while you fill the form.",
+        "Before/after slider that works with the keyboard.",
+        "Vitest tests for the price rules and the WhatsApp message."
+      ],
+      "es": [
+        "Precio en vivo en USD para limpieza normal, profunda o de mudanza, con descuentos semanales y mensuales.",
+        "En el celular, una barra con el total se queda en pantalla mientras llenas el formulario.",
+        "Comparador antes/después que funciona con el teclado.",
+        "Pruebas con Vitest de las reglas de precio y del mensaje de WhatsApp."
+      ]
+    },
+    "stack": [
+      "Astro",
+      "JavaScript",
+      "CSS",
+      "Vitest"
+    ],
+    "site": "https://brillo-cleaning-demo.netlify.app",
+    "repo": "https://github.com/Amadaney/limpieza-demo",
+    "image": "/images/projects/brillo-cleaning",
+    "note": {
+      "en": "Fictional business. Prices, reviews and contact details are examples.",
+      "es": "Negocio ficticio. Precios, reseñas y datos de contacto son de ejemplo."
+    }
+  }
+]

@@ -1,0 +1,57 @@
+---
+/* Sobre mí: texto a la izquierda y una "ficha" con datos clave a la derecha. */
+import SectionHead from "../ui/SectionHead.astro";
+import { useTranslations, type Lang } from "../../i18n/ui";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const facts = [
+  { label: t("about.education"), value: t("about.educationValue") },
+  { label: t("about.before"), value: t("about.beforeValue") },
+  { label: t("about.off"), value: t("about.offValue") },
+  { label: t("about.where"), value: t("about.whereValue") },
+];
+---
+<section id="about" class="section" aria-labelledby="about-title">
+  <div class="container grid">
+    <div class="story">
+      <SectionHead id="about-title" eyebrow={t("about.eyebrow")} title={t("about.title")} />
+      <p class="big" data-reveal>{t("about.p1")}</p>
+      <p data-reveal>{t("about.p2")}</p>
+    </div>
+    <dl class="facts" data-reveal="right">
+      {facts.map((f) => (
+        <div class="fact">
+          <dt class="pixel-label">{f.label}</dt>
+          <dd>{f.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--space-8); align-items: center; }
+  .story { display: grid; gap: var(--space-4); }
+  .story :global(.section-head) { margin-bottom: var(--space-2); }
+  .story p { color: var(--muted); max-width: 38rem; }
+  .story .big { font-size: var(--text-lg); color: var(--text); }
+  .facts {
+    display: grid;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    padding: var(--space-2) var(--space-6);
+  }
+  .fact { display: grid; gap: var(--space-1); padding: var(--space-5) 0; }
+  .fact + .fact { border-top: 1px dashed var(--line); }
+  dt { color: var(--accent); font-size: 0.75rem; }
+  dd { margin: 0; font-size: var(--text-base); }
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: 1fr; gap: var(--space-6); }
+    .facts { padding: var(--space-1) var(--space-5); }
+  }
+</style>

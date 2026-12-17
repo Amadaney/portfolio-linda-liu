@@ -1,0 +1,100 @@
+---
+/* Servicios: lista editorial numerada (distinta de las tarjetas de proyectos).
+   El precio "desde" se muestra solo si profile.showPrices es true. */
+import SectionHead from "../ui/SectionHead.astro";
+import Button from "../ui/Button.astro";
+import services from "../../data/services.json";
+import profile from "../../data/profile.json";
+import { useTranslations, pick, type Lang } from "../../i18n/ui";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const icons: Record<string, string> = {
+  spark: "M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6",
+  chat: "M4 5h16v11H9l-5 4z M8 9h8M8 12h5",
+  menu: "M6 3h12v18H6z M9 7h6M9 11h6M9 15h4",
+  globe: "M12 3a9 9 0 100 18 9 9 0 000-18z M3 12h18 M12 3c3 3 3 15 0 18 M12 3c-3 3-3 15 0 18",
+};
+---
+<section id="services" class="section services" aria-labelledby="services-title">
+  <div class="container grid">
+    <div class="intro">
+      <SectionHead id="services-title" eyebrow={t("services.eyebrow")} title={t("services.title")} />
+      <p class="note" data-reveal>{t("services.note")}</p>
+      <div data-reveal><Button href="#contact">{t("services.cta")}</Button></div>
+    </div>
+
+    <ol class="list">
+      {services.map((s, i) => (
+        <li class="row" data-reveal style={`transition-delay: ${i * 70}ms`}>
+          <span class="num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d={icons[s.icon]} /></svg>
+          </span>
+          <div class="text">
+            <h3>{pick(s.title, lang)}</h3>
+            <p>{pick(s.text, lang)}</p>
+          </div>
+          {profile.showPrices && s.price && (
+            <span class="price">{t("services.from")} <strong>{s.price}</strong></span>
+          )}
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .services { background: var(--surface-2); }
+  :global([data-theme="dark"]) .services { background: color-mix(in srgb, var(--surface) 55%, var(--bg)); }
+  .grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: var(--space-8); align-items: start; }
+  .intro { position: sticky; top: 100px; display: grid; gap: var(--space-5); justify-items: start; }
+  .intro :global(.section-head) { margin-bottom: 0; }
+  .note { color: var(--muted); max-width: 30rem; }
+
+  .list { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+  .row {
+    display: grid;
+    grid-template-columns: auto auto 1fr auto;
+    gap: var(--space-4);
+    align-items: start;
+    padding: var(--space-6) 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .num { font-family: var(--font-display); font-style: italic; font-size: var(--text-lg); color: var(--muted); padding-top: 0.2rem; min-width: 2ch; }
+  .icon {
+    width: 44px; height: 44px;
+    display: grid; place-items: center;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--accent);
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+  .row:hover .icon { transform: rotate(-8deg) scale(1.06); }
+  .icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  h3 { font-size: var(--text-xl); margin-bottom: var(--space-2); }
+  .text p { color: var(--muted); }
+  .price {
+    white-space: nowrap;
+    font-size: var(--text-sm);
+    color: var(--muted);
+    padding: 0.35rem 0.8rem;
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+  .price strong { color: var(--text); font-family: var(--font-display); font-size: 1.05rem; }
+
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: 1fr; gap: var(--space-6); }
+    .intro { position: static; }
+  }
+  @media (max-width: 520px) {
+    .row { grid-template-columns: auto 1fr; }
+    .num { display: none; }
+    .price { grid-column: 2; justify-self: start; }
+  }
+</style>

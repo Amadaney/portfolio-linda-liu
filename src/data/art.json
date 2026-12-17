@@ -1,0 +1,9 @@
+{
+  "_comment": "Mientras items esté vacío, la sección Arte no se muestra. Cada item: { id, title: {en, es}, category (una de filters), image: '/images/art/nombre', width, height, alt: {en, es} }",
+  "filters": [
+    { "id": "digital", "label": { "en": "Digital", "es": "Digital" } },
+    { "id": "traditional", "label": { "en": "Traditional", "es": "Tradicional" } },
+    { "id": "pixel", "label": { "en": "Pixel art", "es": "Pixel art" } }
+  ],
+  "items": []
+}

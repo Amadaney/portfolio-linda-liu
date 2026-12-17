@@ -1,0 +1,42 @@
+[
+  {
+    "id": "landing",
+    "icon": "spark",
+    "title": { "en": "Landing pages", "es": "Landing pages" },
+    "text": {
+      "en": "One page that says what you sell, where you are and how to reach you. Ready in about a week.",
+      "es": "Una página que dice qué vendes, dónde estás y cómo contactarte. Lista en más o menos una semana."
+    },
+    "price": "$150"
+  },
+  {
+    "id": "whatsapp",
+    "icon": "chat",
+    "title": { "en": "Bookings and WhatsApp orders", "es": "Reservas y pedidos por WhatsApp" },
+    "text": {
+      "en": "Customers pick a service, a time or a product and the order lands on your WhatsApp, already written. No apps, no fees.",
+      "es": "El cliente elige servicio, hora o producto y el pedido te llega escrito a WhatsApp. Sin apps ni comisiones."
+    },
+    "price": null
+  },
+  {
+    "id": "menu",
+    "icon": "menu",
+    "title": { "en": "Digital menus", "es": "Menús digitales" },
+    "text": {
+      "en": "A menu guests open from a QR code, plus a printable PDF and a panel to change prices and photos yourself.",
+      "es": "Un menú que se abre con un QR, más un PDF para imprimir y un panel para cambiar precios y fotos tú misma."
+    },
+    "price": null
+  },
+  {
+    "id": "bilingual",
+    "icon": "globe",
+    "title": { "en": "Bilingual sites", "es": "Sitios bilingües" },
+    "text": {
+      "en": "English and Spanish written by someone who speaks to both sides of your clientele, not a translate button.",
+      "es": "Inglés y español escritos pensando en tus dos tipos de clientes, no un botón de traducir."
+    },
+    "price": null
+  }
+]
