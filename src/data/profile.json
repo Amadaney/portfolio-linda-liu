@@ -8,7 +8,10 @@
   "email": "linliu.dev@gmail.com",
   "linkedin": "https://www.linkedin.com/in/linda-liu-pin-b01486410",
   "github": "https://github.com/Amadaney",
-  "cv": "/cv/linda-liu-cv.pdf",
+  "cv": {
+    "en": "/cv/linda-liu-cv.pdf",
+    "es": "/cv/linda-liu-cv-es.pdf"
+  },
   "location": {
     "city": "Jipijapa",
     "region": "Manabí",

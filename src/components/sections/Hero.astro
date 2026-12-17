@@ -45,7 +45,7 @@ const stars = [
       <p class="lead" data-reveal style="transition-delay: 160ms">{t("hero.lead")}</p>
       <div class="actions on-sky" data-reveal style="transition-delay: 240ms">
         <Button href="#projects">{t("hero.ctaProjects")} <span aria-hidden="true">↓</span></Button>
-        <Button href={profile.cv} variant="ghost" download>{t("hero.ctaCv")}</Button>
+        <Button href={profile.cv[lang]} variant="ghost" download>{t("hero.ctaCv")}</Button>
       </div>
       <ul class="facts" data-reveal style="transition-delay: 320ms">
         <li><span class="dot" aria-hidden="true"></span>{t("hero.timezone")}</li>
