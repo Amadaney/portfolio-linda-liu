@@ -10,7 +10,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "check:contrast": "node scripts/contraste.mjs"
+    "check:contrast": "node scripts/contraste.mjs",
+    "foto": "node scripts/optimizar-foto.mjs"
   },
   "dependencies": {
     "@fontsource/fraunces": "^5.3.2",
