@@ -94,3 +94,7 @@ a { color: var(--accent); text-underline-offset: 0.2em; }
 
 /* Con un diálogo abierto, la página de atrás no se desplaza */
 html:has(dialog[open]) { overflow: hidden; }
+
+/* Las animaciones de entrada (data-reveal="right") arrancan corridas a la derecha:
+   clip evita el scroll horizontal en celular sin romper position: sticky. */
+body { overflow-x: clip; }

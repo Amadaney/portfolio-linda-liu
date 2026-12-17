@@ -13,6 +13,7 @@ import Art from "./sections/Art.astro";
 import About from "./sections/About.astro";
 import Contact from "./sections/Contact.astro";
 import SiteFooter from "./sections/SiteFooter.astro";
+import Cats from "./cats/Cats.astro";
 import profile from "../data/profile.json";
 import art from "../data/art.json";
 import { useTranslations, pick, type Lang } from "../i18n/ui";
@@ -55,4 +56,5 @@ const person = {
   <SiteFooter lang={lang} />
   <!-- Escenario de Daemon y Crystal (Fase 3). Se llena desde src/components/cats/. -->
   <div id="cats-stage" aria-hidden="true"></div>
+  <Cats lang={lang} />
 </BaseLayout>

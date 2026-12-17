@@ -46,7 +46,8 @@ const facts = [
     box-shadow: var(--shadow-card);
     padding: var(--space-2) var(--space-6);
   }
-  .fact { display: grid; gap: var(--space-1); padding: var(--space-5) 0; }
+  .facts { min-width: 0; }
+  .fact { display: grid; gap: var(--space-1); padding: var(--space-5) 0; min-width: 0; overflow-wrap: anywhere; }
   .fact + .fact { border-top: 1px dashed var(--line); }
   dt { color: var(--accent); font-size: 0.75rem; }
   dd { margin: 0; font-size: var(--text-base); }
