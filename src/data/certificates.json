@@ -1,0 +1,16 @@
+[
+  {
+    "id": "prompters-ecuador",
+    "title": { "en": "10,000 Prompters Ecuador", "es": "10,000 Prompters Ecuador" },
+    "topic": { "en": "Prompt engineering for AI systems", "es": "Ingeniería de prompts para sistemas de IA" },
+    "issuer": {
+      "en": "Government of Ecuador and the United Arab Emirates (1 Million Prompters, Dubai Future Foundation)",
+      "es": "Gobierno de Ecuador y Emiratos Árabes Unidos (1 Million Prompters, Dubai Future Foundation)"
+    },
+    "image": "/images/certificates/prompters-ecuador",
+    "alt": {
+      "en": "Certificate of completion of the 10,000 Prompters Ecuador program, issued to Linda Liu",
+      "es": "Certificado de finalización del programa 10,000 Prompters Ecuador, a nombre de Linda Liu"
+    }
+  }
+]
