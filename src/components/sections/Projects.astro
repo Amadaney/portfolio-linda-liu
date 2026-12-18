@@ -4,6 +4,7 @@
  * trackpad o las flechas del teclado) y botones anterior/siguiente.
  * Cada tarjeta abre un <dialog> con el detalle técnico.
  * Para agregar un proyecto: una entrada nueva en src/data/projects.json.
+ * El filtro usa "status": live (en uso), demo (en venta), progress, thesis.
  */
 import SectionHead from "../ui/SectionHead.astro";
 import Tag from "../ui/Tag.astro";
@@ -15,10 +16,24 @@ import { useTranslations, pick, type Lang } from "../../i18n/ui";
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
+
+// Filtro por estado: solo aparecen los botones de estados que tienen proyectos.
+const order = ["live", "demo", "progress", "thesis"] as const;
+const filters = [
+  { key: "all", count: projects.length },
+  ...order.map((key) => ({ key, count: projects.filter((p) => p.status === key).length })).filter((f) => f.count > 0),
+];
 ---
 <section id="projects" class="section projects" aria-labelledby="projects-title">
   <div class="container">
     <SectionHead id="projects-title" eyebrow={t("projects.eyebrow")} title={t("projects.title")} lead={t("projects.lead")} />
+    <div class="filters" role="group" aria-label={t("projects.filter")} data-project-filters>
+      {filters.map((f) => (
+        <button type="button" class="chip" data-filter={f.key} aria-pressed={f.key === "all" ? "true" : "false"} aria-controls="projects-track">
+          {t(`projects.f.${f.key}` as any)} <span class="n">{f.count}</span>
+        </button>
+      ))}
+    </div>
     <div class="controls" data-carousel-controls>
       <button type="button" class="arrow" data-dir="-1" aria-label={t("projects.prev")} aria-controls="projects-track">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
@@ -31,7 +46,7 @@ const t = useTranslations(lang);
 
   <ul id="projects-track" class="track" role="list" tabindex="0" aria-label={t("projects.title")} data-carousel data-reveal>
     {projects.map((p) => (
-      <li class="slide" data-cat-perch="card">
+      <li class="slide" data-cat-perch="card" data-status={p.status}>
         <article class="card">
           <div class="thumb">
             {p.image ? (
@@ -60,7 +75,7 @@ const t = useTranslations(lang);
       </li>
     ))}
   </ul>
-  <p class="container counter" aria-hidden="true"><span data-carousel-count>1</span> {t("projects.counter")} {projects.length}</p>
+  <p class="container counter" aria-hidden="true"><span data-carousel-count>1</span> {t("projects.counter")} <span data-carousel-total>{projects.length}</span></p>
 
   {projects.map((p) => <ProjectModal project={p} lang={lang} />)}
 </section>
@@ -146,9 +161,29 @@ const t = useTranslations(lang);
   .arrow-mini { transition: transform var(--dur-fast) var(--ease-out); }
   .card:hover .arrow-mini { transform: translateX(4px); }
 
+  .filters { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-5); padding-right: 120px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    min-height: 40px; padding: 0 0.95rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--text);
+    font: 600 var(--text-sm) / 1 var(--font-body);
+    cursor: pointer;
+    transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease, color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out);
+  }
+  .chip:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .chip:active { transform: scale(0.97); }
+  .chip .n { font-size: 0.75rem; padding: 0.1rem 0.45rem; border-radius: var(--radius-pill); background: var(--surface-2); font-variant-numeric: tabular-nums; }
+  .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent, #fff); }
+  .chip[aria-pressed="true"] .n { background: color-mix(in srgb, currentColor 22%, transparent); }
+  .slide[hidden] { display: none; }
+
   .counter { font-size: var(--text-sm); color: var(--muted); font-variant-numeric: tabular-nums; }
 
   @media (max-width: 640px) {
+    .filters { padding-right: 0; }
     .controls { position: static; margin-top: calc(-1 * var(--space-3)); margin-bottom: var(--space-5); }
   }
 </style>
@@ -158,10 +193,12 @@ const t = useTranslations(lang);
   const track = document.querySelector<HTMLElement>("[data-carousel]");
   const buttons = document.querySelectorAll<HTMLButtonElement>("[data-carousel-controls] [data-dir]");
   const count = document.querySelector<HTMLElement>("[data-carousel-count]");
+  const total = document.querySelector<HTMLElement>("[data-carousel-total]");
+  const chips = document.querySelectorAll<HTMLButtonElement>("[data-project-filters] [data-filter]");
 
   if (track) {
     const step = () => {
-      const slide = track.querySelector<HTMLElement>(".slide");
+      const slide = track.querySelector<HTMLElement>(".slide:not([hidden])");
       const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
       return slide ? slide.offsetWidth + gap : track.clientWidth;
     };
@@ -170,8 +207,22 @@ const t = useTranslations(lang);
       buttons.forEach((b) => {
         b.disabled = b.dataset.dir === "-1" ? track.scrollLeft <= 2 : track.scrollLeft >= max;
       });
-      if (count) count.textContent = String(Math.min(Math.round(track.scrollLeft / step()) + 1, track.children.length));
+      const visible = track.querySelectorAll(".slide:not([hidden])").length;
+      if (total) total.textContent = String(visible);
+      if (count) count.textContent = String(Math.min(Math.round(track.scrollLeft / step()) + 1, visible));
     };
+    // Filtro: oculta las tarjetas de otros estados y vuelve al inicio.
+    chips.forEach((chip) =>
+      chip.addEventListener("click", () => {
+        const key = chip.dataset.filter;
+        chips.forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
+        track.querySelectorAll<HTMLElement>(".slide").forEach((s) => {
+          s.hidden = key !== "all" && s.dataset.status !== key;
+        });
+        track.scrollTo({ left: 0 });
+        update();
+      })
+    );
     buttons.forEach((b) =>
       b.addEventListener("click", () => {
         const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
