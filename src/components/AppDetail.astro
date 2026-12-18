@@ -1,0 +1,203 @@
+---
+/*
+ * Página "Ver cómo funciona" de una app. La usan src/pages/apps/[slug].astro
+ * (inglés) y src/pages/es/apps/[slug].astro (español).
+ * Todo el contenido sale de src/data/apps.json; los planes, de Plans.astro.
+ */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "./sections/SiteHeader.astro";
+import SiteFooter from "./sections/SiteFooter.astro";
+import SectionHead from "./ui/SectionHead.astro";
+import Plans from "./ui/Plans.astro";
+import Cats from "./cats/Cats.astro";
+import art from "../data/art.json";
+import { appName, appPath, platformLabel, type App, type Platform } from "../lib/apps";
+import { useTranslations, pick, homePath, type Lang } from "../i18n/ui";
+
+interface Props { app: App; lang: Lang }
+const { app, lang } = Astro.props;
+const t = useTranslations(lang);
+const name = appName(app, lang);
+const other: Lang = lang === "en" ? "es" : "en";
+const home = homePath(lang);
+// Solo las apps disponibles tienen página, así que estos campos existen.
+const a = app as Extract<App, { slug: "life-2027" }>;
+const img = (base: string, w = 1120) => `${base}-${w}.webp`;
+---
+<BaseLayout
+  title={`${name} · ${t("apps.eyebrow")} · Linda Liu`}
+  description={pick(a.summary, lang)}
+  lang={lang}
+  alternates={{ en: appPath(app.slug, "en"), es: appPath(app.slug, "es") }}
+  ogImage={img(a.image)}
+>
+  <div id="top"></div>
+  <SiteHeader lang={lang} showArt={art.items.length > 0} base={home} altHref={appPath(app.slug, other)} />
+  <main id="main">
+    <section class="intro" aria-labelledby="app-title">
+      <div class="container intro-grid">
+        <div class="copy">
+          <a class="back" href={`${home}#apps`}><span aria-hidden="true">←</span> {t("apps.back")}</a>
+          <p class="pixel-label eyebrow">{t("apps.eyebrow")}</p>
+          <h1 id="app-title" data-cat-perch>{name}</h1>
+          <p class="lead">{pick(a.summary, lang)}</p>
+          <ul class="platforms" aria-label={t("apps.platforms")}>
+            {(a.platforms as Platform[]).map((p) => <li class="pixel-label">{platformLabel[p]}</li>)}
+          </ul>
+          <div class="actions">
+            <a class="btn primary" href={a.demo} target="_blank" rel="noopener">{t("apps.try")}<span class="sr-only"> {t("external")}</span></a>
+            <a class="btn ghost" href="#plans">{t("apps.plansEyebrow")}</a>
+          </div>
+          <p class="note">{t("apps.demoNote")}</p>
+        </div>
+        <figure class="shot hero-shot">
+          <img src={img(a.image)} srcset={`${img(a.image, 640)} 640w, ${img(a.image)} 1120w`} sizes="(max-width: 860px) 92vw, 620px" width="1120" height="700" alt={lang === "es" ? `Panel de inicio de ${name} con datos de ejemplo` : `${name} home dashboard with sample data`} fetchpriority="high" />
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="steps-title">
+      <div class="container">
+        <SectionHead id="steps-title" eyebrow={name} title={t("apps.stepsTitle")} lead={pick(a.intro, lang)} />
+        <ol class="steps">
+          {a.steps.map((s, i) => (
+            <li class="step" data-reveal>
+              <figure class="shot">
+                <img src={img(s.image)} srcset={`${img(s.image, 640)} 640w, ${img(s.image)} 1120w`} sizes="(max-width: 860px) 92vw, 640px" width="1120" height="700" alt={pick(s.title, lang)} loading="lazy" decoding="async" />
+              </figure>
+              <div class="step-text">
+                <span class="num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                <h3>{pick(s.title, lang)}</h3>
+                <p>{pick(s.text, lang)}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="section alt" aria-labelledby="styles-title">
+      <div class="container">
+        <SectionHead id="styles-title" eyebrow={t("apps.stylesEyebrow")} title={t("apps.stylesTitle")} />
+        <ul class="styles" role="list">
+          {a.styles.map((s) => (
+            <li data-reveal>
+              <figure class="shot">
+                <img src={img(s.image, 640)} width="640" height="400" alt="" loading="lazy" decoding="async" />
+                <figcaption>{pick(s.name, lang)}</figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+
+        <div class="features-grid">
+          <div class="features" data-reveal>
+            <h3>{t("apps.featuresTitle")}</h3>
+            <ul>
+              {pick<string[]>(a.features, lang).map((f) => <li>{f}</li>)}
+            </ul>
+            <h3>{t("apps.dataTitle")}</h3>
+            <p>{t("apps.dataText")}</p>
+            <p class="stack"><span>{t("apps.stack")}:</span> {a.stack.join(" · ")}</p>
+          </div>
+          <figure class="phone" data-reveal>
+            <img src={`${a.mobile}.webp`} width="390" height="844" alt={lang === "es" ? `${name} en un celular` : `${name} on a phone`} loading="lazy" decoding="async" />
+            <figcaption>
+              <strong>{t("apps.mobileTitle")}</strong>
+              {t("apps.mobileText")}
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="plans" class="section" aria-labelledby="plans-title">
+      <div class="container">
+        <SectionHead id="plans-title" eyebrow={t("apps.plansEyebrow")} title={t("apps.plansTitle")} lead={t("apps.plansLead")} />
+        <Plans lang={lang} appName={name} demo={a.demo} />
+      </div>
+    </section>
+  </main>
+  <SiteFooter lang={lang} />
+  <div id="cats-stage" aria-hidden="true"></div>
+  <Cats lang={lang} />
+</BaseLayout>
+
+<style>
+  /* Cielo arriba, igual que la portada: así la barra se lee en blanco. */
+  .intro {
+    background: var(--sky);
+    color: var(--sky-text);
+    padding: calc(68px + var(--space-7)) 0 var(--space-8);
+  }
+  :global([data-theme="light"]) .intro {
+    background: linear-gradient(180deg, #2B2440 0%, #5A3F7A 50%, #835482 100%);
+  }
+  :global([data-theme="dark"]) .intro { border-bottom: 1px solid var(--line); }
+  .intro-grid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: var(--space-7); align-items: center; }
+  .copy { display: grid; gap: var(--space-4); justify-items: start; }
+  .back { color: var(--sky-muted); font-size: var(--text-sm); font-weight: 600; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; gap: var(--space-2); }
+  .back:hover { color: var(--sky-text); text-decoration: underline; }
+  .eyebrow { color: var(--sky-muted); }
+  h1 { font-size: var(--text-hero); line-height: 1; }
+  .lead { font-size: var(--text-lg); color: var(--sky-muted); max-width: 32rem; }
+  .platforms { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .platforms li {
+    padding: 0.3rem 0.65rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid color-mix(in srgb, var(--sky-text) 40%, transparent);
+    font-size: 0.75rem; line-height: 1;
+  }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 48px;
+    padding: 0.85rem 1.5rem;
+    border-radius: var(--radius-pill);
+    font: 600 var(--text-base) / 1 var(--font-body);
+    text-decoration: none;
+    border: 1.5px solid transparent;
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .intro .primary { background: var(--sky-text); color: #2B2440; }
+  .intro .ghost { color: var(--sky-text); border-color: color-mix(in srgb, var(--sky-text) 45%, transparent); }
+  .note { font-size: var(--text-sm); color: var(--sky-muted); }
+
+  .shot { margin: 0; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--line); background: var(--surface-2); box-shadow: var(--shadow-card); }
+  .shot img { width: 100%; height: auto; }
+  .hero-shot { border-color: color-mix(in srgb, var(--sky-text) 25%, transparent); box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.5); }
+
+  .steps { list-style: none; padding: 0; display: grid; gap: var(--space-8); }
+  .step { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: var(--space-7); align-items: center; }
+  .step:nth-child(even) .shot { order: 2; }
+  .step-text { display: grid; gap: var(--space-3); }
+  .num { font-family: var(--font-display); font-style: italic; font-size: var(--text-xl); color: var(--accent); }
+  .step-text h3 { font-size: var(--text-xl); }
+  .step-text p { color: var(--muted); font-size: var(--text-lg); }
+
+  .alt { background: var(--surface-2); }
+  :global([data-theme="dark"]) .alt { background: color-mix(in srgb, var(--surface) 55%, var(--bg)); }
+  .styles { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
+  .styles figcaption { padding: var(--space-3) var(--space-4); font-size: var(--text-sm); font-weight: 600; background: var(--surface); border-top: 1px solid var(--line); }
+
+  .features-grid { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: var(--space-8); align-items: start; margin-top: var(--space-8); }
+  .features { display: grid; gap: var(--space-4); }
+  .features h3 { font-size: var(--text-xl); }
+  .features ul { padding-left: 1.2rem; display: grid; gap: var(--space-2); }
+  .features li::marker { color: var(--accent); }
+  .features p { color: var(--muted); }
+  .stack span { font-weight: 600; color: var(--text); }
+  .phone { margin: 0; display: grid; gap: var(--space-4); }
+  .phone img { border-radius: 32px; border: 6px solid var(--text); box-shadow: var(--shadow-card); max-height: 560px; width: auto; object-fit: cover; object-position: top; aspect-ratio: 390 / 700; }
+  .phone figcaption { display: grid; gap: var(--space-1); color: var(--muted); font-size: var(--text-sm); }
+  .phone strong { color: var(--text); font-size: var(--text-base); }
+
+  @media (max-width: 860px) {
+    .intro-grid, .step, .features-grid { grid-template-columns: 1fr; gap: var(--space-6); }
+    .step:nth-child(even) .shot { order: 0; }
+    .styles { grid-template-columns: 1fr; }
+    .phone { justify-items: center; text-align: center; }
+    .phone img { max-height: 520px; }
+  }
+</style>

@@ -1,0 +1,11 @@
+---
+/* "See how it works": one page per available app (data in src/data/apps.json). */
+import AppDetail from "../../components/AppDetail.astro";
+import { availableApps, type App } from "../../lib/apps";
+
+export function getStaticPaths() {
+  return availableApps.map((app) => ({ params: { slug: app.slug }, props: { app } }));
+}
+const { app } = Astro.props as { app: App };
+---
+<AppDetail app={app} lang="en" />
