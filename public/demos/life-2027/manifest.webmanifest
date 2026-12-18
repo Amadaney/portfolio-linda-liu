@@ -1,0 +1,11 @@
+{
+  "name": "Life 2027",
+  "short_name": "Life 2027",
+  "description": "Tu día, tu dinero, tus metas y lo que aprendes, en un solo panel.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F6EEE6",
+  "theme_color": "#6D3B22",
+  "lang": "es",
+  "icons": [{ "src": "./icono.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
