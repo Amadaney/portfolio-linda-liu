@@ -89,3 +89,73 @@ que se fusiona algo en `main`. La configuración se hará en la Fase 5.
 | 3    | Daemon y Crystal                                              | Pendiente  |
 | 4    | Pulido: rendimiento, accesibilidad, SEO, cabeceras            | Pendiente  |
 | 5    | Publicación en Netlify y dominio                              | Pendiente  |
+
+## Apps y MicroApps
+
+Sección `#apps` de la portada y una página "Ver cómo funciona" por app
+(`/apps/<slug>/` y `/es/apps/<slug>/`). Todo sale de **`src/data/apps.json`**.
+
+- **Cambiar precios o días de prueba:** solo los números de `pricing` en
+  `apps.json` (`trialDays` puede ser 7 o 30). El ahorro del plan anual y el
+  precio por mes se calculan solos (`src/lib/apps.ts`).
+- **Activar un botón de pago:** pega el link de pago en `pricing.checkoutUrl`
+  (`monthly`, `yearly`, `lifetime`). Vacío = "Muy pronto" + enlace a WhatsApp.
+- **Pasar una app de "Muy pronto" a disponible:** cambia `status` a
+  `"available"` y agrega `image`, `demo`, `intro`, `steps`, `styles`, `mobile`,
+  `features` y `stack` (copia la forma de `life-2027`). La página de detalle se
+  crea sola.
+- **Capturas:** siempre con la **demo** (datos inventados), nunca con datos
+  reales. Van en `public/images/apps/<slug>/` en WebP (640 y 1120 px de ancho).
+- **Demo web de Life 2027:** `public/demos/life-2027/` es el build de la app
+  hecho desde una copia **sin** `linda.local.ts` (solo la usuaria de ejemplo
+  "Ana"). Para actualizarla: copia la carpeta de la app sin `linda.local.ts` ni
+  `.env*`, corre `npx vite build`, reemplaza esa carpeta y revisa que no
+  aparezcan datos reales.
+
+### Precios propuestos (USD, placeholders)
+
+| Plan | Precio | Por qué |
+| :--- | :--- | :--- |
+| Prueba gratis | 7 días (o 30) | Suficiente para armar el panel y anotar una semana. |
+| Mensual | $2.99 | Accesible en Latam y por debajo de los planners de EE. UU. ($4–8). |
+| Anual | $24.99 | ≈ $2.08 al mes, ahorra 30 %. Es el plan a empujar (ver comisiones). |
+| Compra única | $39 | ≈ 13 meses del mensual; incluye 1 año de actualizaciones. |
+
+Ojo: las plataformas cobran un fijo por venta (≈ $0.50). En un pago de $2.99
+eso es ~20 %; en el anual baja a ~7 %. Por eso conviene destacar el anual.
+
+### ¿Con qué cobrar? (freelance en Ecuador)
+
+> Comisiones y países según la información pública a mediados de 2026:
+> **revisa las páginas de precios antes de abrir la cuenta.**
+
+| Plataforma | Comisión aprox. | Suscripción + prueba gratis | Licencias / activación | Ecuador |
+| :--- | :--- | :--- | :--- | :--- |
+| **Lemon Squeezy** | 5 % + $0.50 | Sí | **Sí, incluidas** (API para activar y validar) | Cobras como persona; paga por banco o PayPal. Es *merchant of record*: ellos cobran y declaran el IVA/impuestos de cada país. |
+| **Gumroad** | 10 % + $0.50 | Sí (membresías) | Sí, básicas (verificar clave) | Muy fácil de abrir; pago por PayPal. También *merchant of record*. |
+| **Paddle** | 5 % + $0.50 | Sí | No incluidas: hay que programarlas | Revisión de negocio más estricta; pensado para empresas SaaS. |
+| **Stripe** | 2.9 % + $0.30 | Sí | No incluidas | **No abre cuentas a personas en Ecuador.** Haría falta una LLC en EE. UU. (Stripe Atlas, ~$500 + gastos anuales) y declarar impuestos tú misma. |
+
+**Recomendación: Lemon Squeezy.** Trae suscripciones, prueba gratis y claves
+de licencia con activación en el mismo lugar, se encarga de los impuestos de
+cada país y paga a Ecuador. Gumroad es el plan B si quieres empezar en una
+tarde (cobra el doble). Lemon Squeezy ahora es de Stripe: si cambian sus
+condiciones, Paddle es la alternativa con el mismo modelo.
+
+### Qué falta para cobrar de verdad
+
+1. **Cuenta** en la plataforma elegida (la abre Linda) y un producto por app
+   con 3 variantes: mensual, anual y compra única, más la prueba gratis.
+2. **Licencias en la app:** pantalla "Activar" donde se pega la clave; la app
+   la valida con la API de la plataforma, guarda el estado y vuelve a validar
+   cada cierto tiempo (con unos días de gracia sin internet). La prueba cuenta
+   7/30 días desde el primer uso.
+3. **Descargas:** Mac (app de escritorio, por ejemplo con Tauri, firmada y
+   notarizada con una cuenta de Apple Developer, $99/año) y Android (PWA o APK
+   fuera de la tienda). En Google Play y la Mac App Store las suscripciones
+   *dentro* de la app deben pasar por su sistema de cobro (15–30 %), así que
+   conviene vender por la web.
+4. **Páginas legales:** términos, privacidad y reembolsos (las pide la
+   plataforma de pago).
+5. **SRI:** los ingresos del exterior se declaran con el RUC como cualquier
+   otro ingreso de la freelance.
