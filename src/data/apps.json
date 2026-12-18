@@ -1,0 +1,125 @@
+{
+  "_comment": "Apps y MicroApps. Precios en USD: cambia SOLO los números de 'pricing' y se actualizan la sección y todas las páginas de detalle. trialDays: 7 (o 30). checkoutUrl: vacío = 'Muy pronto'; cuando haya Lemon Squeezy/Paddle/Gumroad, pega aquí el link de pago de cada plan.",
+  "pricing": {
+    "currency": "USD",
+    "trialDays": 7,
+    "monthly": 2.99,
+    "yearly": 24.99,
+    "lifetime": 39,
+    "checkoutUrl": { "monthly": "", "yearly": "", "lifetime": "" }
+  },
+  "apps": [
+    {
+      "slug": "life-2027",
+      "name": "Life 2027",
+      "status": "available",
+      "image": "/images/apps/life-2027/inicio-claro",
+      "demo": "/demos/life-2027/",
+      "platforms": ["mac", "android", "web"],
+      "summary": {
+        "en": "Run your year in one place: habits, budget, goals, courses and job applications.",
+        "es": "Organiza tu año en un solo lugar: hábitos, presupuesto, metas, cursos y postulaciones."
+      },
+      "intro": {
+        "en": "One place to run your year: daily habits, a budget with category limits, yearly goals that update themselves, courses and job applications. Build your own dashboard (drag, resize or hide widgets) and switch between styles in light and dark mode. Your data stays yours: on your device or in your own Google Drive, with Excel export.",
+        "es": "Una app para organizar el año en un solo lugar: hábitos del día, presupuesto con topes por categoría, metas anuales que se calculan solas, cursos y postulaciones. El panel se arma a tu gusto (arrastras, cambias el tamaño u ocultas los widgets) y tiene estilos intercambiables en modo claro y oscuro. Tus datos son tuyos: se guardan en tu dispositivo o en tu Google Drive y se exportan a Excel."
+      },
+      "steps": [
+        {
+          "image": "/images/apps/life-2027/inicio-oscuro",
+          "title": { "en": "Open your dashboard", "es": "Abre tu panel" },
+          "text": {
+            "en": "See at a glance what's left of your monthly budget, today's habits, your accounts, steps and mood.",
+            "es": "Ve de un vistazo cuánto te queda del presupuesto del mes, tus hábitos de hoy, tus cuentas, pasos y ánimo."
+          }
+        },
+        {
+          "image": "/images/apps/life-2027/anotar",
+          "title": { "en": "Jot it down like a message", "es": "Anota como si fuera un mensaje" },
+          "text": {
+            "en": "Quick note: type \"slept 7 h, walked 5000 steps, spent $2\" and the app shows you what it understood before saving.",
+            "es": "Anotar rápido: escribe \"dormí 7 h, caminé 5000 pasos, gasté $2\" y la app te muestra lo que entendió antes de guardar."
+          }
+        },
+        {
+          "image": "/images/apps/life-2027/dinero",
+          "title": { "en": "Keep your money on track", "es": "Lleva tu dinero al día" },
+          "text": {
+            "en": "Several accounts, transfers between them and a spending limit per category, with a pace line that tells you if you're on track.",
+            "es": "Varias cuentas, transferencias entre ellas y un tope por categoría, con una línea de ritmo que te dice si vas bien."
+          }
+        },
+        {
+          "image": "/images/apps/life-2027/metas",
+          "title": { "en": "Watch your goals fill up", "es": "Mira cómo avanzan tus metas" },
+          "text": {
+            "en": "Yearly goals fill up on their own with what you log: exercise, sleep, screen time, courses and applications.",
+            "es": "Las metas del año se llenan solas con lo que anotas: ejercicio, sueño, tiempo de pantalla, cursos y postulaciones."
+          }
+        }
+      ],
+      "styles": [
+        { "image": "/images/apps/life-2027/inicio-claro", "name": { "en": "Salon · light", "es": "Salón · claro" } },
+        { "image": "/images/apps/life-2027/estilo-rose", "name": { "en": "Rose · light", "es": "Rosa · claro" } },
+        { "image": "/images/apps/life-2027/estilo-bosque", "name": { "en": "Forest · dark", "es": "Bosque · oscuro" } }
+      ],
+      "mobile": "/images/apps/life-2027/movil-390",
+      "features": {
+        "en": [
+          "Dashboard you build yourself: drag, resize or hide widgets.",
+          "7 color styles, each in light and dark mode.",
+          "Budget with several accounts, transfers and limits per category.",
+          "Daily habits, streak, sleep, steps and mood.",
+          "Yearly goals that update with what you log.",
+          "Courses and job applications in one list.",
+          "Connects to your own Google Sheets and exports to Excel.",
+          "Works on a computer and on a phone."
+        ],
+        "es": [
+          "Panel que armas tú: arrastra, cambia el tamaño u oculta widgets.",
+          "7 estilos de color, cada uno en modo claro y oscuro.",
+          "Presupuesto con varias cuentas, transferencias y topes por categoría.",
+          "Hábitos del día, racha, sueño, pasos y ánimo.",
+          "Metas anuales que se actualizan con lo que anotas.",
+          "Cursos y postulaciones en una sola lista.",
+          "Se conecta a tus propias hojas de Google Sheets y exporta a Excel.",
+          "Funciona en la computadora y en el celular."
+        ]
+      },
+      "stack": ["React", "TypeScript", "Vite", "dnd-kit", "SVG", "Vitest"]
+    },
+    {
+      "slug": "inventario-negocio",
+      "name": { "en": "Business Inventory", "es": "Inventario de negocio" },
+      "status": "soon",
+      "art": "box",
+      "platforms": ["mac", "android", "web"],
+      "summary": {
+        "en": "Stock, sales and low-stock alerts for a small shop.",
+        "es": "Stock, ventas y avisos de productos por acabarse para un negocio pequeño."
+      }
+    },
+    {
+      "slug": "pasatiempos",
+      "name": { "en": "My Hobbies", "es": "Mis pasatiempos" },
+      "status": "soon",
+      "art": "star",
+      "platforms": ["mac", "android", "web"],
+      "summary": {
+        "en": "Books, games, drawings and series: what you're into and how far you've got.",
+        "es": "Libros, juegos, dibujos y series: lo que te gusta y cuánto llevas."
+      }
+    },
+    {
+      "slug": "mascotas",
+      "name": { "en": "My Pets", "es": "Mis mascotas" },
+      "status": "soon",
+      "art": "paw",
+      "platforms": ["mac", "android", "web"],
+      "summary": {
+        "en": "Vaccines, vet visits, food and reminders for each pet.",
+        "es": "Vacunas, visitas al veterinario, comida y recordatorios de cada mascota."
+      }
+    }
+  ]
+}

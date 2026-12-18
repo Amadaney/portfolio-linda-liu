@@ -1,0 +1,141 @@
+---
+/*
+ * Apps y MicroApps: una tarjeta por app. Las disponibles llevan
+ * "Probar gratis" (abre la demo) y "Ver cómo funciona" (página de detalle);
+ * las que vienen se marcan "Muy pronto" con un aviso por WhatsApp.
+ * Para agregar o cambiar una app: src/data/apps.json.
+ */
+import SectionHead from "../ui/SectionHead.astro";
+import Tag from "../ui/Tag.astro";
+import AppArt from "../ui/AppArt.astro";
+import profile from "../../data/profile.json";
+import { apps, appName, appPath, platformLabel, type Platform } from "../../lib/apps";
+import { useTranslations, pick, type Lang } from "../../i18n/ui";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const notify = (name: string) =>
+  `https://wa.me/${profile.whatsapp.number}?text=${encodeURIComponent(t("apps.whatsappMsg").replace("{app}", name))}`;
+---
+<section id="apps" class="section apps" aria-labelledby="apps-title">
+  <div class="container">
+    <SectionHead id="apps-title" eyebrow={t("apps.eyebrow")} title={t("apps.title")} lead={t("apps.lead")} />
+
+    <ul class="grid" role="list">
+      {apps.map((app, i) => {
+        const name = appName(app, lang);
+        const ready = app.status === "available";
+        return (
+          <li class:list={["item", { featured: i === 0 && ready }]} data-reveal style={`transition-delay: ${i * 70}ms`}>
+            <article class="card" aria-labelledby={`app-${app.slug}`}>
+              <div class="thumb">
+                {"image" in app && app.image ? (
+                  <img src={`${app.image}-640.webp`} srcset={`${app.image}-640.webp 640w, ${app.image}-1120.webp 1120w`} sizes="(max-width: 860px) 92vw, 640px" width="640" height="400" alt="" loading="lazy" decoding="async" />
+                ) : (
+                  <AppArt kind={"art" in app ? app.art : "star"} />
+                )}
+              </div>
+              <div class="body">
+                <div class="meta">
+                  {ready ? <Tag>{t("apps.demoTag")}</Tag> : <Tag tone="neutral">{t("apps.soon")}</Tag>}
+                  <ul class="platforms" aria-label={t("apps.platforms")}>
+                    {(app.platforms as Platform[]).map((p) => <li>{platformLabel[p]}</li>)}
+                  </ul>
+                </div>
+                <h3 id={`app-${app.slug}`}>{name}</h3>
+                <p class="summary">{pick(app.summary, lang)}</p>
+                <div class="actions">
+                  {ready && "demo" in app ? (
+                    <>
+                      <a class="btn primary" href={app.demo} target="_blank" rel="noopener">
+                        {t("apps.try")}<span class="sr-only">: {name} {t("external")}</span>
+                      </a>
+                      <a class="btn ghost" href={appPath(app.slug, lang)}>
+                        <span aria-hidden="true">{t("apps.how")}</span>
+                        <span class="sr-only">{t("apps.howOf")} {name}</span>
+                      </a>
+                    </>
+                  ) : (
+                    <a class="btn ghost" href={notify(name)} target="_blank" rel="noopener noreferrer">
+                      {t("apps.notify")}<span class="sr-only">: {name} {t("external")}</span>
+                    </a>
+                  )}
+                </div>
+              </div>
+            </article>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .grid {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+  /* La primera app disponible ocupa toda la fila: captura a un lado, texto al otro. */
+  .featured { grid-column: 1 / -1; }
+  .item { display: flex; }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    transition: transform var(--dur-base) var(--ease-out), border-color var(--dur-base) ease;
+  }
+  .card:hover, .card:focus-within { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+  .featured .card { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+
+  .thumb { aspect-ratio: 16 / 10; overflow: hidden; background: var(--surface-2); border-bottom: 1px solid var(--line); }
+  .featured .thumb { aspect-ratio: auto; min-height: 100%; border-bottom: 0; border-right: 1px solid var(--line); }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: left top; transition: transform var(--dur-slow) var(--ease-out); }
+  .card:hover .thumb img { transform: scale(1.03); }
+
+  .body { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-5); flex: 1; }
+  .featured .body { padding: var(--space-6); justify-content: center; }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+  .platforms { list-style: none; padding: 0; display: flex; gap: var(--space-1); flex-wrap: wrap; }
+  .platforms li { font-size: 0.8125rem; color: var(--muted); }
+  .platforms li + li::before { content: "·"; margin-right: var(--space-1); }
+  h3 { font-size: var(--text-xl); }
+  .featured h3 { font-size: var(--text-2xl); }
+  .summary { color: var(--muted); }
+
+  .actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: auto; padding-top: var(--space-2); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px;
+    padding: 0.7rem 1.25rem;
+    border-radius: var(--radius-pill);
+    font: 600 var(--text-sm) / 1 var(--font-body);
+    text-decoration: none;
+    border: 1.5px solid transparent;
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .primary { background: var(--accent); color: var(--on-accent); }
+  .ghost { color: var(--text); border-color: var(--line); }
+  .ghost:hover { border-color: var(--accent); }
+
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: minmax(0, 1fr); }
+    .featured .card { display: flex; }
+    .featured .thumb { aspect-ratio: 16 / 10; min-height: 0; border-right: 0; border-bottom: 1px solid var(--line); }
+    .featured .body { padding: var(--space-5); }
+  }
+  @media (min-width: 861px) and (max-width: 1040px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>

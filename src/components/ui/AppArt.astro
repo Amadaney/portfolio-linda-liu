@@ -1,0 +1,49 @@
+---
+/* Miniatura ilustrada para las apps "Muy pronto" (todavía sin captura).
+   Solo colores del tema, así funciona en sol y luna. */
+interface Props { kind: string }
+const { kind } = Astro.props;
+---
+<div class="art" aria-hidden="true">
+  <svg viewBox="0 0 320 180">
+    <rect class="phone" x="122" y="22" width="76" height="136" rx="14" />
+    <rect class="screen" x="130" y="36" width="60" height="104" rx="6" />
+    {kind === "box" && (
+      <g class="icon">
+        <path d="M144 78l16-9 16 9v20l-16 9-16-9z" />
+        <path d="M144 78l16 9 16-9M160 87v20" />
+      </g>
+    )}
+    {kind === "star" && (
+      <g class="icon">
+        <path d="M160 66l6 13 14 2-10 10 2 14-12-7-12 7 2-14-10-10 14-2z" />
+      </g>
+    )}
+    {kind === "paw" && (
+      <g class="icon">
+        <ellipse cx="160" cy="96" rx="11" ry="9" />
+        <circle cx="146" cy="82" r="4.5" /><circle cx="155" cy="74" r="4.5" />
+        <circle cx="165" cy="74" r="4.5" /><circle cx="174" cy="82" r="4.5" />
+      </g>
+    )}
+    <path class="spark" d="M236 44l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" />
+    <path class="spark small" d="M86 120l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" />
+  </svg>
+</div>
+
+<style>
+  .art {
+    position: relative;
+    width: 100%; height: 100%;
+    display: grid; place-items: center;
+    background:
+      radial-gradient(70% 90% at 85% 10%, color-mix(in srgb, var(--glow) 70%, transparent), transparent 60%),
+      linear-gradient(135deg, var(--surface-2), var(--accent-soft));
+  }
+  svg { width: 100%; height: 100%; }
+  .phone { fill: var(--surface); stroke: var(--line); stroke-width: 2; }
+  .screen { fill: var(--surface-2); }
+  .icon { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+  .spark { fill: var(--accent); opacity: 0.55; }
+  .spark.small { opacity: 0.35; }
+</style>

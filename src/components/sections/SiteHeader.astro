@@ -8,17 +8,25 @@ import ThemeToggle from "../ui/ThemeToggle.astro";
 import Logo from "../ui/Logo.astro";
 import { useTranslations, homePath, type Lang } from "../../i18n/ui";
 
-interface Props { lang: Lang; showArt: boolean }
-const { lang, showArt } = Astro.props;
+interface Props {
+  lang: Lang;
+  showArt: boolean;
+  /** En páginas que no son la portada (detalle de una app), los enlaces llevan a la portada. */
+  base?: string;
+  /** Esta misma página en el otro idioma (por defecto, la portada). */
+  altHref?: string;
+}
+const { lang, showArt, base = "", altHref } = Astro.props;
 const t = useTranslations(lang);
 const other: Lang = lang === "en" ? "es" : "en";
 
 const links = [
-  { href: "#projects", label: t("nav.projects") },
-  { href: "#services", label: t("nav.services") },
-  ...(showArt ? [{ href: "#art", label: t("nav.art") }] : []),
-  { href: "#about", label: t("nav.about") },
-  { href: "#contact", label: t("nav.contact") },
+  { href: `${base}#projects`, label: t("nav.projects") },
+  { href: `${base}#services`, label: t("nav.services") },
+  { href: `${base}#apps`, label: t("nav.apps") },
+  ...(showArt ? [{ href: `${base}#art`, label: t("nav.art") }] : []),
+  { href: `${base}#about`, label: t("nav.about") },
+  { href: `${base}#contact`, label: t("nav.contact") },
 ];
 ---
 <header class="site-header" data-header>
@@ -30,7 +38,7 @@ const links = [
       </ul>
     </nav>
     <div class="tools">
-      <a class="lang" href={homePath(other)} hreflang={other} lang={other}>
+      <a class="lang" href={altHref ?? homePath(other)} hreflang={other} lang={other}>
         <span aria-hidden="true">{t("nav.langShort")}</span>
         <span class="sr-only">{t("nav.langSwitch")}</span>
       </a>
