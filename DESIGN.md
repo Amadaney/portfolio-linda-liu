@@ -11,13 +11,13 @@ Un solo sitio con **dos cielos**: ☀️ **Atardecer ilustrado** (modo claro) y 
 |---|---|---|---|
 | `--bg` | `#FBF7F4` papel | `#17171D` carbón | Fondo de página |
 | `--surface` | `#FFFFFF` | `#24232D` grafito | Tarjetas |
-| `--surface-2` | `#F4EEF6` | `#2C2A38` | Fondos suaves, chips |
-| `--line` | `#E8DFEA` | `#34323F` | Bordes |
+| `--surface-2` | `#F6EEEA` | `#2C2A38` | Fondos suaves, chips |
+| `--line` | `#EADFD9` | `#34323F` | Bordes |
 | `--text` | `#2B2238` | `#F0EFF4` blanco humo | Texto principal |
 | `--muted` | `#6E647C` | `#A9A6B8` | Texto secundario |
-| `--accent` | `#6A4FC7` lavanda profunda | `#A995F5` lavanda | Botones, enlaces, foco |
+| `--accent` | `#A13F58` rosa atardecer (antes #6A4FC7: el violeta es la marca n.º 1 de "web de IA", cambiado el 18 dic) | `#A995F5` lavanda | Botones, enlaces, foco |
 | `--on-accent` | `#FFFFFF` | `#17171D` | Texto sobre el acento |
-| `--accent-soft` | `#F1ECFB` | `#E6DDFB` lila claro | Chips, resaltados |
+| `--accent-soft` | `#F9E9EC` | `#E6DDFB` lila claro | Chips, resaltados |
 | `--glow` | `#FFE2C8` durazno | `#E6DDFB` lila | Palabra destacada del título |
 
 **Cielos del héroe:**
