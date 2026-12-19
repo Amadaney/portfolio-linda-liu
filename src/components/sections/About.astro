@@ -1,6 +1,7 @@
 ---
-/* Sobre mí: texto a la izquierda y una "ficha" con datos clave a la derecha. */
+/* Sobre mí: texto y ficha de datos a la izquierda; post de graduación (estilo Instagram) a la derecha. */
 import SectionHead from "../ui/SectionHead.astro";
+import GraduationPost from "../ui/GraduationPost.astro";
 import { useTranslations, type Lang } from "../../i18n/ui";
 
 interface Props { lang: Lang }
@@ -20,8 +21,7 @@ const facts = [
       <SectionHead id="about-title" eyebrow={t("about.eyebrow")} title={t("about.title")} />
       <p class="big" data-reveal>{t("about.p1")}</p>
       <p data-reveal>{t("about.p2")}</p>
-    </div>
-    <dl class="facts" data-reveal="right">
+    <dl class="facts" data-reveal>
       {facts.map((f) => (
         <div class="fact">
           <dt class="pixel-label">{f.label}</dt>
@@ -29,11 +29,15 @@ const facts = [
         </div>
       ))}
     </dl>
+    </div>
+    <div class="post-col" data-reveal="right">
+      <GraduationPost lang={lang} />
+    </div>
   </div>
 </section>
 
 <style>
-  .grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--space-8); align-items: center; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 420px); gap: var(--space-8); align-items: start; justify-content: space-between; }
   .story { display: grid; gap: var(--space-4); }
   .story :global(.section-head) { margin-bottom: var(--space-2); }
   .story p { color: var(--muted); max-width: 38rem; }
@@ -45,7 +49,9 @@ const facts = [
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-card);
     padding: var(--space-2) var(--space-6);
+    margin-top: var(--space-3);
   }
+  .post-col { min-width: 0; }
   .facts { min-width: 0; }
   .fact { display: grid; gap: var(--space-1); padding: var(--space-5) 0; min-width: 0; overflow-wrap: anywhere; }
   .fact + .fact { border-top: 1px dashed var(--line); }
@@ -54,5 +60,6 @@ const facts = [
   @media (max-width: 860px) {
     .grid { grid-template-columns: 1fr; gap: var(--space-6); }
     .facts { padding: var(--space-1) var(--space-5); }
+    .post-col { max-width: 440px; width: 100%; justify-self: center; }
   }
 </style>

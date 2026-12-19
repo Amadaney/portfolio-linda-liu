@@ -1,0 +1,224 @@
+---
+/*
+ * Post de graduación con forma de publicación de Instagram (en Sobre mí).
+ * Fotos y link en src/data/graduation.json. Sin fotos = 3 tarjetas de muestra.
+ * El corazón es solo de esta web (se guarda en el navegador): Instagram no
+ * deja dar like desde otra página, por eso está el botón "Verlo en Instagram".
+ */
+import Logo from "./Logo.astro";
+import post from "../../data/graduation.json";
+import { useTranslations, type Lang } from "../../i18n/ui";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const photos: string[] = post.photos;
+const slides = photos.length > 0 ? photos : [null, null, null];
+---
+<article class="post" aria-label={t("post.label")} data-post>
+  <header class="head">
+    <span class="avatar"><Logo size={22} /></span>
+    <div class="who">
+      <strong>Linda Liu</strong>
+      <span>{t("post.place")}</span>
+    </div>
+  </header>
+
+  <div class="media" data-post-media>
+    <ul class="slides" role="list" tabindex="0" aria-label={t("post.label")} data-post-track>
+      {slides.map((src, i) => (
+        <li class="slide" aria-label={`${t("post.photo")} ${i + 1} / ${slides.length}`}>
+          {src ? (
+            <img src={`${src}-640.webp`} srcset={`${src}-640.webp 640w, ${src}-1120.webp 1120w`} sizes="(max-width: 860px) 92vw, 420px" width="640" height="800" alt={`${t("post.label")} · ${t("post.photo")} ${i + 1}`} loading="lazy" decoding="async" />
+          ) : (
+            <div class={`placeholder p${i}`}>
+              <svg viewBox="0 0 64 64" aria-hidden="true">
+                <path d="M32 14 4 26l28 12 28-12z" />
+                <path d="M16 31v11c0 4 7.2 8 16 8s16-4 16-8V31l-16 7z" opacity=".75" />
+                <path d="M56 27v14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+                <circle cx="56" cy="43" r="2.6" />
+              </svg>
+              <span>{t("post.placeholder")}</span>
+            </div>
+          )}
+        </li>
+      ))}
+    </ul>
+    {slides.length > 1 && (
+      <>
+        <button type="button" class="nav prev" data-dir="-1" aria-label={t("post.prev")}>‹</button>
+        <button type="button" class="nav next" data-dir="1" aria-label={t("post.next")}>›</button>
+      </>
+    )}
+    <span class="burst" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.8 6.6 4.8c2.2 0 3.7 1.3 5.4 3.2 1.7-1.9 3.2-3.2 5.4-3.2 3.6 0 5.7 3.6 4.2 7C19.5 16.4 12 21 12 21z" /></svg>
+    </span>
+  </div>
+
+  <div class="bar">
+    <button type="button" class="like" aria-pressed="false" data-like data-on={t("post.liked")} data-off={t("post.like")}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.8 6.6 4.8c2.2 0 3.7 1.3 5.4 3.2 1.7-1.9 3.2-3.2 5.4-3.2 3.6 0 5.7 3.6 4.2 7C19.5 16.4 12 21 12 21z" /></svg>
+      <span data-like-text>{t("post.like")}</span>
+    </button>
+    {slides.length > 1 && (
+      <div class="dots" aria-hidden="true">
+        {slides.map((_, i) => <span class:list={["dot", { on: i === 0 }]} />)}
+      </div>
+    )}
+    {post.instagramUrl && (
+      <a class="ig" href={post.instagramUrl} target="_blank" rel="noopener noreferrer">
+        {t("post.open")} <span aria-hidden="true">↗</span><span class="sr-only"> {t("external")}</span>
+      </a>
+    )}
+  </div>
+
+  <p class="caption"><strong>Linda Liu</strong> {t("post.caption")}</p>
+  <p class="date"><time datetime={post.date}>{t("post.date")}</time> · <span class="hint">{t("post.likeHint")}</span></p>
+</article>
+
+<style>
+  .post {
+    min-width: 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+  }
+  .head { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); }
+  .avatar {
+    width: 38px; height: 38px; flex: none;
+    display: grid; place-items: center;
+    border-radius: 50%;
+    color: var(--accent);
+    background: var(--surface);
+    box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent);
+  }
+  .who { display: grid; line-height: 1.2; }
+  .who strong { font-size: var(--text-sm); }
+  .who span { font-size: 0.75rem; color: var(--muted); }
+
+  .media { position: relative; }
+  .slides {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-auto-flow: column; grid-auto-columns: 100%;
+    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    aspect-ratio: 4 / 5;
+  }
+  .slides::-webkit-scrollbar { display: none; }
+  .slides:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+  .slide { scroll-snap-align: start; height: 100%; }
+  .slide img { width: 100%; height: 100%; object-fit: cover; }
+  .placeholder {
+    height: 100%;
+    display: grid; place-content: center; justify-items: center; gap: var(--space-3);
+    color: var(--accent);
+    font-weight: 600; font-size: var(--text-sm);
+  }
+  .placeholder svg { width: 84px; height: 84px; fill: currentColor; }
+  .p0 { background: radial-gradient(120% 90% at 20% 10%, color-mix(in srgb, var(--accent) 22%, var(--surface)), var(--surface-2)); }
+  .p1 { background: linear-gradient(160deg, var(--surface-2), color-mix(in srgb, var(--accent) 30%, var(--surface))); }
+  .p2 { background: radial-gradient(100% 80% at 80% 90%, color-mix(in srgb, var(--accent) 26%, var(--surface)), var(--surface-2)); }
+
+  .nav {
+    position: absolute; top: 50%; translate: 0 -50%;
+    width: 34px; height: 34px;
+    display: grid; place-items: center;
+    border: 0; border-radius: 50%;
+    background: color-mix(in srgb, var(--surface) 85%, transparent);
+    color: var(--text);
+    font-size: 1.4rem; line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.15);
+    transition: opacity var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out);
+  }
+  .nav:hover { transform: scale(1.08); }
+  .nav:disabled { opacity: 0; pointer-events: none; }
+  .prev { left: var(--space-3); }
+  .next { right: var(--space-3); }
+
+  .burst {
+    position: absolute; inset: 0; display: grid; place-items: center;
+    pointer-events: none; opacity: 0;
+  }
+  .burst svg { width: 96px; height: 96px; fill: #fff; filter: drop-shadow(0 4px 14px rgb(0 0 0 / 0.3)); }
+  .burst.go { animation: burst 800ms var(--ease-out); }
+  @keyframes burst {
+    0% { opacity: 0; transform: scale(0.4); }
+    25% { opacity: 1; transform: scale(1.15); }
+    45% { transform: scale(0.95); }
+    80% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1); }
+  }
+
+  .bar { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4) 0; position: relative; }
+  .like {
+    display: inline-flex; align-items: center; gap: var(--space-2);
+    min-height: 44px; padding: 0 var(--space-2) 0 0;
+    border: 0; background: none; color: var(--text);
+    font: 600 var(--text-sm) / 1 var(--font-body);
+    cursor: pointer;
+  }
+  .like svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; transition: transform var(--dur-fast) var(--ease-out); }
+  .like:hover svg { transform: scale(1.1); }
+  .like[aria-pressed="true"] svg { fill: #E0245E; stroke: #E0245E; animation: pop 400ms var(--ease-out); }
+  @keyframes pop { 40% { transform: scale(1.3); } }
+  .dots { position: absolute; left: 50%; translate: -50% 0; display: flex; gap: 4px; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); transition: background-color var(--dur-fast) ease; }
+  .dot.on { background: var(--accent); }
+  .ig { margin-left: auto; font-size: var(--text-sm); font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; gap: 0.3rem; }
+
+  .caption { padding: var(--space-2) var(--space-4) 0; font-size: var(--text-sm); }
+  .caption strong { margin-right: 0.3rem; }
+  .date { padding: var(--space-1) var(--space-4) var(--space-4); font-size: 0.75rem; color: var(--muted); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .burst.go, .like[aria-pressed="true"] svg { animation: none; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-post]").forEach((post) => {
+    const track = post.querySelector<HTMLElement>("[data-post-track]")!;
+    const media = post.querySelector<HTMLElement>("[data-post-media]")!;
+    const burst = post.querySelector<HTMLElement>(".burst")!;
+    const like = post.querySelector<HTMLButtonElement>("[data-like]")!;
+    const likeText = post.querySelector<HTMLElement>("[data-like-text]")!;
+    const navs = post.querySelectorAll<HTMLButtonElement>(".nav");
+    const dots = post.querySelectorAll<HTMLElement>(".dot");
+    const KEY = "linda-grad-like";
+
+    const setLiked = (on: boolean) => {
+      like.setAttribute("aria-pressed", String(on));
+      likeText.textContent = on ? like.dataset.on! : like.dataset.off!;
+      try { localStorage.setItem(KEY, on ? "1" : "0"); } catch {}
+    };
+    try { if (localStorage.getItem(KEY) === "1") setLiked(true); } catch {}
+
+    like.addEventListener("click", () => setLiked(like.getAttribute("aria-pressed") !== "true"));
+
+    // Doble toque en la foto: like + corazón grande, como en Instagram.
+    media.addEventListener("dblclick", () => {
+      setLiked(true);
+      burst.classList.remove("go");
+      void burst.offsetWidth;
+      burst.classList.add("go");
+    });
+
+    const update = () => {
+      const i = Math.round(track.scrollLeft / track.clientWidth);
+      dots.forEach((d, j) => d.classList.toggle("on", j === i));
+      navs.forEach((b) => {
+        b.disabled = b.dataset.dir === "-1" ? i <= 0 : i >= track.children.length - 1;
+      });
+    };
+    navs.forEach((b) =>
+      b.addEventListener("click", () => {
+        const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        track.scrollBy({ left: Number(b.dataset.dir) * track.clientWidth, behavior: reduce ? "auto" : "smooth" });
+      })
+    );
+    track.addEventListener("scroll", update, { passive: true });
+    update();
+  });
+</script>

@@ -1,0 +1,6 @@
+{
+  "_comment": "Post de graduación (estilo Instagram) en Sobre mí. photos: rutas base sin '-640.webp' (ej. /images/graduation/foto-1). Vacío = fotos de muestra. instagramUrl: link del post; vacío = no se muestra el botón.",
+  "photos": [],
+  "instagramUrl": "",
+  "date": "2026-04-29"
+}
