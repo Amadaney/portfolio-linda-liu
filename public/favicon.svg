@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="8" fill="#6A4FC7"/>
+  <rect width="32" height="32" rx="8" fill="#A13F58"/>
   <g fill="#fff" transform="translate(3.2 3.6) scale(0.8)">
     <path opacity="0.45" d="M16 23C10 24 5 22.3 3 18.8c4.2-1 9 .6 13 4.2z"/>
     <path opacity="0.45" d="M16 23c6 1 11-.7 13-4.2-4.2-1-9 .6-13 4.2z"/>

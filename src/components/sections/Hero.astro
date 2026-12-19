@@ -30,9 +30,11 @@ const stars = [
     <svg class="cloud cloud-a" viewBox="0 0 220 70"><path d="M20 60h180c12 0 18-10 12-18-5-7-14-8-20-5-2-14-16-22-30-17-6-14-24-19-38-11-10 6-14 16-13 24-8-6-22-4-26 6-14-4-27 4-27 15 0 3 1 6 2 6z" /></svg>
     <svg class="cloud cloud-b" viewBox="0 0 220 70"><path d="M20 60h180c12 0 18-10 12-18-5-7-14-8-20-5-2-14-16-22-30-17-6-14-24-19-38-11-10 6-14 16-13 24-8-6-22-4-26 6-14-4-27 4-27 15 0 3 1 6 2 6z" /></svg>
     <!-- Estrellas fugaces: 3 trazos con ciclos largos, casi siempre invisibles -->
-    <span class="shooting" style="--x:62%;--y:8%;--dur:11s;--delay:2s"></span>
-    <span class="shooting" style="--x:30%;--y:4%;--dur:17s;--delay:7s"></span>
-    <span class="shooting" style="--x:85%;--y:20%;--dur:23s;--delay:13s"></span>
+    <span class="shooting" style="--x:62%;--y:8%;--dur:7s;--delay:1.2s;--len:180px"></span>
+    <span class="shooting" style="--x:34%;--y:3%;--dur:9s;--delay:4s;--len:140px"></span>
+    <span class="shooting" style="--x:88%;--y:18%;--dur:11s;--delay:6.5s;--len:210px"></span>
+    <span class="shooting" style="--x:48%;--y:28%;--dur:13s;--delay:9s;--len:120px"></span>
+    <span class="shooting" style="--x:76%;--y:2%;--dur:10s;--delay:2.8s;--len:160px"></span>
   </div>
 
   <div class="container hero-grid">
@@ -108,23 +110,39 @@ const stars = [
 
   /* Estrella fugaz: una línea con cola que cruza en diagonal y se apaga.
      Solo el 8 % del ciclo está visible, así se siente como un regalo y no distrae. */
+  /* Estrellas fugaces: cabeza brillante con halo y estela larga.
+     Cada una cruza en ~0.8 s y vuelve a pasar cada 7–13 s. */
   .shooting {
     position: absolute;
     left: var(--x); top: var(--y);
-    width: 120px; height: 1.5px;
+    width: var(--len, 160px); height: 2px;
     border-radius: 999px;
-    background: linear-gradient(90deg, rgb(255 255 255 / 0.95), rgb(255 255 255 / 0));
+    background: linear-gradient(90deg, #fff 0%, rgb(255 255 255 / 0.85) 12%, rgb(220 210 255 / 0.35) 55%, rgb(255 255 255 / 0) 100%);
+    filter: drop-shadow(0 0 6px rgb(255 255 255 / 0.9));
     opacity: 0;
-    transform: rotate(-25deg);
+    transform: rotate(-28deg);
     transform-origin: left center;
-    animation: shoot var(--dur) linear var(--delay) infinite;
+    animation: shoot var(--dur) cubic-bezier(0.3, 0, 0.6, 1) var(--delay) infinite;
   }
-  :global([data-theme="light"]) .shooting { background: linear-gradient(90deg, rgb(255 236 214 / 0.9), rgb(255 236 214 / 0)); }
+  .shooting::before {
+    content: "";
+    position: absolute; left: -3px; top: 50%;
+    width: 6px; height: 6px; margin-top: -3px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 10px 3px rgb(255 255 255 / 0.85), 0 0 22px 6px rgb(200 185 255 / 0.45);
+  }
+  :global([data-theme="light"]) .shooting {
+    background: linear-gradient(90deg, #FFF8EE 0%, rgb(255 228 200 / 0.9) 12%, rgb(255 200 170 / 0.35) 55%, rgb(255 236 214 / 0) 100%);
+    filter: drop-shadow(0 0 6px rgb(255 236 214 / 0.95));
+  }
+  :global([data-theme="light"]) .shooting::before { box-shadow: 0 0 10px 3px rgb(255 240 220 / 0.9), 0 0 24px 7px rgb(255 190 150 / 0.5); }
   @keyframes shoot {
-    0% { opacity: 0; transform: rotate(-25deg) translateX(0) scaleX(0.3); }
-    2% { opacity: 1; }
-    8% { opacity: 0; transform: rotate(-25deg) translateX(-260px) scaleX(1); }
-    100% { opacity: 0; transform: rotate(-25deg) translateX(-260px) scaleX(1); }
+    0% { opacity: 0; transform: rotate(-28deg) translateX(0) scaleX(0.2); }
+    1.5% { opacity: 1; }
+    7% { opacity: 1; transform: rotate(-28deg) translateX(-300px) scaleX(1); }
+    10% { opacity: 0; transform: rotate(-28deg) translateX(-380px) scaleX(0.6); }
+    100% { opacity: 0; transform: rotate(-28deg) translateX(-380px) scaleX(0.6); }
   }
   @media (prefers-reduced-motion: reduce) { .shooting { display: none; } }
 

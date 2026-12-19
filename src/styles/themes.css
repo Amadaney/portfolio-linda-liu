@@ -11,13 +11,13 @@
   color-scheme: light;
   --bg: #FBF7F4;
   --surface: #FFFFFF;
-  --surface-2: #F4EEF6;
-  --line: #E8DFEA;
+  --surface-2: #F6EEEA;
+  --line: #EADFD9;
   --text: #2B2238;
   --muted: #6E647C;
-  --accent: #6A4FC7;
+  --accent: #A13F58;
   --on-accent: #FFFFFF;
-  --accent-soft: #F1ECFB;
+  --accent-soft: #F9E9EC;
   --glow: #FFE2C8;
   --shadow-card: 0 10px 30px -18px rgb(43 34 56 / 0.35);
 

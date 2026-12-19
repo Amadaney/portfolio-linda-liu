@@ -1,11 +1,11 @@
 ---
-/* Encabezado común de sección: etiqueta pixel + título (con percha para los
-   gatitos de la Fase 3) + bajada opcional. */
+/* Encabezado común de sección: título (con percha para los gatitos) + bajada
+   opcional. La etiqueta pixel ya no se muestra (etiqueta + título en cada
+   sección es un patrón de plantilla); "eyebrow" se acepta pero no se usa. */
 interface Props { eyebrow: string; title: string; id: string; lead?: string }
-const { eyebrow, title, id, lead } = Astro.props;
+const { title, id, lead } = Astro.props;
 ---
 <div class="section-head" data-reveal>
-  <p class="pixel-label eyebrow">{eyebrow}</p>
   <h2 id={id} data-cat-perch>{title}</h2>
   {lead && <p class="section-lead">{lead}</p>}
   <slot />

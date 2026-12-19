@@ -1,13 +1,13 @@
 ---
 /*
- * Proyectos: carrusel con CSS scroll-snap (se desliza con el dedo, el
- * trackpad o las flechas del teclado) y botones anterior/siguiente.
+ * Proyectos: galería al estilo de las tiendas grandes. Una tarjeta grande al
+ * centro, las vecinas se asoman más apagadas, avanza sola cada pocos segundos
+ * (con botón de pausa) y se desliza con el dedo, el trackpad o las flechas.
  * Cada tarjeta abre un <dialog> con el detalle técnico.
  * Para agregar un proyecto: una entrada nueva en src/data/projects.json.
  * El filtro usa "status": live (en uso), demo (en venta), progress, thesis.
  */
 import SectionHead from "../ui/SectionHead.astro";
-import Tag from "../ui/Tag.astro";
 import ProjectArt from "../ui/ProjectArt.astro";
 import ProjectModal from "../ui/ProjectModal.astro";
 import projects from "../../data/projects.json";
@@ -34,134 +34,56 @@ const filters = [
         </button>
       ))}
     </div>
-    <div class="controls" data-carousel-controls>
+  </div>
+
+  <div class="gallery" data-gallery>
+    <ul id="projects-track" class="track" role="list" tabindex="0" aria-label={t("projects.title")} data-carousel>
+      {projects.map((p) => (
+        <li class="slide" data-cat-perch="card" data-status={p.status}>
+          <article class="card">
+            <div class="thumb">
+              {p.image ? (
+                <img src={`${p.image}-1120.webp`} srcset={`${p.image}-640.webp 640w, ${p.image}-1120.webp 1120w`} sizes="(max-width: 640px) 88vw, 920px" width="1120" height="630" alt="" loading="lazy" decoding="async" />
+              ) : (
+                <ProjectArt kind={p.art ?? "chat"} name={p.name} />
+              )}
+            </div>
+            <div class="overlay">
+              <p class="meta"><span class="badge">{pick(p.tag, lang)}</span><span class="kind">{pick(p.kind, lang)}</span></p>
+              <h3>{p.name}</h3>
+              <p class="summary">{pick(p.summary, lang)}</p>
+              <button type="button" class="open" data-open-modal={`project-${p.slug}`} aria-haspopup="dialog">
+                <span aria-hidden="true">{t("projects.details")}</span>
+                <span class="sr-only">{t("projects.detailsOf")} {p.name}</span>
+              </button>
+            </div>
+          </article>
+        </li>
+      ))}
+    </ul>
+
+    <div class="container controls">
       <button type="button" class="arrow" data-dir="-1" aria-label={t("projects.prev")} aria-controls="projects-track">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
       </button>
+      <div class="dotnav">
+        <div class="dots" data-dots data-label={t("projects.goto")}></div>
+        <button type="button" class="play" data-play aria-pressed="false" data-pause-label={t("projects.pause")} data-play-label={t("projects.play")} aria-label={t("projects.pause")}>
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="6" width="3.5" height="12" rx="1" /><rect x="13.5" y="6" width="3.5" height="12" rx="1" /></svg>
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>
+        </button>
+      </div>
       <button type="button" class="arrow" data-dir="1" aria-label={t("projects.next")} aria-controls="projects-track">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
       </button>
     </div>
   </div>
 
-  <ul id="projects-track" class="track" role="list" tabindex="0" aria-label={t("projects.title")} data-carousel data-reveal>
-    {projects.map((p) => (
-      <li class="slide" data-cat-perch="card" data-status={p.status}>
-        <article class="card">
-          <div class="thumb">
-            {p.image ? (
-              <img src={`${p.image}-640.webp`} srcset={`${p.image}-640.webp 640w, ${p.image}-1120.webp 1120w`} sizes="(max-width: 640px) 85vw, 380px" width="640" height="360" alt="" loading="lazy" decoding="async" />
-            ) : (
-              <ProjectArt kind={p.art ?? "chat"} name={p.name} />
-            )}
-          </div>
-          <div class="body">
-            <div class="meta">
-              <Tag tone={p.status === "demo" ? "neutral" : "accent"}>{pick(p.tag, lang)}</Tag>
-              <span class="kind">{pick(p.kind, lang)}</span>
-            </div>
-            <h3>{p.name}</h3>
-            <p class="summary">{pick(p.summary, lang)}</p>
-            <ul class="stack" aria-label={t("projects.stack")}>
-              {p.stack.slice(0, 3).map((s) => <li>{s}</li>)}
-            </ul>
-            <button type="button" class="open" data-open-modal={`project-${p.slug}`} aria-haspopup="dialog">
-              <span aria-hidden="true">{t("projects.details")}</span>
-              <span class="sr-only">{t("projects.detailsOf")} {p.name}</span>
-              <span class="arrow-mini" aria-hidden="true">→</span>
-            </button>
-          </div>
-        </article>
-      </li>
-    ))}
-  </ul>
-  <p class="container counter" aria-hidden="true"><span data-carousel-count>1</span> {t("projects.counter")} <span data-carousel-total>{projects.length}</span></p>
-
   {projects.map((p) => <ProjectModal project={p} lang={lang} />)}
 </section>
 
 <style>
-  .projects .container { position: relative; }
-  .controls { position: absolute; right: 0; bottom: var(--space-7); display: flex; gap: var(--space-2); }
-  .arrow {
-    width: 48px; height: 48px;
-    display: grid; place-items: center;
-    border-radius: 50%;
-    border: 1px solid var(--line);
-    background: var(--surface);
-    color: var(--text);
-    cursor: pointer;
-    transition: transform var(--dur-fast) var(--ease-out), border-color var(--dur-fast) ease, opacity var(--dur-fast) ease;
-  }
-  .arrow svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .arrow:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--accent); color: var(--accent); }
-  .arrow:active:not(:disabled) { transform: scale(0.94); }
-  .arrow:disabled { opacity: 0.35; cursor: default; }
-
-  /* El carrusel ocupa todo el ancho, pero la primera tarjeta arranca
-     alineada con el contenido (mismo borde izquierdo que el título). */
-  .track {
-    --edge: max(var(--gutter), calc((100vw - var(--content-max)) / 2));
-    list-style: none;
-    margin: 0;
-    padding: var(--space-2) var(--edge) var(--space-6);
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: clamp(270px, 82vw, 360px);
-    gap: var(--space-5);
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--edge);
-    scrollbar-width: none;
-  }
-  .track::-webkit-scrollbar { display: none; }
-  .track:focus-visible { outline-offset: -3px; border-radius: var(--radius-lg); }
-  .slide { scroll-snap-align: start; display: flex; }
-
-  .card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-card);
-    overflow: hidden;
-    transition: transform var(--dur-base) var(--ease-out), border-color var(--dur-base) ease;
-  }
-  .card:hover, .card:focus-within { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
-  .thumb { aspect-ratio: 16 / 9; overflow: hidden; background: var(--surface-2); border-bottom: 1px solid var(--line); }
-  .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform var(--dur-slow) var(--ease-out); }
-  .card:hover .thumb img { transform: scale(1.03); }
-  .body { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-5); flex: 1; }
-  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
-  .kind { font-size: var(--text-sm); color: var(--muted); }
-  h3 { font-size: var(--text-xl); }
-  .summary { color: var(--muted); }
-  .stack { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: auto; }
-  .stack li { font-size: 0.8125rem; padding: 0.2rem 0.6rem; border-radius: var(--radius-pill); background: var(--surface-2); color: var(--text); }
-
-  /* El botón cubre toda la tarjeta (clic en cualquier parte), pero el foco
-     se dibuja en la tarjeta entera para que se vea bien. */
-  .open {
-    display: inline-flex; align-items: center; gap: var(--space-2);
-    align-self: flex-start;
-    min-height: 44px;
-    padding: 0;
-    border: 0; background: none;
-    color: var(--accent);
-    font: 600 var(--text-base) / 1 var(--font-body);
-    cursor: pointer;
-  }
-  .open::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
-  .open:focus-visible { outline: none; }
-  .card:has(.open:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
-  .arrow-mini { transition: transform var(--dur-fast) var(--ease-out); }
-  .card:hover .arrow-mini { transform: translateX(4px); }
-
-  .filters { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-5); padding-right: 120px; }
+  .filters { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-6); }
   .chip {
     display: inline-flex; align-items: center; gap: 0.45rem;
     min-height: 40px; padding: 0 0.95rem;
@@ -173,64 +95,254 @@ const filters = [
     cursor: pointer;
     transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease, color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out);
   }
-  .chip:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .chip:hover { border-color: var(--accent); }
   .chip:active { transform: scale(0.97); }
   .chip .n { font-size: 0.75rem; padding: 0.1rem 0.45rem; border-radius: var(--radius-pill); background: var(--surface-2); font-variant-numeric: tabular-nums; }
-  .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent, #fff); }
+  .chip[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
   .chip[aria-pressed="true"] .n { background: color-mix(in srgb, currentColor 22%, transparent); }
+
+  /* --- Galería --- */
+  .track {
+    --col: min(920px, 86vw);
+    list-style: none;
+    margin: 0;
+    padding: 0 calc((100vw - var(--col)) / 2);
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: var(--col);
+    gap: var(--space-4);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .track::-webkit-scrollbar { display: none; }
+  .track:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: var(--radius-lg); }
+  .slide { scroll-snap-align: center; display: flex; }
   .slide[hidden] { display: none; }
 
-  .counter { font-size: var(--text-sm); color: var(--muted); font-variant-numeric: tabular-nums; }
+  .card {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: #1c1722;
+    isolation: isolate;
+    opacity: 0.45;
+    transform: scale(0.94);
+    transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out);
+  }
+  .slide.is-active .card { opacity: 1; transform: none; }
+  .thumb { position: absolute; inset: 0; z-index: -1; }
+  .thumb img, .thumb :global(svg) { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 900ms var(--ease-out); }
+  .slide.is-active .card:hover .thumb img { transform: scale(1.03); }
 
+  .overlay {
+    position: absolute; inset: auto 0 0 0;
+    display: grid; gap: var(--space-2); justify-items: start;
+    padding: var(--space-9, 96px) var(--space-6) var(--space-6);
+    background: linear-gradient(180deg, rgb(16 12 20 / 0) 0%, rgb(16 12 20 / 0.86) 55%, rgb(16 12 20 / 0.95) 100%);
+    color: #fff;
+  }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); font-size: var(--text-sm); }
+  .badge { padding: 0.2rem 0.65rem; border-radius: var(--radius-pill); background: rgb(255 255 255 / 0.16); backdrop-filter: blur(6px); font-weight: 600; font-size: 0.75rem; letter-spacing: 0.02em; }
+  .kind { color: rgb(255 255 255 / 0.82); }
+  h3 { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.4rem); line-height: 1.1; color: #fff; }
+  /* En pantallas grandes, como en las galerías de producto: nombre y botón, sin párrafo (el detalle está en "Ver detalles") */
+  .summary { display: none; }
+  @media (max-width: 640px) { .summary { display: -webkit-box; } }
+  .summary { max-width: 34rem; color: rgb(255 255 255 / 0.86); -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+  .open {
+    margin-top: var(--space-2);
+    min-height: 40px; padding: 0 1.1rem;
+    border: 0; border-radius: var(--radius-pill);
+    background: #fff; color: #17171D;
+    font: 600 var(--text-sm) / 1 var(--font-body);
+    cursor: pointer;
+    transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast) ease;
+  }
+  .open:hover { background: #f1ede8; }
+  .open:active { transform: scale(0.96); }
+  .open::after { content: ""; position: absolute; inset: 0; }
+  .open:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+  /* --- Controles: flechas a los lados, puntos y pausa al centro --- */
+  .controls { display: flex; align-items: center; justify-content: center; gap: var(--space-4); margin-top: var(--space-6); }
+  .arrow, .play {
+    width: 44px; height: 44px; flex: none;
+    display: grid; place-items: center;
+    border-radius: 50%;
+    border: 0;
+    background: var(--surface-2);
+    color: var(--text);
+    cursor: pointer;
+    transition: transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast) ease;
+  }
+  .arrow svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .arrow:hover, .play:hover { transform: scale(1.06); }
+  .arrow:active, .play:active { transform: scale(0.94); }
+  .play svg { width: 18px; height: 18px; fill: currentColor; }
+  .play .i-play, .play[aria-pressed="true"] .i-pause { display: none; }
+  .play[aria-pressed="true"] .i-play { display: block; }
+
+  .dotnav { display: flex; align-items: center; gap: var(--space-3); padding: 0 0.4rem 0 1rem; min-height: 56px; border-radius: var(--radius-pill); background: color-mix(in srgb, var(--surface-2) 60%, transparent); }
+  .dots { display: flex; align-items: center; gap: 0.55rem; }
+  .dots :global(button) {
+    position: relative;
+    width: 8px; height: 8px; padding: 0;
+    border: 0; border-radius: 999px;
+    background: color-mix(in srgb, var(--text) 35%, transparent);
+    cursor: pointer;
+    overflow: hidden;
+    transition: width 500ms var(--ease-out), background-color 300ms ease;
+  }
+  /* Área de toque cómoda sin agrandar el punto */
+  .dots :global(button)::before { content: ""; position: absolute; inset: -18px -4px; }
+  .dots :global(button[aria-current="true"]) { width: 44px; background: color-mix(in srgb, var(--text) 22%, transparent); }
+  .dots :global(button i) { position: absolute; inset: 0; background: var(--text); transform-origin: left; transform: scaleX(var(--p, 0)); border-radius: inherit; }
+
+  /* En el celular: la captura arriba, completa, y el texto en un panel oscuro debajo */
   @media (max-width: 640px) {
-    .filters { padding-right: 0; }
-    .controls { position: static; margin-top: calc(-1 * var(--space-3)); margin-bottom: var(--space-5); }
+    .card { aspect-ratio: auto; display: flex; flex-direction: column; }
+    .thumb { position: relative; z-index: 0; aspect-ratio: 16 / 9; }
+    .overlay { position: static; flex: 1; padding: var(--space-5); background: #1c1722; align-content: start; }
+    .summary { -webkit-line-clamp: 3; }
+    .controls .arrow { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card { opacity: 1; transform: none; }
   }
 </style>
 
 <script>
-  // Flechas del carrusel: avanzan una tarjeta y se apagan en los extremos.
-  const track = document.querySelector<HTMLElement>("[data-carousel]");
-  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-carousel-controls] [data-dir]");
-  const count = document.querySelector<HTMLElement>("[data-carousel-count]");
-  const total = document.querySelector<HTMLElement>("[data-carousel-total]");
+  // Galería: tarjeta activa al centro, avance automático con progreso en el
+  // punto activo, pausa al pasar el mouse, al enfocar o fuera de pantalla.
+  const gallery = document.querySelector<HTMLElement>("[data-gallery]");
+  const track = gallery?.querySelector<HTMLElement>("[data-carousel]");
+  const dotsBox = gallery?.querySelector<HTMLElement>("[data-dots]");
+  const playBtn = gallery?.querySelector<HTMLButtonElement>("[data-play]");
+  const arrows = gallery?.querySelectorAll<HTMLButtonElement>("[data-dir]");
   const chips = document.querySelectorAll<HTMLButtonElement>("[data-project-filters] [data-filter]");
 
-  if (track) {
-    const step = () => {
-      const slide = track.querySelector<HTMLElement>(".slide:not([hidden])");
-      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-      return slide ? slide.offsetWidth + gap : track.clientWidth;
-    };
-    const update = () => {
-      const max = track.scrollWidth - track.clientWidth - 2;
-      buttons.forEach((b) => {
-        b.disabled = b.dataset.dir === "-1" ? track.scrollLeft <= 2 : track.scrollLeft >= max;
+  if (gallery && track && dotsBox && playBtn) {
+    const DUR = 5500;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let userPaused = reduce;
+    let hover = false, focus = false, onScreen = false;
+    let elapsed = 0, last = 0, active = 0;
+
+    const visible = () => [...track.querySelectorAll<HTMLElement>(".slide:not([hidden])")];
+
+    const buildDots = () => {
+      dotsBox.innerHTML = "";
+      visible().forEach((s, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.setAttribute("aria-label", `${dotsBox.dataset.label} ${i + 1}: ${s.querySelector("h3")?.textContent ?? ""}`);
+        b.appendChild(document.createElement("i"));
+        b.addEventListener("click", () => go(i));
+        dotsBox.appendChild(b);
       });
-      const visible = track.querySelectorAll(".slide:not([hidden])").length;
-      if (total) total.textContent = String(visible);
-      if (count) count.textContent = String(Math.min(Math.round(track.scrollLeft / step()) + 1, visible));
     };
-    // Filtro: oculta las tarjetas de otros estados y vuelve al inicio.
+
+    const go = (i: number, smooth = true) => {
+      const slides = visible();
+      if (!slides.length) return;
+      const n = (i + slides.length) % slides.length;
+      const s = slides[n];
+      const left = s.offsetLeft - (track.clientWidth - s.offsetWidth) / 2;
+      track.scrollTo({ left, behavior: smooth && !reduce ? "smooth" : "auto" });
+      setActive(n);
+    };
+
+    const setActive = (n: number) => {
+      if (n !== active) elapsed = 0;
+      active = n;
+      visible().forEach((s, j) => s.classList.toggle("is-active", j === n));
+      dotsBox.querySelectorAll("button").forEach((b, j) => {
+        b.setAttribute("aria-current", String(j === n));
+        (b.querySelector("i") as HTMLElement).style.setProperty("--p", "0");
+      });
+    };
+
+    // La tarjeta más cercana al centro es la activa.
+    let raf = 0;
+    track.addEventListener("scroll", () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const mid = track.scrollLeft + track.clientWidth / 2;
+        let best = 0, dist = Infinity;
+        visible().forEach((s, j) => {
+          const d = Math.abs(s.offsetLeft + s.offsetWidth / 2 - mid);
+          if (d < dist) { dist = d; best = j; }
+        });
+        if (best !== active) setActive(best);
+      });
+    }, { passive: true });
+
+    // Clic en una tarjeta de un costado: primero la trae al centro.
+    track.addEventListener("click", (e) => {
+      const slide = (e.target as HTMLElement).closest<HTMLElement>(".slide");
+      if (slide && !slide.classList.contains("is-active")) {
+        e.preventDefault();
+        e.stopPropagation();
+        go(visible().indexOf(slide));
+      }
+    }, true);
+
+    arrows?.forEach((b) => b.addEventListener("click", () => go(active + Number(b.dataset.dir))));
+    track.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { e.preventDefault(); go(active + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); go(active - 1); }
+    });
+
+    const setPaused = (p: boolean) => {
+      userPaused = p;
+      playBtn.setAttribute("aria-pressed", String(p));
+      playBtn.setAttribute("aria-label", (p ? playBtn.dataset.playLabel : playBtn.dataset.pauseLabel)!);
+    };
+    playBtn.addEventListener("click", () => setPaused(!userPaused));
+    setPaused(userPaused);
+
+    gallery.addEventListener("pointerenter", () => (hover = true));
+    gallery.addEventListener("pointerleave", () => (hover = false));
+    gallery.addEventListener("focusin", () => (focus = true));
+    gallery.addEventListener("focusout", () => (focus = false));
+    new IntersectionObserver(([en]) => (onScreen = en.isIntersecting), { threshold: 0.5 }).observe(track);
+
+    const tick = (now: number) => {
+      const dt = last ? now - last : 0;
+      last = now;
+      const running = !userPaused && !hover && !focus && onScreen && !document.hidden && visible().length > 1;
+      if (running) {
+        elapsed += dt;
+        const bar = dotsBox.querySelectorAll("button")[active]?.querySelector("i") as HTMLElement | undefined;
+        bar?.style.setProperty("--p", String(Math.min(elapsed / DUR, 1)));
+        if (elapsed >= DUR) { elapsed = 0; go(active + 1); }
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+
+    // Filtro: oculta las tarjetas de otros estados y vuelve a la primera.
     chips.forEach((chip) =>
       chip.addEventListener("click", () => {
         const key = chip.dataset.filter;
         chips.forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
         track.querySelectorAll<HTMLElement>(".slide").forEach((s) => {
           s.hidden = key !== "all" && s.dataset.status !== key;
+          s.classList.remove("is-active");
         });
-        track.scrollTo({ left: 0 });
-        update();
+        buildDots();
+        active = -1;
+        go(0, false);
       })
     );
-    buttons.forEach((b) =>
-      b.addEventListener("click", () => {
-        const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-        track.scrollBy({ left: Number(b.dataset.dir) * step(), behavior: reduce ? "auto" : "smooth" });
-      })
-    );
-    track.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    update();
+
+    buildDots();
+    active = -1;
+    setActive(0);
   }
 </script>

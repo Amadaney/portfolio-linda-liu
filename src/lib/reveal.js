@@ -2,7 +2,12 @@
 // pantalla. IntersectionObserver avisa cuando un elemento entra al viewport
 // sin tener que escuchar el scroll (que es más pesado para el navegador).
 export function initReveal() {
-  const items = document.querySelectorAll("[data-reveal]");
+  // Solo el héroe hace su entrada al cargar. El resto de la página ya está
+  // ahí: que cada bloque aparezca al bajar es una de las marcas de "web de IA".
+  document.querySelectorAll("[data-reveal]").forEach((el) => {
+    if (!el.closest(".hero")) el.classList.add("is-visible");
+  });
+  const items = document.querySelectorAll(".hero [data-reveal]");
   if (!items.length) return;
 
   // Sin soporte o con movimiento reducido: mostrar todo de una vez.

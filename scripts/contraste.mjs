@@ -4,8 +4,8 @@
 
 const temas = {
   "☀️ Atardecer": {
-    bg: "#FBF7F4", surface: "#FFFFFF", surface2: "#F4EEF6", text: "#2B2238", muted: "#6E647C",
-    accent: "#6A4FC7", onAccent: "#FFFFFF",
+    bg: "#FBF7F4", surface: "#FFFFFF", surface2: "#F6EEEA", text: "#2B2238", muted: "#6E647C",
+    accent: "#A13F58", onAccent: "#FFFFFF",
     // Puntos del cielo donde va texto (el texto del héroe vive en el 0–60 %)
     sky0: "#2B2440", sky45: "#5A3F7A", sky60: "#835482", skyText: "#FFFFFF", skyMuted: "#F3E9F5", glow: "#FFE2C8",
   },
