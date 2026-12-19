@@ -9,6 +9,8 @@ export const PERSONAS = {
     speed: 30, // px por segundo
     watcher: true, // sentado, voltea a mirar el puntero
     sit: 4, idle: 1, groom: 1.5, walk: 1.2, sleep: 2.5, meow: 0, perch: 0.5, down: 1.5, play: 0,
+    yarn: 0.35, climb: 0.15, // la bolita casi no le interesa; trepar, menos
+    grumbles: ["¬¬", "hmph.", "…"], // lo que "dice" cuando lo molestas
     wander: 160, // qué tan lejos camina de una vez
     sitTime: [4, 9], sleepTime: [12, 28],
     sleepyAfter: 20, // a partir de aquí (segundos despierto) el sueño pesa el doble
@@ -18,6 +20,7 @@ export const PERSONAS = {
     speed: 52,
     watcher: false,
     sit: 1.2, idle: 1, groom: 1, walk: 3, sleep: 0.25, meow: 1, perch: 2, down: 1.2, play: 1.6,
+    yarn: 7, climb: 1.2, // ¡la bolita es lo máximo! y si está en un borde, intenta trepar
     wander: 420,
     sitTime: [2, 5], sleepTime: [6, 12],
     sleepyAfter: 120,
@@ -40,6 +43,10 @@ export const act = {
   jumpToPerch: (perch, offset) => ({ type: "jump", perch, offset }),
   jumpToFloor: (x) => ({ type: "jump", x }),
   hop: (dx) => ({ type: "hop", dx }),
+  chase: () => ({ type: "chase" }),
+  climb: () => ({ type: "climb" }),
+  say: (text) => ({ type: "call", fn: (c) => c.showBubble(text) }),
+  hush: () => ({ type: "call", fn: (c) => c.hideBubble() }),
   meow: () => ({ type: "meow" }),
   call: (fn) => ({ type: "call", fn }),
 };
@@ -80,6 +87,14 @@ export function decide(cat, world) {
       const near = cat.perch ? cat.x : world.clampX(landX + (cat.x < landX ? -1 : 1) * world.catW * 1.4);
       return [act.walk(near), act.face(landX), act.wait("sit", 0.5), act.jumpToPerch(perch, offset)];
     });
+  }
+  // Bolita de estambre en el suelo: Crystal va por ella casi siempre
+  if (world.ball && !cat.perch) {
+    add(p.yarn, () => [act.chase(), act.wait("idle", rand(0.3, 0.9))]);
+  }
+  // Cerca de un borde de la pantalla: intenta trepar la pared
+  if (!cat.perch && world.nearEdge(cat)) {
+    add(p.climb, () => [act.face(world.edgeX(cat)), act.climb(), act.wait("sit", rand(1, 2))]);
   }
   // Jugar: lo propone Crystal, si Daemon está cerca, en el suelo y no está ocupado
   if (other && !cat.perch && !other.perch && !other.isBusy() && Math.abs(other.x - cat.x) < world.vw * 0.6) {
@@ -134,7 +149,9 @@ export function react(cat, world) {
   } else if (cat.isSleeping()) {
     cat.interrupt(act.wait("peek", 1.8), act.wait("sleep", rand(8, 16)));
   } else {
-    cat.interrupt(act.face(world.pointerX ?? cat.x), act.wait("stare", 1.8), act.wait("sit", rand(2, 4)));
+    // Daemon: te mira feo y "refunfuña" en un globito
+    const g = cat.persona.grumbles;
+    cat.interrupt(act.face(world.pointerX ?? cat.x), act.say(g[Math.floor(Math.random() * g.length)]), act.wait("stare", 1.8), act.hush(), act.wait("sit", rand(2, 4)));
   }
 }
 

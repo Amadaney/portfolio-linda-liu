@@ -7,3 +7,4 @@
 5. **Perchas:** pon `data-cat-perch` en cualquier elemento; los gatos se paran en su borde de arriba. Si la percha sale de la pantalla, el gato reaparece en el suelo.
 6. **Depurar:** en `npm run dev`, escribe `__cats` en la consola del navegador.
 7. **Botón propio:** `<Cats toggle={false} />` y cualquier `<button data-cats-toggle data-label-hide="…" data-label-show="…">`.
+8. **Jugar con ellos (18 dic):** pasar el mouse → Crystal maúlla, Daemon te mira feo con un globito ("¬¬", "hmph.", "…"). Mantener apretado y arrastrar → los levantas (acción `held`); al soltarlos caen (`drop`) en la percha que haya debajo o al suelo. Botón de la bolita (junto a la patita) → `world.ball`; Crystal la persigue (`chase`, peso `yarn`), Daemon solo le da un manotazo si le llega rodando. Cerca de un borde intentan trepar (`climb`, peso `climb`). La bolita también se agarra y se lanza.

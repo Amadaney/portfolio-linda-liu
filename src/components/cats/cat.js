@@ -101,7 +101,7 @@ export class Cat {
     this.do(...actions);
     return this;
   }
-  isAirborne() { return this.action?.type === "jump" || this.action?.type === "hop"; }
+  isAirborne() { return ["jump", "hop", "drop", "held", "climb"].includes(this.action?.type); }
   isSleeping() { return ["sleep", "curl", "peek"].includes(this.anim); }
   isBusy() { return this.queue.length > 0 || (this.action && this.action.type !== "wait"); }
 
@@ -140,6 +140,21 @@ export class Cat {
         break;
       case "warp":
         this.el.classList.add("is-warping");
+        break;
+      case "held": // lo tienen levantado: patitas colgando
+        this.perch = null;
+        this.play("fall");
+        break;
+      case "drop": // lo soltaron: cae con gravedad
+        a.vy = 0;
+        this.play("fall");
+        break;
+      case "chase": // persigue la bolita de estambre
+        this.play("walk");
+        break;
+      case "climb": // intenta trepar la pared del borde
+        this.play("crouch");
+        a.y0 = this.y;
         break;
     }
   }
@@ -180,6 +195,17 @@ export class Cat {
       case "hop":
         this.updateJump(a);
         break;
+      case "held":
+        break; // la posición la pone el puntero (stage.js)
+      case "drop":
+        this.updateDrop(a, dt);
+        break;
+      case "chase":
+        this.updateChase(a, dt);
+        break;
+      case "climb":
+        this.updateClimb(a);
+        break;
       case "warp":
         // se desvanece, aparece en el suelo y vuelve a verse
         if (a.t > 0.25 && !a.moved) {
@@ -196,6 +222,59 @@ export class Cat {
   }
 
   done() { this.action = null; }
+
+  // Caída libre al soltarlo: aterriza en una percha (si lo soltaron encima) o en el suelo.
+  updateDrop(a, dt) {
+    const ty = a.perch ? a.perch.getBoundingClientRect().top + this.world.px : this.world.floorY;
+    if (!a.landed) {
+      a.vy += 2400 * dt;
+      this.y += a.vy * dt;
+      if (this.y < ty) return;
+      a.landed = a.t;
+      this.y = ty;
+      this.perch = a.perch ?? null;
+      if (this.perch) this.perchOffset = this.x - this.perch.getBoundingClientRect().left;
+      this.play("land");
+    }
+    if (a.t - a.landed > LAND) this.done();
+  }
+
+  // Corre hacia la bolita y le da un manotazo cuando la alcanza.
+  updateChase(a, dt) {
+    const ball = this.world.ball;
+    if (!ball || a.t > 7) { this.done(); return; }
+    if (a.swatAt) {
+      if (a.t - a.swatAt > 0.35) this.done();
+      return;
+    }
+    const d = ball.x - this.x;
+    const reach = this.world.catW * 0.42;
+    if (Math.abs(d) <= reach && ball.y > this.y - this.world.catW * 0.9) {
+      this.faceTo(ball.x);
+      this.play("swat");
+      a.swatAt = a.t;
+      this.world.kickBall(this);
+      return;
+    }
+    const speed = this.persona.speed * 2.6 * this.world.speedScale;
+    this.play("walk");
+    this.dir = Math.sign(d) || this.dir;
+    this.x = this.world.clampX(this.x + Math.sign(d) * Math.min(Math.abs(d), speed * dt));
+  }
+
+  // "Intento de escalar": se para en dos patas contra la pared, sube un poquito,
+  // se queda colgado y se resbala. Nunca lo logra (es parte del chiste).
+  updateClimb(a) {
+    const h = this.world.catW * 0.9;
+    const t = a.t;
+    if (t < 0.25) return; // agachado
+    if (t < 0.8) { this.play("rise"); this.y = a.y0 - h * Math.sin(((t - 0.25) / 0.55) * Math.PI / 2); return; }
+    if (t < 1.4) { this.play("rise"); this.y = a.y0 - h + Math.sin(t * 40) * 0.6; return; }
+    if (t < 1.9) { this.play("fall"); this.y = a.y0 - h * (1 - (t - 1.4) / 0.5); return; }
+    this.y = a.y0;
+    this.play("land");
+    if (t > 2.05) this.done();
+  }
 
   // Salto con forma de arco (curva de Bézier cuadrática).
   updateJump(a) {
