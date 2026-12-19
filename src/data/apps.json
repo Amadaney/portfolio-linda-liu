@@ -15,6 +15,7 @@
       "status": "available",
       "image": "/images/apps/life-2027/inicio-claro",
       "demo": "/demos/life-2027/",
+      "app": "/app/life-2027/",
       "platforms": ["mac", "android", "web"],
       "summary": {
         "en": "Run your year in one place: habits, budget, goals, courses and job applications.",

@@ -1,6 +1,6 @@
 // Hecho por vite.config.ts en cada build. No editar.
-const CACHE = 'life2027-mxttnbel'
-const ARCHIVOS = ["./","index.html","manifest.webmanifest","icono.svg","icono-180.png","icono-192.png","icono-512.png","assets/index-D0zAznJU.js","assets/browser-Cuj3mL1S.js","assets/index-9QrxsRt5.css"]
+const CACHE = 'life2027-mxuxu6du'
+const ARCHIVOS = ["./","index.html","manifest.webmanifest","icono.svg","icono-180.png","icono-192.png","icono-512.png","assets/index-DuTLDJm9.js","assets/browser-Cuj3mL1S.js","assets/index-BD0bQ20x.css"]
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARCHIVOS)).then(() => self.skipWaiting())))
 self.addEventListener('activate', e => e.waitUntil(
   caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('life2027-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()),

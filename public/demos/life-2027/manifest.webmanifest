@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Life 2027",
-  "short_name": "Life 2027",
+  "name": "Life 2027 · demo",
+  "short_name": "Life demo",
   "description": "Tu día, tu dinero, tus metas y lo que aprendes, en un solo panel.",
   "start_url": "./",
   "scope": "./",
@@ -10,8 +10,20 @@
   "theme_color": "#6D3B22",
   "lang": "es",
   "icons": [
-    { "src": "icono-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icono.svg", "sizes": "any", "type": "image/svg+xml" }
+    {
+      "src": "icono-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icono-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icono.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
   ]
 }
