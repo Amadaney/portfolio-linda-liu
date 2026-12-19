@@ -76,6 +76,22 @@ const img = (base: string, w = 1120) => `${base}-${w}.webp`;
       </div>
     </section>
 
+    <section id="install" class="section" aria-labelledby="install-title">
+      <div class="container">
+        <SectionHead id="install-title" eyebrow={t("apps.installEyebrow")} title={t("apps.installTitle")} lead={t("apps.installLead")} />
+        <ul class="install" role="list">
+          {(["desktop", "phone", "update"] as const).map((k, i) => (
+            <li class="install-card" data-reveal>
+              <span class="num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              <h3>{t(`apps.install.${k}`)}</h3>
+              <p>{t(`apps.install.${k}Text`)}</p>
+            </li>
+          ))}
+        </ul>
+        <a class="btn install-btn" href={`${a.demo}#ajustes`} target="_blank" rel="noopener">{t("apps.installOpen")}<span class="sr-only"> {t("external")}</span></a>
+      </div>
+    </section>
+
     <section class="section alt" aria-labelledby="styles-title">
       <div class="container">
         <SectionHead id="styles-title" eyebrow={t("apps.stylesEyebrow")} title={t("apps.stylesTitle")} />
@@ -176,6 +192,12 @@ const img = (base: string, w = 1120) => `${base}-${w}.webp`;
   .step-text h3 { font-size: var(--text-xl); }
   .step-text p { color: var(--muted); font-size: var(--text-lg); }
 
+  .install { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
+  .install-card { display: grid; gap: var(--space-3); align-content: start; padding: var(--space-5); border-radius: var(--radius-md); border: 1px solid var(--line); background: var(--surface); }
+  .install-card h3 { font-size: var(--text-xl); }
+  .install-card p { color: var(--muted); }
+  .install-btn { margin-top: var(--space-6); background: var(--accent); color: var(--on-accent, #fff); }
+
   .alt { background: var(--surface-2); }
   :global([data-theme="dark"]) .alt { background: color-mix(in srgb, var(--surface) 55%, var(--bg)); }
   .styles { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
@@ -196,7 +218,7 @@ const img = (base: string, w = 1120) => `${base}-${w}.webp`;
   @media (max-width: 860px) {
     .intro-grid, .step, .features-grid { grid-template-columns: 1fr; gap: var(--space-6); }
     .step:nth-child(even) .shot { order: 0; }
-    .styles { grid-template-columns: 1fr; }
+    .styles, .install { grid-template-columns: 1fr; }
     .phone { justify-items: center; text-align: center; }
     .phone img { max-height: 520px; }
   }
