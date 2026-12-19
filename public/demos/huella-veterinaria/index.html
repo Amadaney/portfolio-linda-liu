@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Huella · Clínica veterinaria en Miraflores, Lima</title>
+<meta name="description" content="Clínica veterinaria en Miraflores para gatos, perros, conejos y cuyes. Consultas de 30 minutos, sala de espera solo para gatos y urgencias las 24 horas. Citas por WhatsApp.">
+<meta name="theme-color" content="#0f1d1b">
+<meta property="og:title" content="Huella · Clínica veterinaria en Miraflores">
+<meta property="og:description" content="Consultas sin apuro, sala solo para gatos y urgencias las 24 horas.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="og.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/styles.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VeterinaryCare","name":"Huella Clínica Veterinaria (demo)","address":{"@type":"PostalAddress","addressLocality":"Miraflores, Lima","addressCountry":"PE"},"openingHours":["Mo-Fr 08:00-20:00","Sa 08:00-14:00"],"priceRange":"S/ 25 - S/ 450"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#inicio" aria-label="Huella, inicio">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="21" rx="7" ry="6"/><circle cx="7.5" cy="13" r="2.8"/><circle cx="12.5" cy="8" r="2.8"/><circle cx="19.5" cy="8" r="2.8"/><circle cx="24.5" cy="13" r="2.8"/></svg>
+    <span>Huella</span>
+  </a>
+  <nav class="nav-links" id="menu" aria-label="Principal">
+    <a href="#recorrido">Servicios</a>
+    <a href="#gatos">Gatos</a>
+    <a href="#equipo">Equipo</a>
+    <a href="#visita">Horario</a>
+  </nav>
+  <div class="nav-end">
+    <a class="btn btn-light" href="#cita">Pedir cita</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu"><span class="sr">Abrir menú</span><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 1. Portada con video de fondo -->
+<section class="hero frame" id="inicio" aria-labelledby="h1">
+  <video class="hero-video" id="heroVideo" src="video/consulta.mp4" poster="video/consulta.webp" muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-in">
+    <p class="eyebrow" data-rise>Clínica veterinaria · Miraflores, Lima</p>
+    <h1 id="h1" class="display">
+      <span class="ln"><span>Veterinaria en Miraflores,</span></span>
+      <span class="ln"><span><em>con calma de gato.</em></span></span>
+    </h1>
+    <div class="hero-side" data-rise>
+      <p>Consultas de 30 minutos para gatos, perros, conejos y cuyes. Urgencias las 24 horas, todos los días del año.</p>
+      <div class="actions">
+        <a class="btn btn-honey" href="#cita">Pedir cita</a>
+        <a class="btn btn-ghost" href="#urgencias">Urgencias 24 h</a>
+      </div>
+    </div>
+  </div>
+  <button class="vid-toggle" id="vidToggle" aria-pressed="false"><span class="ico" aria-hidden="true"></span><span class="lbl">Pausar video</span></button>
+</section>
+
+<!-- 2. Datos rápidos -->
+<section class="facts" aria-label="En pocas palabras">
+  <ul>
+    <li><b>30 min</b><span>dura cada consulta, sin sala llena</span></li>
+    <li><b>1 hora</b><span>para resultados de laboratorio propio</span></li>
+    <li><b>24 h</b><span>urgencias con médico de guardia</span></li>
+    <li><b>S/ 70</b><span>la consulta general, sin recargos</span></li>
+  </ul>
+</section>
+
+<!-- 3. Recorrido por capítulos (escenas que cambian con el scroll) -->
+<section class="film" id="recorrido" aria-labelledby="film-h">
+  <h2 class="sr" id="film-h">Servicios y precios</h2>
+  <div class="view frame">
+    <div class="scenes" aria-hidden="true">
+      <div class="scene on"><video data-src="video/otoscopio.mp4" poster="video/otoscopio.webp" muted loop playsinline preload="none"></video></div>
+      <div class="scene"><video data-src="video/perro.mp4" poster="video/perro.webp" muted loop playsinline preload="none"></video></div>
+      <div class="scene"><video data-src="video/venda.mp4" poster="video/venda.webp" muted loop playsinline preload="none"></video></div>
+      <div class="scene"><video data-src="video/conejo.mp4" poster="video/conejo.webp" muted loop playsinline preload="none"></video></div>
+    </div>
+    <div class="film-shade" aria-hidden="true"></div>
+    <nav class="chapters" aria-label="Capítulos">
+      <button data-go="0" class="on"><i></i>Consulta</button>
+      <button data-go="1"><i></i>Vacunas</button>
+      <button data-go="2"><i></i>Cirugía</button>
+      <button data-go="3"><i></i>Conejos y cuyes</button>
+    </nav>
+    <article class="cap on">
+      <h3 class="display"><span class="ln"><span>Una consulta</span></span><span class="ln"><span><em>sin apuro.</em></span></span></h3>
+      <div class="cap-side">
+        <p>Media hora por paciente. Revisamos de la nariz a la cola y te explicamos todo antes de cobrar un sol.</p>
+        <ul class="menu">
+          <li>Consulta general <span>S/ 70</span></li>
+          <li>Control de gatito o cachorro <span>S/ 60</span></li>
+          <li>Segunda opinión con informe <span>S/ 90</span></li>
+        </ul>
+      </div>
+    </article>
+    <article class="cap">
+      <h3 class="display"><span class="ln"><span>Vacunas al día,</span></span><span class="ln"><span><em>sin sustos.</em></span></span></h3>
+      <div class="cap-side">
+        <p>Armamos el calendario de tu mascota y te avisamos por WhatsApp una semana antes de cada dosis.</p>
+        <ul class="menu">
+          <li>Triple felina <span>S/ 85</span></li>
+          <li>Séxtuple canina <span>S/ 95</span></li>
+          <li>Antirrábica <span>S/ 45</span></li>
+        </ul>
+      </div>
+    </article>
+    <article class="cap">
+      <h3 class="display"><span class="ln"><span>Curaciones</span></span><span class="ln"><span><em>y cirugía.</em></span></span></h3>
+      <div class="cap-side">
+        <p>Quirófano propio, anestesia con monitoreo y una llamada tuya al despertar. Te mandamos foto apenas abre los ojos.</p>
+        <ul class="menu">
+          <li>Esterilización de gata <span>desde S/ 380</span></li>
+          <li>Esterilización de perra <span>desde S/ 450</span></li>
+          <li>Curación de herida <span>S/ 50</span></li>
+        </ul>
+      </div>
+    </article>
+    <article class="cap">
+      <h3 class="display"><span class="ln"><span>También para</span></span><span class="ln"><span><em>conejos y cuyes.</em></span></span></h3>
+      <div class="cap-side">
+        <p>Los exóticos necesitan manos que sepan sostenerlos. Dientes, uñas y dieta, con el Dr. Ríos.</p>
+        <ul class="menu">
+          <li>Consulta de exóticos <span>S/ 80</span></li>
+          <li>Corte de uñas <span>S/ 25</span></li>
+          <li>Limado dental <span>desde S/ 120</span></li>
+        </ul>
+      </div>
+    </article>
+    <div class="film-bar" aria-hidden="true"><i id="filmBar"></i></div>
+  </div>
+</section>
+
+<!-- 4. Sala solo para gatos -->
+<section class="cats block" id="gatos" aria-labelledby="gatos-h">
+  <div class="wrap cats-grid">
+    <div class="cats-text">
+      <p class="eyebrow dark">Lo que más nos piden</p>
+      <h2 id="gatos-h" class="display">Una sala de espera <em>solo para gatos.</em></h2>
+      <p class="lead">Un gato asustado no se deja revisar. Por eso tienen su propia entrada, su propia sala y su propio horario.</p>
+      <ul class="checks">
+        <li><b>Entrada aparte.</b> No cruzan la sala de los perros ni escuchan ladridos.</li>
+        <li><b>Difusor de feromonas</b> y repisas altas para que la transportadora quede lejos del piso.</li>
+        <li><b>Mesa con toalla tibia</b> y revisión dentro de la transportadora si así está más tranquilo.</li>
+        <li><b>Hora gatuna:</b> martes y jueves de 8 a 11 h la clínica atiende solo gatos.</li>
+      </ul>
+      <a class="btn btn-ink" href="#cita" data-species="gato">Reservar hora gatuna</a>
+    </div>
+    <div class="cats-pics">
+      <a class="pic tall" href="#cita" data-species="gato"><img src="img/gato-mesa-1600.webp" srcset="img/gato-mesa-800.webp 800w, img/gato-mesa-1600.webp 1600w" sizes="(max-width: 820px) 92vw, 40vw" width="1600" height="1068" loading="lazy" decoding="async" alt="Gatito atigrado parado sobre la mesa de revisión, mirando a la cámara"></a>
+      <a class="pic" href="#cita" data-species="gato"><img src="img/gatito-peso-800.webp" srcset="img/gatito-peso-800.webp 800w, img/gatito-peso-1600.webp 1600w" sizes="(max-width: 820px) 45vw, 20vw" width="800" height="533" loading="lazy" decoding="async" alt="Gatito sobre la balanza mientras la veterinaria prepara su vacuna"></a>
+      <a class="pic" href="#cita" data-species="gato"><img src="img/gato-oreja-800.webp" srcset="img/gato-oreja-800.webp 800w, img/gato-oreja-1600.webp 1600w" sizes="(max-width: 820px) 45vw, 20vw" width="800" height="533" loading="lazy" decoding="async" alt="Mano que acaricia la oreja de un gato blanco y gris durante la consulta"></a>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Urgencias -->
+<section class="urg block" id="urgencias" aria-labelledby="urg-h">
+  <div class="wrap urg-in">
+    <h2 id="urg-h" class="huge">Urgencias <em>24 horas.</em></h2>
+    <div class="urg-side">
+      <p>Si no respira bien, no orina, comió algo tóxico o tuvo un golpe, no esperes la cita. Escríbenos y sal para acá: te recibe el médico de guardia.</p>
+      <a class="btn btn-bone" id="urgBtn" href="#" target="_blank" rel="noopener">Escribir a urgencias</a>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Equipo -->
+<section class="team block" id="equipo" aria-labelledby="equipo-h">
+  <div class="wrap">
+    <div class="head-row">
+      <h2 id="equipo-h" class="display">Tres médicos, <em>cero prisa.</em></h2>
+      <p>Cada mascota tiene un médico de cabecera: siempre la atiende la misma persona, no quien esté libre.</p>
+    </div>
+    <div class="team-grid">
+      <a class="doc" href="#cita">
+        <div class="pic"><img src="img/vet-gatos-800.webp" width="800" height="1067" loading="lazy" decoding="async" alt="La Dra. Valeria Quispe sonríe con un gatito en brazos frente a una pared de cuadros de gatos"></div>
+        <h3>Dra. Valeria Quispe</h3>
+        <p>Medicina felina. 12 años atendiendo gatos y la razón de la hora gatuna.</p>
+      </a>
+      <a class="doc" href="#cita">
+        <div class="pic"><img src="img/vet-pomerania-800.webp" width="800" height="533" loading="lazy" decoding="async" alt="La Dra. Rosa Mendoza junto a un pomerania sobre la mesa de consulta"></div>
+        <h3>Dra. Rosa Mendoza</h3>
+        <p>Cirugía y anestesia. Opera de lunes a viernes y te llama cuando tu mascota despierta.</p>
+      </a>
+      <a class="doc" href="#cita">
+        <div class="pic"><img src="img/vet-perro-800.webp" width="800" height="1200" loading="lazy" decoding="async" alt="El Dr. Tomás Ríos con un pomerania en brazos y el estetoscopio al cuello"></div>
+        <h3>Dr. Tomás Ríos</h3>
+        <p>Exóticos y piel. Conejos, cuyes, hámsters y alergias que no se van.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Cita por WhatsApp -->
+<section class="book block" id="cita" aria-labelledby="cita-h">
+  <div class="wrap book-grid">
+    <div>
+      <h2 id="cita-h" class="display">Pide tu cita <em>en un minuto.</em></h2>
+      <p class="lead">Llena esto y se abre WhatsApp con el mensaje listo. Te confirmamos en menos de una hora, en horario de atención.</p>
+      <form class="form" id="form" novalidate>
+        <div class="field">
+          <label for="pet">Nombre de tu mascota</label>
+          <input id="pet" name="pet" autocomplete="off" placeholder="Ej.: Michi" aria-describedby="pet-err">
+          <p class="err" id="pet-err"></p>
+        </div>
+        <fieldset class="field">
+          <legend>Es un…</legend>
+          <div class="chips" id="species">
+            <label><input type="radio" name="species" value="gato" checked><span>Gato</span></label>
+            <label><input type="radio" name="species" value="perro"><span>Perro</span></label>
+            <label><input type="radio" name="species" value="conejo o cuy"><span>Conejo o cuy</span></label>
+            <label><input type="radio" name="species" value="otro"><span>Otro</span></label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="reason">Motivo</label>
+          <select id="reason" name="reason" aria-describedby="reason-err">
+            <option value="">Elige una opción</option>
+            <option>Consulta general</option>
+            <option>Vacuna</option>
+            <option>Control de gatito o cachorro</option>
+            <option>Curación</option>
+            <option>Evaluación para cirugía</option>
+            <option>Corte de uñas</option>
+          </select>
+          <p class="err" id="reason-err"></p>
+        </div>
+        <fieldset class="field">
+          <legend>Día</legend>
+          <div class="chips days" id="days"></div>
+          <p class="err" id="day-err"></p>
+        </fieldset>
+        <fieldset class="field">
+          <legend>Hora</legend>
+          <div class="chips times" id="times"></div>
+          <p class="err" id="time-err"></p>
+        </fieldset>
+        <div class="field">
+          <label for="owner">Tu nombre</label>
+          <input id="owner" name="owner" autocomplete="name" placeholder="Ej.: Lucía" aria-describedby="owner-err">
+          <p class="err" id="owner-err"></p>
+        </div>
+        <button class="btn btn-ink btn-wide" type="submit">Enviar por WhatsApp</button>
+      </form>
+    </div>
+    <aside class="ticket" aria-live="polite" aria-label="Resumen de tu cita">
+      <p class="eyebrow dark">Tu cita</p>
+      <p class="t-pet" id="tPet">Tu mascota</p>
+      <dl>
+        <div><dt>Paciente</dt><dd id="tSpecies">Gato</dd></div>
+        <div><dt>Motivo</dt><dd id="tReason">Por elegir</dd></div>
+        <div><dt>Cuándo</dt><dd id="tWhen">Por elegir</dd></div>
+        <div><dt>Precio de referencia</dt><dd id="tPrice">Desde S/ 70</dd></div>
+      </dl>
+      <p class="t-cat" id="tCat" hidden>Es hora gatuna: ese día solo atendemos gatos.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- 8. Visita -->
+<section class="visit block" id="visita" aria-labelledby="visita-h">
+  <div class="wrap visit-grid">
+    <div>
+      <h2 id="visita-h" class="huge dark">Miraflores, <em>Lima.</em></h2>
+      <p class="status" id="status" data-assumed>Horario de atención</p>
+      <a class="link" href="https://www.google.com/maps/search/?api=1&query=Miraflores%2C%20Lima" target="_blank" rel="noopener">Ver la zona en el mapa</a>
+    </div>
+    <table class="hours" aria-label="Horario">
+      <tbody id="hours">
+        <tr data-d="1"><th>Lunes</th><td>8 a 20 h</td></tr>
+        <tr data-d="2"><th>Martes</th><td>8 a 20 h <small>hora gatuna 8 a 11</small></td></tr>
+        <tr data-d="3"><th>Miércoles</th><td>8 a 20 h</td></tr>
+        <tr data-d="4"><th>Jueves</th><td>8 a 20 h <small>hora gatuna 8 a 11</small></td></tr>
+        <tr data-d="5"><th>Viernes</th><td>8 a 20 h</td></tr>
+        <tr data-d="6"><th>Sábado</th><td>8 a 14 h</td></tr>
+        <tr data-d="0"><th>Domingo</th><td>Solo urgencias</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p class="foot-logo">Huella</p>
+    <p>Clínica veterinaria · Miraflores, Lima · Urgencias las 24 horas</p>
+    <p class="fine">Negocio ficticio: demo de diseño web hecha por <a href="https://github.com/Amadaney" target="_blank" rel="noopener">Linda Liu</a>. Nombres y precios son de ejemplo. Fotos y videos de <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a>.</p>
+  </div>
+</footer>
+
+
+<script src="js/main.js" defer></script>
+</body>
+</html>

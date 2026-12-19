@@ -350,5 +350,131 @@
       "en": "Fictional business. Prices, reviews and contact details are examples.",
       "es": "Negocio ficticio. Precios, reseñas y datos de contacto son de ejemplo."
     }
+  },
+  {
+    "slug": "huella-veterinaria",
+    "name": "Huella",
+    "status": "demo",
+    "tag": {
+      "en": "Demo",
+      "es": "Demo"
+    },
+    "kind": {
+      "en": "Vet clinic · Lima, Peru",
+      "es": "Clínica veterinaria · Lima, Perú"
+    },
+    "summary": {
+      "en": "A calm, cinematic vet site: video background and a scroll tour of each service, with bookings sent to WhatsApp.",
+      "es": "Una web veterinaria tranquila y de cine: video de fondo y un recorrido por cada servicio con el scroll, y citas que llegan a WhatsApp."
+    },
+    "details": {
+      "en": [
+        "Hero with a looping video and a pause button.",
+        "Scroll-driven chapters (checkups, vaccines, surgery, rabbits), each with its own video that loads only when needed.",
+        "Booking form that writes the WhatsApp message and keeps cat-only hours for cats.",
+        "Opening hours with today highlighted and an open-now status in Lima time."
+      ],
+      "es": [
+        "Portada con video en bucle y botón para pausarlo.",
+        "Capítulos que avanzan con el scroll (consulta, vacunas, cirugía, conejos), cada uno con su video que carga solo cuando hace falta.",
+        "Formulario de cita que escribe el mensaje de WhatsApp y reserva la hora gatuna solo para gatos.",
+        "Horario con el día de hoy marcado y estado de abierto con la hora de Lima."
+      ]
+    },
+    "stack": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "site": "/demos/huella-veterinaria/",
+    "image": "/images/projects/huella-veterinaria",
+    "note": {
+      "en": "Fictional business. Names, prices and contact details are examples. Photos and videos from Pexels.",
+      "es": "Negocio ficticio. Nombres, precios y datos de contacto son de ejemplo. Fotos y videos de Pexels."
+    }
+  },
+  {
+    "slug": "azafran-salon",
+    "name": "Azafrán",
+    "status": "demo",
+    "tag": {
+      "en": "Demo",
+      "es": "Demo"
+    },
+    "kind": {
+      "en": "Beauty salon · Quito, Ecuador",
+      "es": "Salón de belleza · Quito, Ecuador"
+    },
+    "summary": {
+      "en": "An editorial salon site: a full price list with times, and a booking basket that sends the appointment to WhatsApp.",
+      "es": "Una web de salón con estilo de revista: carta con precios y tiempos, y una cita que se arma como canasta y se envía por WhatsApp."
+    },
+    "details": {
+      "en": [
+        "Magazine look: ivory, navy and saffron, Bodoni Moda and one consistent photo series.",
+        "Service list with price and duration; a photo follows the cursor on hover.",
+        "Add services, see the total and time, pick a day and time of day, and send it on WhatsApp.",
+        "Bridal package that joins the same booking."
+      ],
+      "es": [
+        "Estilo de revista: marfil, azul noche y azafrán, Bodoni Moda y una sola serie de fotos.",
+        "Carta con precio y duración de cada servicio; una foto sigue al cursor.",
+        "Sumas servicios, ves el total y el tiempo, eliges día y franja, y lo envías por WhatsApp.",
+        "Paquete de novias que se suma a la misma cita."
+      ]
+    },
+    "stack": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "site": "/demos/azafran-salon/",
+    "image": "/images/projects/azafran-salon",
+    "note": {
+      "en": "Fictional business. Names, prices and contact details are examples. Photos and videos from Pexels.",
+      "es": "Negocio ficticio. Nombres, precios y datos de contacto son de ejemplo. Fotos y videos de Pexels."
+    }
+  },
+  {
+    "slug": "lunar-tattoo",
+    "name": "Lunar",
+    "status": "demo",
+    "tag": {
+      "en": "Demo",
+      "es": "Demo"
+    },
+    "kind": {
+      "en": "Tattoo studio · Mexico City",
+      "es": "Estudio de tatuaje · Ciudad de México"
+    },
+    "summary": {
+      "en": "A bold tattoo studio site: throw-away cards of healed work and a quote calculator that sends your idea to WhatsApp.",
+      "es": "Una web de tatuajes con carácter: trabajos en cartas que se arrastran y un cotizador que manda tu idea por WhatsApp."
+    },
+    "details": {
+      "en": [
+        "Rounded paper and ink blocks, a huge wide wordmark and a traditional tattoo red.",
+        "Portfolio as a deck of cards you drag and throw (or step through with a button).",
+        "Quote by style, size, placement and design: price range in MXN, sessions, hours and suggested artist.",
+        "FAQ on age, pain and cover-ups, and an open-now status in Mexico City time."
+      ],
+      "es": [
+        "Bloques redondeados de papel y tinta, logo enorme de letra ancha y un rojo de tatuaje tradicional.",
+        "Trabajos como cartas que se arrastran y se tiran (o se pasan con un botón).",
+        "Cotización por estilo, tamaño, zona y diseño: rango en MXN, sesiones, horas y artista sugerido.",
+        "Preguntas sobre edad, dolor y cover-ups, y estado de abierto con la hora de CDMX."
+      ]
+    },
+    "stack": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "site": "/demos/lunar-tattoo/",
+    "image": "/images/projects/lunar-tattoo",
+    "note": {
+      "en": "Fictional business. Names, prices and contact details are examples. Photos and videos from Pexels.",
+      "es": "Negocio ficticio. Nombres, precios y datos de contacto son de ejemplo. Fotos y videos de Pexels."
+    }
   }
 ]
