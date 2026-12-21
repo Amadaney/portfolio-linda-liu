@@ -6,7 +6,7 @@
  */
 export const contactEmail = "linliu.dev@gmail.com";
 /** Fecha de publicación. Cámbiala cada vez que cambie el texto. */
-export const updated = "2026-12-20";
+export const updated = "2026-12-21";
 
 type Bi<T = string> = { en: T; es: T };
 export interface Policy {
