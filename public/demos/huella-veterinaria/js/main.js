@@ -193,4 +193,46 @@
   status.textContent = open
     ? `Abierto ahora · hasta las ${h[1]} h`
     : 'Cerrado ahora · urgencias atendiendo las 24 horas';
+
+  /* entradas al bajar: cada bloque aparece una sola vez.
+     Sin JavaScript o con movimiento reducido, todo se ve desde el inicio. */
+  if (!reduce && 'IntersectionObserver' in window) {
+    const ENTRADAS = [
+      ['.facts li', 'a-sube'],
+      ['.cats .eyebrow, .cats h2, .cats .lead, .checks li, .cats .btn', 'a-sube'],
+      ['.cats-pics .pic, .doc .pic', 'a-ventana'],
+      ['.urg h2, .visit h2', 'a-grande'],
+      ['.urg-side, .head-row > *, .doc h3, .doc p, .book h2, .book .lead, .form, .ticket, .visit .status, .visit .link, .hours tr', 'a-sube'],
+    ];
+    const kind = new Map();
+    ENTRADAS.forEach(([sel, name]) => $$(sel).forEach(el => { kind.set(el, name); el.classList.add('wait'); }));
+    const show = (el, i) => {
+      if (!kind.has(el)) return;
+      const name = kind.get(el);
+      kind.delete(el); io.unobserve(el);
+      el.classList.remove('wait'); // primero visible, pase lo que pase después
+      el.style.setProperty('--d', `${Math.min(i, 6) * 80}ms`);
+      el.classList.add('in', name);
+      // al terminar se limpia todo para no estorbar a los hover
+      Promise.allSettled(el.getAnimations({ subtree: true }).map(a => a.finished))
+        .then(() => { el.classList.remove('in', name); el.style.removeProperty('--d'); });
+    };
+    const io = new IntersectionObserver(es => {
+      // el turno se cuenta por tipo: la foto entra junto al texto, no después
+      const turno = {};
+      es.filter(e => e.isIntersecting).forEach(({ target }) => {
+        const k = kind.get(target);
+        turno[k] = (turno[k] ?? -1) + 1;
+        show(target, turno[k]);
+      });
+      // lo que quedó arriba (por saltar con el menú) se muestra sin animar
+      es.filter(e => !e.isIntersecting && e.boundingClientRect.bottom < 0).forEach(({ target }) => {
+        kind.delete(target); io.unobserve(target); target.classList.remove('wait');
+      });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    [...kind.keys()].forEach(el => io.observe(el));
+    addEventListener('scroll', () => {
+      if (kind.size && innerHeight + scrollY >= document.documentElement.scrollHeight - 4) [...kind.keys()].forEach(show);
+    }, { passive: true });
+  }
 })();

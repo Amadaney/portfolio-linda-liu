@@ -144,4 +144,45 @@
   const status = $('#status');
   status.classList.toggle('open', !!open);
   status.textContent = open ? `Abierto ahora · hasta las ${h[1]} h` : 'Cerrado ahora · reserva por WhatsApp y te respondemos al abrir';
+
+  /* entradas al bajar: cada bloque aparece una sola vez.
+     Sin JavaScript o con movimiento reducido, todo se ve desde el inicio. */
+  if (!reduce && 'IntersectionObserver' in window) {
+    const ENTRADAS = [
+      ['.carta h2, .salon h2, .owner h2, .events h2, .visit h2', 'a-titular'],
+      ['.s-big, .s-small.b, .o-pic, .e-pic', 'a-telon'],
+      ['.group h3, .group li, .price-list div, .hours tr', 'a-renglon'],
+      ['.carta-head p, .s-text > p, .notes li, .o-text .kicker, .o-text .big-quote, .o-text > p:last-child, .e-text > p, .e-text .btn, .visit .status, .visit .link', 'a-sube'],
+    ];
+    const kind = new Map();
+    ENTRADAS.forEach(([sel, name]) => $$(sel).forEach(el => { kind.set(el, name); el.classList.add('wait'); }));
+    const show = (el, i) => {
+      if (!kind.has(el)) return;
+      const name = kind.get(el);
+      kind.delete(el); io.unobserve(el);
+      el.classList.remove('wait'); // primero visible, pase lo que pase después
+      el.style.setProperty('--d', `${Math.min(i, 6) * 70}ms`);
+      el.classList.add('in', name);
+      // al terminar se limpia todo para no estorbar a los hover
+      Promise.allSettled(el.getAnimations({ subtree: true }).map(a => a.finished))
+        .then(() => { el.classList.remove('in', name); el.style.removeProperty('--d'); });
+    };
+    const io = new IntersectionObserver(es => {
+      // el turno se cuenta por tipo: la foto entra junto al texto, no después
+      const turno = {};
+      es.filter(e => e.isIntersecting).forEach(({ target }) => {
+        const k = kind.get(target);
+        turno[k] = (turno[k] ?? -1) + 1;
+        show(target, turno[k]);
+      });
+      // lo que quedó arriba (por saltar con el menú) se muestra sin animar
+      es.filter(e => !e.isIntersecting && e.boundingClientRect.bottom < 0).forEach(({ target }) => {
+        kind.delete(target); io.unobserve(target); target.classList.remove('wait');
+      });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    [...kind.keys()].forEach(el => io.observe(el));
+    addEventListener('scroll', () => {
+      if (kind.size && innerHeight + scrollY >= document.documentElement.scrollHeight - 4) [...kind.keys()].forEach(show);
+    }, { passive: true });
+  }
 })();

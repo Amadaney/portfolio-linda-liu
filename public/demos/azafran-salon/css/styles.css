@@ -242,6 +242,20 @@ button{cursor:pointer;background:none;border:0}
   .e-pic{order:-1;aspect-ratio:4/3}
   .actions .btn{flex:1}
 }
+/* entradas al bajar: telón en las fotos, renglones que se escriben en la carta */
+.wait{opacity:0}
+.in{animation:1s var(--ease) var(--d,0ms) both}
+.a-sube{animation-name:sube}
+.a-titular{animation-name:titular;animation-duration:1.3s}
+.a-renglon{animation-name:renglon;animation-duration:.9s}
+.a-telon{animation-name:telon;animation-duration:1.5s}
+.a-telon img{animation:acerca 1.8s var(--ease) var(--d,0ms) both}
+@keyframes sube{from{opacity:0;translate:0 18px}}
+@keyframes titular{from{clip-path:inset(0 0 100% 0);translate:0 .5em}to{clip-path:inset(-15% -5% -25% -5%)}}
+@keyframes renglon{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes telon{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@keyframes acerca{from{scale:1.15}}
+@media print{.wait{opacity:1}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition-duration:.01ms!important;animation:none!important}
