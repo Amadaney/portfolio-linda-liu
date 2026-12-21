@@ -142,38 +142,40 @@
       "es": "Demo"
     },
     "kind": {
-      "en": "Chocolate shop · WhatsApp orders",
-      "es": "Chocolatería · pedidos por WhatsApp"
+      "en": "Chocolate shop · owner panel",
+      "es": "Chocolatería · panel para el dueño"
     },
     "summary": {
-      "en": "A one-page shop: customers build an order and send it to the shop as a ready-made WhatsApp message.",
-      "es": "Tienda de una página: el cliente arma su pedido y lo envía a la tienda como mensaje de WhatsApp listo."
+      "en": "A shop with WhatsApp orders and a panel where the owner changes prices, photos and promos from a phone.",
+      "es": "Tienda con pedidos por WhatsApp y un panel donde el dueño cambia precios, fotos y promos desde su celular."
     },
     "details": {
       "en": [
-        "Catalog from a JSON file with category filter and accent-proof search (\"reposteria\" finds \"Repostería\").",
-        "Cart saved in the browser, total in USD, pickup or delivery.",
-        "\"Order by WhatsApp\" builds the whole message: items, total, name and note.",
-        "Native dialog for the cart, visible focus and 8:1 text contrast."
+        "Owner panel you can try at /panel/: products, photos, sold-out items, dated promos, hours and texts.",
+        "Live preview of the real page, undo, a list of changes before publishing and a history to go back to.",
+        "Promos start and end on their own, and the shop shows whether it is open right now.",
+        "Database permissions tested in Postgres: a stranger can't publish or read drafts. In this demo, changes stay in your browser."
       ],
       "es": [
-        "Catálogo desde un JSON con filtro por categoría y buscador que ignora tildes (\"reposteria\" encuentra \"Repostería\").",
-        "Carrito guardado en el navegador, total en USD, retiro o envío.",
-        "\"Pedir por WhatsApp\" arma todo el mensaje: productos, total, nombre y nota.",
-        "Diálogo nativo para el carrito, foco visible y contraste de texto 8:1."
+        "Panel del dueño que puedes probar en /panel/: productos, fotos, agotados, promos con fecha, horario y textos.",
+        "Vista previa de la web real, deshacer, lista de cambios antes de publicar e historial para volver atrás.",
+        "Las promos empiezan y terminan solas, y la tienda muestra si está abierta en este momento.",
+        "Permisos de la base probados en Postgres: un extraño no puede publicar ni ver borradores. En esta demo, los cambios se quedan en tu navegador."
       ]
     },
     "stack": [
       "Astro",
-      "JavaScript",
+      "TypeScript",
+      "Preact",
+      "Supabase",
       "CSS"
     ],
     "site": "https://dulce-cacao-demo.netlify.app",
     "repo": "https://github.com/Amadaney/tienda-whatsapp-demo",
     "image": "/images/projects/dulce-cacao",
     "note": {
-      "en": "Fictional business made as a reusable template. Phone, reviews and hours are examples.",
-      "es": "Negocio ficticio hecho como plantilla reutilizable. Teléfono, reseñas y horarios son de ejemplo."
+      "en": "Fictional business made as a reusable template. Phone, prices and hours are examples.",
+      "es": "Negocio ficticio hecho como plantilla reutilizable. Teléfono, precios y horarios son de ejemplo."
     }
   },
   {
