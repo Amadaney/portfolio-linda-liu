@@ -1,0 +1,11 @@
+---
+/* Política de privacidad: una por app (textos en src/data/privacy.ts). */
+import Privacy from "../../../../components/Privacy.astro";
+import { policies, type Policy } from "../../../../data/privacy";
+
+export function getStaticPaths() {
+  return policies.map((policy) => ({ params: { slug: policy.slug }, props: { policy } }));
+}
+const { policy } = Astro.props as { policy: Policy };
+---
+<Privacy policy={policy} lang="es" />

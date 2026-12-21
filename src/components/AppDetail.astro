@@ -11,6 +11,7 @@ import SectionHead from "./ui/SectionHead.astro";
 import Plans from "./ui/Plans.astro";
 import Cats from "./cats/Cats.astro";
 import art from "../data/art.json";
+import { privacyPath } from "../data/privacy";
 import { appName, appPath, platformLabel, type App, type Platform } from "../lib/apps";
 import { useTranslations, pick, homePath, type Lang } from "../i18n/ui";
 
@@ -48,7 +49,7 @@ const img = (base: string, w = 1120) => `${base}-${w}.webp`;
             <a class="btn primary" href={a.demo} target="_blank" rel="noopener">{t("apps.try")}<span class="sr-only"> {t("external")}</span></a>
             <a class="btn ghost" href="#plans">{t("apps.plansEyebrow")}</a>
           </div>
-          <p class="note">{t("apps.demoNote")}</p>
+          <p class="note">{t("apps.demoNote")} <a href={privacyPath(app.slug, lang)}>{t("apps.privacy")}</a></p>
         </div>
         <figure class="shot hero-shot">
           <img src={img(a.image)} srcset={`${img(a.image, 640)} 640w, ${img(a.image)} 1120w`} sizes="(max-width: 860px) 92vw, 620px" width="1120" height="700" alt={lang === "es" ? `Panel de inicio de ${name} con datos de ejemplo` : `${name} home dashboard with sample data`} fetchpriority="high" />
@@ -89,6 +90,7 @@ const img = (base: string, w = 1120) => `${base}-${w}.webp`;
           ))}
         </ul>
         <a class="btn install-btn" href={`${a.app}#ajustes`} target="_blank" rel="noopener">{t("apps.installOpen")}<span class="sr-only"> {t("external")}</span></a>
+        <p class="privacy"><a href={privacyPath(app.slug, lang)}>{t("apps.privacy")}</a></p>
       </div>
     </section>
 
@@ -113,7 +115,7 @@ const img = (base: string, w = 1120) => `${base}-${w}.webp`;
               {pick<string[]>(a.features, lang).map((f) => <li>{f}</li>)}
             </ul>
             <h3>{t("apps.dataTitle")}</h3>
-            <p>{t("apps.dataText")}</p>
+            <p>{t("apps.dataText")} <a href={privacyPath(app.slug, lang)}>{t("apps.privacy")}</a></p>
             <p class="stack"><span>{t("apps.stack")}:</span> {a.stack.join(" · ")}</p>
           </div>
           <figure class="phone" data-reveal>
@@ -179,6 +181,9 @@ const img = (base: string, w = 1120) => `${base}-${w}.webp`;
   .intro .primary { background: var(--sky-text); color: #2B2440; }
   .intro .ghost { color: var(--sky-text); border-color: color-mix(in srgb, var(--sky-text) 45%, transparent); }
   .note { font-size: var(--text-sm); color: var(--sky-muted); }
+  .note a { color: var(--sky-text); }
+  .privacy { margin-top: var(--space-3); }
+  .privacy a { display: inline-flex; align-items: center; min-height: 44px; }
 
   .shot { margin: 0; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--line); background: var(--surface-2); box-shadow: var(--shadow-card); }
   .shot img { width: 100%; height: auto; }

@@ -1,0 +1,170 @@
+---
+/*
+ * Política de privacidad de una app. La usan src/pages/apps/[slug]/privacy.astro
+ * (inglés) y src/pages/es/apps/[slug]/privacidad.astro (español).
+ * Lo que cambia por app está en src/data/privacy.ts.
+ */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "./sections/SiteHeader.astro";
+import SiteFooter from "./sections/SiteFooter.astro";
+import art from "../data/art.json";
+import { availableApps, appPath } from "../lib/apps";
+import { contactEmail, updated, privacyPath, type Policy } from "../data/privacy";
+import { homePath, type Lang } from "../i18n/ui";
+
+interface Props { policy: Policy; lang: Lang }
+const { policy: p, lang } = Astro.props;
+const es = lang === "es";
+const other: Lang = es ? "en" : "es";
+const home = homePath(lang);
+const back = availableApps.some((a) => a.slug === p.slug) ? appPath(p.slug, lang) : `${home}#apps`;
+const date = new Date(`${updated}T12:00:00Z`).toLocaleDateString(es ? "es-EC" : "en-US", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const title = es ? `Política de Privacidad de ${p.name}` : `${p.name} Privacy Policy`;
+const extra = p.extra?.[lang];
+const POLICY = "https://developers.google.com/terms/api-services-user-data-policy";
+const ACCESS = "https://myaccount.google.com/connections";
+---
+<BaseLayout
+  title={`${title} · Linda Liu`}
+  description={es ? `Qué datos usa ${p.name}, para qué, dónde se guardan y cómo borrarlos.` : `What data ${p.name} uses, why, where it is stored and how to delete it.`}
+  lang={lang}
+  alternates={{ en: privacyPath(p.slug, "en"), es: privacyPath(p.slug, "es") }}
+>
+  <div id="top"></div>
+  <SiteHeader lang={lang} showArt={art.items.length > 0} base={home} altHref={privacyPath(p.slug, other)} />
+  <main id="main">
+    <header class="intro">
+      <div class="container">
+        <a class="back" href={back}><span aria-hidden="true">←</span> {es ? "Volver" : "Back"}</a>
+        <h1>{title}</h1>
+        <p>{es ? "Última actualización" : "Last updated"}: <time datetime={updated}>{date}</time></p>
+      </div>
+    </header>
+
+    {es ? (
+      <article class="container policy">
+        <p>{p.name} es una aplicación creada por Linda Liu Pin. Esta política explica qué datos usa la app, para qué y cómo puedes controlarlos.</p>
+
+        <h2>Qué datos usa la app</h2>
+        <ul>
+          <li><strong>Contenido que tú ingresas:</strong> {p.content.es}</li>
+          <li><strong>Archivos de Google Drive:</strong> si conectas tu cuenta de Google, el permiso que pide la app (<code>drive.file</code>) le deja ver, editar, crear y borrar solo los archivos de Drive que usas con ella. No puede ver el resto de tu Drive.</li>
+          <li><strong>Tu nombre y tu correo de Google:</strong> si conectas tu cuenta, para mostrarte con qué cuenta entraste y volver a conectarla más fácil.</li>
+        </ul>
+        <p>Conectar Google es opcional. La app no usa cookies propias, publicidad ni herramientas de analítica.</p>
+
+        <h2>Para qué los usa</h2>
+        <p>Usamos estos datos únicamente para que la app funcione: guardar, mostrar y sincronizar tu información.</p>
+
+        <h2>Dónde se guardan</h2>
+        <ul>
+          <li>{p.browser.es}</li>
+          <li>{p.drive.es}</li>
+          <li>Tu nombre y correo de Google se recuerdan en tu navegador hasta que cierres sesión en la app. El permiso temporal que da Google (token) solo está en memoria mientras la app está abierta; no se guarda.</li>
+          <li>Linda no tiene una base de datos con tu información ni recibe lo que anotas.</li>
+        </ul>
+        <p>El sitio está alojado en Netlify, que puede procesar datos técnicos, como la dirección IP, para mostrar la página.</p>
+
+        {extra && (<><h2>{extra.title}</h2><ul>{extra.items.map((i) => <li>{i}</li>)}</ul></>)}
+
+        <h2>Con quién se comparten</h2>
+        <p>No vendemos tus datos ni los usamos para publicidad. Solo los procesan los servicios necesarios para que la app funcione:</p>
+        <ul>
+          <li><strong>Google:</strong> el inicio de sesión y tu Drive, si conectas tu cuenta. La app también carga sus tipos de letra desde Google Fonts, que recibe tu dirección IP al abrirla.</li>
+          <li><strong>Netlify:</strong> aloja el sitio.</li>
+          {p.slug === "inventario-negocio" && <li><strong>El servicio de IA que elijas,</strong> solo si activas la IA.</li>}
+        </ul>
+
+        <h2>Uso de datos de Google</h2>
+        <p>El uso que hace {p.name} de la información recibida de las API de Google cumple con la <a href={POLICY}>Política de Datos del Usuario de los Servicios de API de Google</a>, incluidos los requisitos de Uso Limitado.</p>
+
+        <h2>Cuánto tiempo se conservan y cómo borrarlos</h2>
+        <p>Tus datos se conservan hasta que tú los borres.</p>
+        <ul>
+          <li>Puedes borrar los archivos de la app desde tu Google Drive cuando quieras.</li>
+          <li>Puedes quitarle el acceso a tu cuenta en <a href={ACCESS}>myaccount.google.com/connections</a>. Esto no borra los archivos ya creados.</li>
+          <li>{p.erase.es}</li>
+          <li>También puedes pedir ayuda para borrar tus datos en el correo de contacto.</li>
+        </ul>
+
+        <h2>Cambios</h2>
+        <p>Si esta política cambia, publicaremos la nueva versión en esta página con su fecha de actualización.</p>
+
+        <h2>Contacto</h2>
+        <p><a href={`mailto:${contactEmail}`}>{contactEmail}</a></p>
+      </article>
+    ) : (
+      <article class="container policy">
+        <p>{p.name} is an application created by Linda Liu Pin. This policy explains what data the app uses, why, and how you can control it.</p>
+
+        <h2>What data the app uses</h2>
+        <ul>
+          <li><strong>Content you enter:</strong> {p.content.en}</li>
+          <li><strong>Google Drive files:</strong> if you connect your Google account, the permission the app requests (<code>drive.file</code>) lets it see, edit, create and delete only the Drive files you use with it. It cannot see the rest of your Drive.</li>
+          <li><strong>Your Google name and email:</strong> if you connect your account, to show you which account you signed in with and make reconnecting easier.</li>
+        </ul>
+        <p>Connecting Google is optional. The app does not use its own cookies, advertising or analytics tools.</p>
+
+        <h2>Why it uses it</h2>
+        <p>We use this data only to make the app work: to save, display and sync your information.</p>
+
+        <h2>Where it is stored</h2>
+        <ul>
+          <li>{p.browser.en}</li>
+          <li>{p.drive.en}</li>
+          <li>Your Google name and email are remembered in your browser until you sign out in the app. The temporary permission Google gives (token) is only kept in memory while the app is open; it is not stored.</li>
+          <li>Linda has no database with your information and does not receive what you enter.</li>
+        </ul>
+        <p>The site is hosted on Netlify, which may process technical data, such as your IP address, to display the page.</p>
+
+        {extra && (<><h2>{extra.title}</h2><ul>{extra.items.map((i) => <li>{i}</li>)}</ul></>)}
+
+        <h2>Who it is shared with</h2>
+        <p>We do not sell your data or use it for advertising. It is only processed by the services the app needs to work:</p>
+        <ul>
+          <li><strong>Google:</strong> sign-in and your Drive, if you connect your account. The app also loads its typefaces from Google Fonts, which receives your IP address when you open it.</li>
+          <li><strong>Netlify:</strong> hosts the site.</li>
+          {p.slug === "inventario-negocio" && <li><strong>The AI service you choose,</strong> only if you turn on AI.</li>}
+        </ul>
+
+        <h2>Use of Google data</h2>
+        <p>{p.name}'s use of information received from Google APIs adheres to the <a href={POLICY}>Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+
+        <h2>How long it is kept and how to delete it</h2>
+        <p>Your data is kept until you delete it.</p>
+        <ul>
+          <li>You can delete the app's files from your Google Drive at any time.</li>
+          <li>You can remove its access to your account at <a href={ACCESS}>myaccount.google.com/connections</a>. This does not delete files already created.</li>
+          <li>{p.erase.en}</li>
+          <li>You can also ask for help deleting your data at the contact email.</li>
+        </ul>
+
+        <h2>Changes</h2>
+        <p>If this policy changes, we will publish the new version on this page with its updated date.</p>
+
+        <h2>Contact</h2>
+        <p><a href={`mailto:${contactEmail}`}>{contactEmail}</a></p>
+      </article>
+    )}
+  </main>
+  <SiteFooter lang={lang} />
+</BaseLayout>
+
+<style>
+  /* Cielo arriba, igual que en la página de cada app: así la barra se lee en blanco. */
+  .intro { background: var(--sky); color: var(--sky-text); padding: calc(68px + var(--space-6)) 0 var(--space-7); }
+  :global([data-theme="light"]) .intro { background: linear-gradient(180deg, #2B2440 0%, #5A3F7A 100%); }
+  :global([data-theme="dark"]) .intro { border-bottom: 1px solid var(--line); }
+  .intro .container { display: grid; gap: var(--space-3); justify-items: start; }
+  .intro p { color: var(--sky-muted); }
+  .back { color: var(--sky-muted); font-size: var(--text-sm); font-weight: 600; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; gap: var(--space-2); }
+  .back:hover { color: var(--sky-text); text-decoration: underline; }
+  h1 { font-size: var(--text-2xl); line-height: 1.15; text-wrap: balance; }
+  .policy { padding-block: var(--space-7) var(--space-8); }
+  .policy > * { max-width: 44rem; }
+  .policy h2 { font-size: var(--text-xl); margin: var(--space-7) 0 var(--space-3); }
+  .policy p + p, .policy ul + p, .policy p + ul { margin-top: var(--space-4); }
+  .policy ul { padding-left: 1.2rem; display: grid; gap: var(--space-3); }
+  .policy li::marker { color: var(--accent); }
+  .policy a { overflow-wrap: anywhere; }
+</style>

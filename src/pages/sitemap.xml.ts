@@ -2,11 +2,13 @@
 // /design no aparece: es una página interna con noindex.
 import type { APIRoute } from "astro";
 import { availableApps, appPath } from "../lib/apps";
+import { policies, privacyPath } from "../data/privacy";
 
 // Cada página va en pareja: inglés y español.
 const pairs = [
   { en: "/", es: "/es/" },
   ...availableApps.map((a) => ({ en: appPath(a.slug, "en"), es: appPath(a.slug, "es") })),
+  ...policies.map((p) => ({ en: privacyPath(p.slug, "en"), es: privacyPath(p.slug, "es") })),
 ];
 
 export const GET: APIRoute = ({ site }) => {
