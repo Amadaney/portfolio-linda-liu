@@ -6,6 +6,7 @@
  */
 import ThemeToggle from "../ui/ThemeToggle.astro";
 import Logo from "../ui/Logo.astro";
+import { waLink } from "../../lib/contact";
 import { useTranslations, homePath, type Lang } from "../../i18n/ui";
 
 interface Props {
@@ -31,7 +32,7 @@ const links = [
 ---
 <header class="site-header" data-header>
   <div class="container bar">
-    <a class="brand" href={homePath(lang)}><Logo size={30} />Linda Liu</a>
+    <a class="brand" href={homePath(lang)}><Logo size={30} /><span class="brand-name">Linda Liu</span></a>
     <nav aria-label={t("nav.label")}>
       <ul>
         {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
@@ -43,9 +44,20 @@ const links = [
         <span class="sr-only">{t("nav.langSwitch")}</span>
       </a>
       <ThemeToggle lang={lang} />
+      <button type="button" class="menu-btn" popovertarget="site-menu" aria-label={t("nav.menu")}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16" /></svg>
+      </button>
     </div>
   </div>
 </header>
+
+<!-- Menú del celular: popover nativo (Esc y tocar afuera lo cierran, sin JavaScript). -->
+<nav id="site-menu" class="menu" popover aria-label={t("nav.menu")}>
+  <ul>
+    {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+    <li><a class="wa" href={waLink(t("contact.msg"))} target="_blank" rel="noopener noreferrer">{t("contact.whatsapp")}<span class="sr-only"> {t("external")}</span></a></li>
+  </ul>
+</nav>
 
 <style>
   .site-header {
@@ -80,8 +92,8 @@ const links = [
     align-items: center;
     gap: 0.5rem;
   }
-  nav ul { list-style: none; padding: 0; display: flex; gap: var(--space-1); }
-  nav a, .lang {
+  .bar nav ul { list-style: none; padding: 0; display: flex; gap: var(--space-1); }
+  .bar nav a, .lang {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
@@ -94,12 +106,33 @@ const links = [
     opacity: 0.88;
     transition: opacity var(--dur-fast) ease, background-color var(--dur-fast) ease;
   }
-  nav a:hover, .lang:hover { opacity: 1; background: color-mix(in srgb, currentColor 12%, transparent); }
+  .bar nav a:hover, .lang:hover { opacity: 1; background: color-mix(in srgb, currentColor 12%, transparent); }
   .tools { display: flex; align-items: center; gap: var(--space-2); }
   .lang { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); letter-spacing: 0.06em; }
 
+  .menu-btn { display: none; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; }
+  .menu-btn svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
+  .menu {
+    position: fixed; inset: 72px var(--gutter) auto; margin: 0; width: auto;
+    padding: var(--space-3);
+    border: 1px solid var(--line); border-radius: var(--radius-lg);
+    background: var(--surface); color: var(--text);
+    box-shadow: 0 30px 80px -30px rgb(0 0 0 / 0.55);
+  }
+  .menu ul { list-style: none; padding: 0; display: grid; }
+  .menu a { display: flex; align-items: center; min-height: 48px; padding: 0 var(--space-4); border-radius: var(--radius-md); color: inherit; font-weight: 600; text-decoration: none; }
+  .menu a:hover { background: var(--surface-2); }
+  .menu .wa { margin-top: var(--space-2); justify-content: center; border-radius: var(--radius-pill); background: var(--accent); color: var(--on-accent); }
+  .menu .wa:hover { background: var(--accent); }
+
   @media (max-width: 860px) {
-    nav { display: none; }
+    .bar nav { display: none; }
+    .bar { gap: var(--space-2); }
+    .menu-btn { display: grid; }
+  }
+  @media (max-width: 350px) {
+    .brand-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   }
 </style>
 
@@ -111,4 +144,7 @@ const links = [
     update();
     window.addEventListener("scroll", update, { passive: true });
   }
+  // El menú del celular se cierra al elegir una sección.
+  const menu = document.querySelector<HTMLElement>("#site-menu");
+  menu?.addEventListener("click", (e) => { if ((e.target as HTMLElement).closest("a")) menu.hidePopover(); });
 </script>

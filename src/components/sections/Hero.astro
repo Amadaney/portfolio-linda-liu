@@ -7,6 +7,8 @@
  */
 import Button from "../ui/Button.astro";
 import profile from "../../data/profile.json";
+import services from "../../data/services.json";
+import { waLink } from "../../lib/contact";
 import { useTranslations, type Lang } from "../../i18n/ui";
 
 interface Props { lang: Lang }
@@ -14,6 +16,9 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 const { photo } = profile;
 const srcset = photo.widths.map((w) => `${photo.base}-${w}.webp ${w}w`).join(", ");
+
+// El precio sale del mismo JSON que la sección Servicios: se cambia en un solo sitio.
+const from = profile.showPrices ? services.find((s) => s.price)?.price : undefined;
 
 // Estrellas en posiciones fijas (no aleatorias: así el HTML es siempre igual).
 const stars = [
@@ -46,10 +51,11 @@ const stars = [
       </h1>
       <p class="lead" data-reveal style="transition-delay: 160ms">{t("hero.lead")}</p>
       <div class="actions on-sky" data-reveal style="transition-delay: 240ms">
-        <Button href="#projects">{t("hero.ctaProjects")} <span aria-hidden="true">↓</span></Button>
-        <Button href={profile.cv[lang]} variant="ghost" download>{t("hero.ctaCv")}</Button>
+        <Button href={waLink(t("contact.msg"))} external>{t("hero.ctaWhatsapp")}<span class="sr-only"> {t("external")}</span></Button>
+        <Button href="#projects" variant="ghost">{t("hero.ctaProjects")} <span aria-hidden="true">↓</span></Button>
       </div>
       <ul class="facts" data-reveal style="transition-delay: 320ms">
+        {from && <li><a href="#services">{t("hero.price").replace("{p}", from)}</a></li>}
         <li><span class="dot" aria-hidden="true"></span>{t("hero.timezone")}</li>
         <li>{t("hero.languages")}</li>
       </ul>
@@ -174,7 +180,9 @@ const stars = [
     color: var(--sky-muted);
     margin-bottom: var(--space-3);
   }
-  .h-line { display: block; font-size: var(--text-hero); font-weight: 400; max-width: 13ch; }
+  .h-line { display: block; font-size: var(--text-hero); font-weight: 400; max-width: 16ch; }
+  /* En una laptop baja el título se achica un poco para que el botón de WhatsApp quede a la vista. */
+  @media (min-width: 861px) { .h-line { font-size: clamp(2.75rem, min(5vw, 8.5svh), 4.75rem); } }
   h1 em { font-style: italic; font-weight: 600; color: var(--glow); white-space: nowrap; }
   .lead { margin-top: var(--space-5); font-size: var(--text-lg); color: var(--sky-muted); max-width: 36rem; }
   .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
@@ -193,6 +201,8 @@ const stars = [
     border: 1px solid rgb(255 255 255 / 0.14);
     color: var(--sky-text);
   }
+  .facts li:has(a) { padding: 0; }
+  .facts a { color: inherit; padding: 0.4rem 0.85rem; font-weight: 600; text-underline-offset: 0.25em; }
   .dot { width: 8px; height: 8px; border-radius: 50%; background: #8FE3B0; box-shadow: 0 0 0 4px rgb(143 227 176 / 0.2); }
 
   /* --- Foto en arco con el sol/luna detrás --- */
@@ -222,12 +232,18 @@ const stars = [
 
   @media (max-width: 860px) {
     .cloud { display: none; }
-    .hero { min-height: auto; padding-top: calc(68px + var(--space-6)); }
+    .hero { min-height: auto; padding-top: calc(68px + var(--space-5)); }
     .hero-grid { grid-template-columns: 1fr; gap: var(--space-7); }
-    .portrait-wrap { order: -1; width: min(62vw, 280px); justify-self: start; }
+    /* En el celular manda el texto: qué hago, precio y cómo escribirme. La foto va después. */
+    .portrait-wrap { width: min(62vw, 280px); justify-self: center; }
     .celestial { right: -22%; }
   }
   @media (max-width: 480px) {
+    .h-line { font-size: 2.5rem; }
+    .h-name { margin-bottom: var(--space-2); }
+    .lead { margin-top: var(--space-4); font-size: var(--text-base); }
+    .actions { margin-top: var(--space-5); }
     .actions :global(.btn) { flex: 1 1 100%; justify-content: center; }
+    .facts { margin-top: var(--space-5); }
   }
 </style>

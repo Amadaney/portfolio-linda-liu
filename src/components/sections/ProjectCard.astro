@@ -38,7 +38,7 @@ const txt = data[lang];
   .card-link { display: block; height: 100%; color: inherit; text-decoration: none; }
   /* El foco lo dibuja la tarjeta entera (Card ilumina el borde con :focus-within). */
   .card-link:focus-visible { outline-offset: -3px; border-radius: var(--radius-lg); }
-  .thumb { width: 100%; aspect-ratio: 1200 / 627; object-fit: cover; border-bottom: 1px solid var(--line); }
+  .thumb { width: 100%; aspect-ratio: 1200 / 627; object-fit: cover; object-position: top; border-bottom: 1px solid var(--line); }
   .thumb-empty {
     display: grid; place-items: center; padding: var(--space-5);
     background: linear-gradient(135deg, var(--accent-soft), color-mix(in srgb, var(--accent) 35%, var(--accent-soft)));

@@ -5,6 +5,7 @@ import SectionHead from "../ui/SectionHead.astro";
 import Button from "../ui/Button.astro";
 import services from "../../data/services.json";
 import profile from "../../data/profile.json";
+import { waLink } from "../../lib/contact";
 import { useTranslations, pick, type Lang } from "../../i18n/ui";
 
 interface Props { lang: Lang }
@@ -23,7 +24,7 @@ const icons: Record<string, string> = {
     <div class="intro">
       <SectionHead id="services-title" eyebrow={t("services.eyebrow")} title={t("services.title")} />
       <p class="note" data-reveal>{t("services.note")}</p>
-      <div data-reveal><Button href="#contact">{t("services.cta")}</Button></div>
+      <div data-reveal><Button href={waLink(t("services.msg"))} external>{t("services.cta")}<span class="sr-only"> {t("external")}</span></Button></div>
     </div>
 
     <ol class="list">
@@ -37,8 +38,8 @@ const icons: Record<string, string> = {
             <h3>{pick(s.title, lang)}</h3>
             <p>{pick(s.text, lang)}</p>
           </div>
-          {profile.showPrices && s.price && (
-            <span class="price">{t("services.from")} <strong>{s.price}</strong></span>
+          {profile.showPrices && (
+            <span class="price">{s.price ? <>{t("services.from")} <strong>{s.price}</strong></> : t("services.quote")}</span>
           )}
         </li>
       ))}

@@ -11,11 +11,20 @@ import SectionHead from "../ui/SectionHead.astro";
 import ProjectArt from "../ui/ProjectArt.astro";
 import ProjectModal from "../ui/ProjectModal.astro";
 import projects from "../../data/projects.json";
+import Button from "../ui/Button.astro";
+import { getProyectos, rutaProyecto, rutaProyectos } from "../../lib/proyectos";
 import { useTranslations, pick, type Lang } from "../../i18n/ui";
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
+
+// Los proyectos con caso de estudio publicado enlazan a su página (el slug es el mismo; la tesis es la excepción).
+const cases = new Set((await getProyectos()).map((p) => p.id));
+const caseHref = (slug: string) => {
+  const id = slug === "emocionau" ? "psicochat" : slug;
+  return cases.has(id) ? rutaProyecto(lang, id) : undefined;
+};
 
 // Filtro por estado: solo aparecen los botones de estados que tienen proyectos.
 const order = ["live", "demo", "progress", "thesis"] as const;
@@ -68,6 +77,7 @@ const filters = [
       </button>
       <div class="dotnav">
         <div class="dots" data-dots data-label={t("projects.goto")}></div>
+        <span class="count" aria-hidden="true" data-count data-of={t("projects.counter")}></span>
         <button type="button" class="play" data-play aria-pressed="false" data-pause-label={t("projects.pause")} data-play-label={t("projects.play")} aria-label={t("projects.pause")}>
           <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="6" width="3.5" height="12" rx="1" /><rect x="13.5" y="6" width="3.5" height="12" rx="1" /></svg>
           <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>
@@ -77,9 +87,10 @@ const filters = [
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
       </button>
     </div>
+    <p class="container all"><Button href={rutaProyectos(lang)} variant="ghost">{t("projects.allCases")} <span aria-hidden="true">→</span></Button></p>
   </div>
 
-  {projects.map((p) => <ProjectModal project={p} lang={lang} />)}
+  {projects.map((p) => <ProjectModal project={p} lang={lang} caseHref={caseHref(p.slug)} />)}
 </section>
 
 <style>
@@ -129,12 +140,13 @@ const filters = [
     overflow: hidden;
     background: #1c1722;
     isolation: isolate;
-    opacity: 0.45;
     transform: scale(0.94);
-    transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out);
+    transition: transform 600ms var(--ease-out);
   }
-  .slide.is-active .card { opacity: 1; transform: none; }
-  .thumb { position: absolute; inset: 0; z-index: -1; }
+  .slide.is-active .card { transform: none; }
+  /* Las vecinas se apagan bajando solo la foto: su texto sigue con contraste AA */
+  .thumb { position: absolute; inset: 0; z-index: -1; opacity: 0.4; transition: opacity 600ms var(--ease-out); }
+  .slide.is-active .thumb { opacity: 1; }
   .thumb img, .thumb :global(svg) { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 900ms var(--ease-out); }
   .slide.is-active .card:hover .thumb img { transform: scale(1.03); }
 
@@ -188,20 +200,15 @@ const filters = [
   .play[aria-pressed="true"] .i-play { display: block; }
 
   .dotnav { display: flex; align-items: center; gap: var(--space-3); padding: 0 0.4rem 0 1rem; min-height: 56px; border-radius: var(--radius-pill); background: color-mix(in srgb, var(--surface-2) 60%, transparent); }
-  .dots { display: flex; align-items: center; gap: 0.55rem; }
-  .dots :global(button) {
-    position: relative;
-    width: 8px; height: 8px; padding: 0;
-    border: 0; border-radius: 999px;
-    background: color-mix(in srgb, var(--text) 35%, transparent);
-    cursor: pointer;
-    overflow: hidden;
-    transition: width 500ms var(--ease-out), background-color 300ms ease;
-  }
-  /* Área de toque cómoda sin agrandar el punto */
-  .dots :global(button)::before { content: ""; position: absolute; inset: -18px -4px; }
-  .dots :global(button[aria-current="true"]) { width: 44px; background: color-mix(in srgb, var(--text) 22%, transparent); }
-  .dots :global(button i) { position: absolute; inset: 0; background: var(--text); transform-origin: left; transform: scaleX(var(--p, 0)); border-radius: inherit; }
+  .dots { display: flex; align-items: center; }
+  .count { display: none; font-size: var(--text-sm); font-weight: 600; font-variant-numeric: tabular-nums; min-width: 5ch; text-align: center; }
+  .all { display: flex; justify-content: center; margin-top: var(--space-6); }
+  /* El botón mide 24 px (mínimo cómodo para tocar); el punto que se ve es el <i>. */
+  .dots :global(button) { width: 24px; height: 24px; padding: 0; display: grid; place-items: center; border: 0; background: none; cursor: pointer; transition: width 500ms var(--ease-out); }
+  .dots :global(button[aria-current="true"]) { width: 56px; }
+  .dots :global(i) { position: relative; display: block; width: 8px; height: 8px; border-radius: 999px; background: color-mix(in srgb, var(--text) 35%, transparent); overflow: hidden; transition: width 500ms var(--ease-out); }
+  .dots :global(button[aria-current="true"] i) { width: 44px; background: color-mix(in srgb, var(--text) 22%, transparent); }
+  .dots :global(i::after) { content: ""; position: absolute; inset: 0; background: var(--text); transform-origin: left; transform: scaleX(var(--p, 0)); }
 
   /* En el celular: la captura arriba, completa, y el texto en un panel oscuro debajo */
   @media (max-width: 640px) {
@@ -209,10 +216,12 @@ const filters = [
     .thumb { position: relative; z-index: 0; aspect-ratio: 16 / 9; }
     .overlay { position: static; flex: 1; padding: var(--space-5); background: #1c1722; align-content: start; }
     .summary { -webkit-line-clamp: 3; }
-    .controls .arrow { display: none; }
+    /* Tantos puntos no caben en el celular: flechas y contador */
+    .dots { display: none; }
+    .count { display: inline; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .card { opacity: 1; transform: none; }
+    .card { transform: none; }
   }
 </style>
 
@@ -223,6 +232,7 @@ const filters = [
   const track = gallery?.querySelector<HTMLElement>("[data-carousel]");
   const dotsBox = gallery?.querySelector<HTMLElement>("[data-dots]");
   const playBtn = gallery?.querySelector<HTMLButtonElement>("[data-play]");
+  const countEl = gallery?.querySelector<HTMLElement>("[data-count]");
   const arrows = gallery?.querySelectorAll<HTMLButtonElement>("[data-dir]");
   const chips = document.querySelectorAll<HTMLButtonElement>("[data-project-filters] [data-filter]");
 
@@ -265,6 +275,7 @@ const filters = [
         b.setAttribute("aria-current", String(j === n));
         (b.querySelector("i") as HTMLElement).style.setProperty("--p", "0");
       });
+      if (countEl) countEl.textContent = `${n + 1} ${countEl.dataset.of} ${visible().length}`;
     };
 
     // La tarjeta más cercana al centro es la activa.

@@ -9,8 +9,8 @@ import Tag from "./Tag.astro";
 import ProjectArt from "./ProjectArt.astro";
 import { useTranslations, pick, type Lang } from "../../i18n/ui";
 
-interface Props { project: any; lang: Lang }
-const { project: p, lang } = Astro.props;
+interface Props { project: any; lang: Lang; /** Página del caso de estudio, si existe */ caseHref?: string }
+const { project: p, lang, caseHref } = Astro.props;
 const t = useTranslations(lang);
 const id = `project-${p.slug}`;
 ---
@@ -52,6 +52,7 @@ const id = `project-${p.slug}`;
             {t("projects.visit")} <span aria-hidden="true">↗</span><span class="sr-only"> {t("external")}</span>
           </a>
         )}
+        {caseHref && <a class="btn-link ghost" href={caseHref}>{t("projects.case")}</a>}
         {p.repo && (
           <a class="btn-link ghost" href={p.repo} target="_blank" rel="noopener noreferrer">
             {t("projects.repo")} <span aria-hidden="true">↗</span><span class="sr-only"> {t("external")}</span>

@@ -1,7 +1,7 @@
 ---
 /*
  * Post de graduación con forma de publicación de Instagram (en Sobre mí).
- * Fotos y link en src/data/graduation.json. Sin fotos = 3 tarjetas de muestra.
+ * Fotos y link en src/data/graduation.json. Sin fotos = una sola tarjeta con el birrete.
  * El corazón es solo de esta web (se guarda en el navegador): Instagram no
  * deja dar like desde otra página, por eso está el botón "Verlo en Instagram".
  */
@@ -13,7 +13,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 const photos: string[] = post.photos;
-const slides = photos.length > 0 ? photos : [null, null, null];
+const slides = photos.length > 0 ? photos : [null];
 ---
 <article class="post" aria-label={t("post.label")} data-post>
   <header class="head">
