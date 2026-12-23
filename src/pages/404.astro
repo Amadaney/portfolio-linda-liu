@@ -1,0 +1,42 @@
+---
+/* Página de error. Netlify la muestra sola en cualquier dirección que no
+   exista. Como la misma sirve para los dos idiomas, va en los dos. */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "../components/sections/SiteHeader.astro";
+import Button from "../components/ui/Button.astro";
+import Cats from "../components/cats/Cats.astro";
+import art from "../data/art.json";
+import { homePath, useTranslations, type Lang } from "../i18n/ui";
+
+const langs: Lang[] = ["en", "es"];
+---
+<BaseLayout title="404 · Linda Liu" description="Page not found · Página no encontrada" lang="en" noindex>
+  <SiteHeader lang="en" showArt={art.items.length > 0} base="/" />
+  <main id="main" class="sky">
+    <div class="container cols">
+      {langs.map((l, i) => {
+        const t = useTranslations(l);
+        const Title = i === 0 ? "h1" : "h2";
+        return (
+          <section lang={l}>
+            <Title class="title" data-cat-perch>{t("404.title")}</Title>
+            <p>{t("404.text")}</p>
+            <Button href={homePath(l)} variant={i === 0 ? "primary" : "ghost"}>{t("404.home")}</Button>
+          </section>
+        );
+      })}
+    </div>
+  </main>
+  <div id="cats-stage" aria-hidden="true"></div>
+  <Cats lang="en" />
+</BaseLayout>
+
+<style>
+  .sky { min-height: 100svh; display: grid; align-items: center; padding: calc(68px + var(--space-6)) 0 var(--space-9); background: var(--sky); color: var(--sky-text); }
+  :global([data-theme="light"]) .sky { background: linear-gradient(180deg, #2B2440 0%, #5A3F7A 60%, #835482 100%); }
+  .cols { display: grid; gap: var(--space-8); grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+  section { display: grid; gap: var(--space-4); justify-items: start; align-content: start; }
+  .title { font-size: var(--text-2xl); font-weight: 400; }
+  p { color: var(--sky-muted); max-width: 36ch; }
+  .sky :global(.ghost) { color: var(--sky-text); border-color: color-mix(in srgb, var(--sky-text) 45%, transparent); }
+</style>

@@ -30,7 +30,7 @@ const img = (base: string, w = 1120) => `${base}-${w}.webp`;
   description={pick(a.summary, lang)}
   lang={lang}
   alternates={{ en: appPath(app.slug, "en"), es: appPath(app.slug, "es") }}
-  ogImage={img(a.image)}
+  ogImage={`/og-${app.slug}.jpg`}
 >
   <div id="top"></div>
   <SiteHeader lang={lang} showArt={art.items.length > 0} base={home} altHref={appPath(app.slug, other)} />
