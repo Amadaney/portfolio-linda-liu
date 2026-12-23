@@ -1,0 +1,54 @@
+---
+/*
+ * Tarjeta de un proyecto para la lista. Solo usa tokens y los componentes
+ * base (Card, Tag), así que toma el aspecto de cualquier tema o propuesta.
+ */
+import { Image } from "astro:assets";
+import Card from "../ui/Card.astro";
+import Tag from "../ui/Tag.astro";
+import { casos, type Lang } from "../../i18n/casos";
+import { rutaProyecto, type Proyecto } from "../../lib/proyectos";
+
+interface Props { proyecto: Proyecto; lang: Lang }
+const { proyecto, lang } = Astro.props;
+const { data } = proyecto;
+const t = casos[lang];
+const txt = data[lang];
+---
+<Card interactive>
+  <a class="card-link" href={rutaProyecto(lang, proyecto.id)}>
+    {data.portada ? (
+      <Image class="thumb" src={data.portada} widths={[400, 800]} sizes="(min-width: 768px) 360px, 100vw" alt="" />
+    ) : (
+      <div class="thumb thumb-empty" aria-hidden="true"><span>{data.nombre}</span></div>
+    )}
+    <div class="body">
+      <div class="tags">
+        <Tag tone={data.tipo === "demo" ? "neutral" : "accent"}>{t.tipo[data.tipo]}</Tag>
+        {data.estado !== "en-vivo" && <Tag tone="neutral">{t.estado[data.estado]}</Tag>}
+        {!data.publicar && <Tag>{t.draft}</Tag>}
+      </div>
+      <h2>{data.nombre}</h2>
+      <p>{txt.resumen}</p>
+    </div>
+  </a>
+</Card>
+
+<style>
+  .card-link { display: block; height: 100%; color: inherit; text-decoration: none; }
+  /* El foco lo dibuja la tarjeta entera (Card ilumina el borde con :focus-within). */
+  .card-link:focus-visible { outline-offset: -3px; border-radius: var(--radius-lg); }
+  .thumb { width: 100%; aspect-ratio: 1200 / 627; object-fit: cover; border-bottom: 1px solid var(--line); }
+  .thumb-empty {
+    display: grid; place-items: center; padding: var(--space-5);
+    background: linear-gradient(135deg, var(--accent-soft), color-mix(in srgb, var(--accent) 35%, var(--accent-soft)));
+    color: var(--text);
+    font: italic 600 var(--text-xl) / 1.1 var(--font-display);
+    text-align: center;
+  }
+  :global([data-theme="dark"]) .thumb-empty { color: var(--on-accent); }
+  .body { padding: var(--space-5); display: grid; gap: var(--space-3); }
+  .tags { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  h2 { font-size: var(--text-xl); }
+  p { color: var(--muted); }
+</style>

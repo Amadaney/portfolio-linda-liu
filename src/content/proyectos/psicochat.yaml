@@ -1,0 +1,51 @@
+nombre: PsicoChat
+orden: 8
+tipo: tesis
+estado: en-vivo
+anio: 2025
+stack: [HTML, CSS, JavaScript, Firebase, OpenAI API]
+links:
+  demo: https://plataforma-de-dialogo-foro.web.app
+portada: ../../assets/proyectos/psicochat/portada.webp
+es:
+  titulo: Plataforma de bienestar emocional para estudiantes universitarios
+  resumen: >-
+    Mi tesis: un asistente de diálogo, herramientas de bienestar y un foro
+    moderado para el Departamento de Bienestar Universitario de la UNESUM.
+  contexto: Bienestar Universitario, UNESUM (Ecuador)
+  problema: >-
+    Muchos estudiantes no buscan ayuda emocional por vergüenza o porque no
+    saben a quién acudir, y el equipo de Bienestar no tenía un canal digital
+    para acompañarlos ni datos para reportar su trabajo.
+  hice:
+    - Asistente de diálogo con IA que orienta y recomienda agendar cita.
+    - "Herramientas de bienestar: respiración guiada, guías descargables y test de bienestar emocional."
+    - Foro de apoyo entre estudiantes con inicio de sesión, reportes y moderación.
+    - "Panel de administración: usuarios, publicaciones, reportes, estadísticas para directivos y exportación a Excel."
+    - Publicada en Firebase.
+  resultado: >-
+    La plataforma está en línea y fue mi proyecto de titulación como Ingeniera
+    en Tecnologías de la Información. La tesis y la plataforma son propiedad de
+    la UNESUM; aquí las muestro como trabajo de mi autoría, sin datos reales de
+    estudiantes. No sustituye a un profesional de salud mental.
+en:
+  titulo: Emotional wellbeing platform for university students
+  resumen: >-
+    My thesis: an AI dialogue assistant, wellbeing tools and a moderated forum
+    for the Student Wellbeing office at UNESUM.
+  contexto: Student Wellbeing office, UNESUM (Ecuador)
+  problema: >-
+    Many students never ask for emotional support out of shame or because they
+    don't know where to go, and the Wellbeing team had no digital channel to
+    reach them and no data to report their work.
+  hice:
+    - AI dialogue assistant that guides students and suggests booking an appointment.
+    - "Wellbeing tools: guided breathing, downloadable guides and an emotional wellbeing test."
+    - Peer support forum with sign-in, reporting and moderation.
+    - "Admin panel: users, posts, reports, stats for university leadership and Excel export."
+    - Deployed on Firebase.
+  resultado: >-
+    The platform is live and was my final degree project in Information
+    Technology Engineering. The thesis and the platform belong to UNESUM; I share
+    them here as my authored work, with no real student data. It does not replace
+    a mental health professional.

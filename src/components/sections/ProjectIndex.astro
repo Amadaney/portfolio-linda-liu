@@ -1,0 +1,55 @@
+---
+// Lista de todos los proyectos (misma para /projects y /es/proyectos).
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SiteHeader from "./SiteHeader.astro";
+import SiteFooter from "./SiteFooter.astro";
+import Cats from "../cats/Cats.astro";
+import art from "../../data/art.json";
+import { homePath } from "../../i18n/ui";
+import ProjectCard from "./ProjectCard.astro";
+import { casos, type Lang } from "../../i18n/casos";
+import { getProyectos, rutaProyectos } from "../../lib/proyectos";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = casos[lang];
+const proyectos = await getProyectos();
+const otro: Lang = lang === "es" ? "en" : "es";
+---
+<BaseLayout
+  title={`${t.indexTitle} · Linda Liu`}
+  description={t.indexLead}
+  lang={lang}
+  alternates={{ en: rutaProyectos("en"), es: rutaProyectos("es") }}
+>
+  <div id="top"></div>
+  <SiteHeader lang={lang} showArt={art.items.length > 0} base={homePath(lang)} altHref={rutaProyectos(otro)} />
+  <main id="main">
+    <section class="intro">
+      <div class="container">
+        <h1 data-cat-perch>{t.indexTitle}</h1>
+        <p class="lead">{t.indexLead}</p>
+      </div>
+    </section>
+    <ul class="container grid" role="list">
+      {proyectos.map((p) => <li><ProjectCard proyecto={p} lang={lang} /></li>)}
+    </ul>
+  </main>
+  <SiteFooter lang={lang} />
+  <div id="cats-stage" aria-hidden="true"></div>
+  <Cats lang={lang} />
+</BaseLayout>
+
+<style>
+  .intro { background: var(--sky); color: var(--sky-text); padding: calc(68px + var(--space-7)) 0 var(--space-8); }
+  :global([data-theme="light"]) .intro { background: linear-gradient(180deg, #2B2440 0%, #5A3F7A 100%); }
+  :global([data-theme="dark"]) .intro { border-bottom: 1px solid var(--line); }
+  h1 { font-size: var(--text-hero); font-weight: 400; }
+  .lead { margin-top: var(--space-4); max-width: 52ch; font-size: var(--text-lg); color: var(--sky-muted); }
+  .grid {
+    list-style: none; padding: 0; margin-block: var(--space-8) var(--space-9);
+    display: grid; gap: var(--space-5);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  }
+  .grid > li { display: grid; }
+</style>

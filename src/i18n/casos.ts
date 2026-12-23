@@ -1,0 +1,56 @@
+/*
+ * Textos fijos de las páginas de proyectos (los del contenido viven en
+ * src/content/proyectos). Mismo orden de claves en los dos idiomas.
+ */
+export type Lang = "en" | "es";
+
+export const casos = {
+  en: {
+    indexTitle: "Projects",
+    indexLead: "Demos built for small businesses, and my thesis. Each one shows the problem, what I built and what you can try.",
+    back: "All projects",
+    otherLang: "Español",
+    problem: "The problem",
+    built: "What I built",
+    stack: "Stack",
+    result: "The result",
+    screens: "Screenshots",
+    desktop: "Desktop",
+    mobile: "Mobile",
+    seeLive: "See it live",
+    seeCode: "See the code",
+    comingSoon: "Live demo coming soon",
+    next: "Next project",
+    prev: "Previous project",
+    askTitle: "Want something like this?",
+    askText: "Tell me what your business does and I'll tell you what I would build and how much it costs.",
+    askMsg: "Hi Linda, I saw {x} in your portfolio and I'd like something like it for my business.",
+    draft: "Draft · only visible in dev",
+    tipo: { cliente: "Client", demo: "Demo", tesis: "Thesis" },
+    estado: { "en-vivo": "Live", "por-publicar": "Coming soon", "en-pausa": "On hold" },
+  },
+  es: {
+    indexTitle: "Proyectos",
+    indexLead: "Demos hechas para negocios pequeños, y mi tesis. Cada una cuenta el problema, qué hice y qué puedes probar.",
+    back: "Todos los proyectos",
+    otherLang: "English",
+    problem: "El problema",
+    built: "Qué hice",
+    stack: "Tecnologías",
+    result: "El resultado",
+    screens: "Capturas",
+    desktop: "Escritorio",
+    mobile: "Celular",
+    seeLive: "Verla en vivo",
+    seeCode: "Ver el código",
+    comingSoon: "Demo en vivo muy pronto",
+    next: "Siguiente proyecto",
+    prev: "Proyecto anterior",
+    askTitle: "¿Quieres algo así?",
+    askText: "Cuéntame a qué se dedica tu negocio y te digo qué haría y cuánto cuesta.",
+    askMsg: "Hola Linda, vi {x} en tu portafolio y quiero algo así para mi negocio.",
+    draft: "Borrador · solo se ve en dev",
+    tipo: { cliente: "Cliente", demo: "Demo", tesis: "Tesis" },
+    estado: { "en-vivo": "En vivo", "por-publicar": "Muy pronto", "en-pausa": "En pausa" },
+  },
+} as const;

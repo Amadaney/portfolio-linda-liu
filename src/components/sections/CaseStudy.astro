@@ -1,0 +1,209 @@
+---
+/*
+ * Página de caso de estudio genérica: la misma plantilla para los 10
+ * proyectos y los 2 idiomas. Todo el contenido sale de la colección
+ * `proyectos`; aquí solo está la estructura (problema → qué hice → resultado
+ * → capturas). Sin colores ni medidas sueltas: solo tokens, para que funcione
+ * con cualquiera de las propuestas visuales.
+ */
+import { Image, getImage } from "astro:assets";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SiteHeader from "./SiteHeader.astro";
+import SiteFooter from "./SiteFooter.astro";
+import Cats from "../cats/Cats.astro";
+import art from "../../data/art.json";
+import { homePath, useTranslations } from "../../i18n/ui";
+import { waLink } from "../../lib/contact";
+import Button from "../ui/Button.astro";
+import Tag from "../ui/Tag.astro";
+import { casos, type Lang } from "../../i18n/casos";
+import { rutaProyecto, rutaProyectos, type Proyecto } from "../../lib/proyectos";
+
+interface Props {
+  proyecto: Proyecto;
+  lang: Lang;
+  anterior?: Proyecto;
+  siguiente?: Proyecto;
+}
+const { proyecto, lang, anterior, siguiente } = Astro.props;
+const { data } = proyecto;
+const t = casos[lang];
+const txt = data[lang];
+const otro: Lang = lang === "es" ? "en" : "es";
+const escritorio = data.capturas.filter((c) => c.formato === "escritorio");
+const ui = useTranslations(lang);
+// Imagen para compartir: la portada del caso, en JPG (WhatsApp y LinkedIn no siempre leen WebP).
+const og = data.portada && (await getImage({ src: data.portada, width: 1200, height: 630, fit: "cover", format: "jpeg" }));
+const movil = data.capturas.filter((c) => c.formato === "movil");
+---
+<BaseLayout
+  title={`${data.nombre} · ${txt.titulo.replace(/^Demo: /, "")} · Linda Liu`}
+  description={txt.resumen}
+  lang={lang}
+  noindex={!data.publicar}
+  alternates={{ en: rutaProyecto("en", proyecto.id), es: rutaProyecto("es", proyecto.id) }}
+  ogImage={og?.src}
+>
+  <div id="top"></div>
+  <SiteHeader lang={lang} showArt={art.items.length > 0} base={homePath(lang)} altHref={rutaProyecto(otro, proyecto.id)} />
+
+  <main id="main">
+    <section class="intro">
+      <div class="container intro-in">
+        <a href={rutaProyectos(lang)} class="back"><span aria-hidden="true">←</span> {t.back}</a>
+        <p class="pixel-label eyebrow">
+          {data.nombre} · {t.tipo[data.tipo]} · {data.anio}{!data.publicar && ` · ${t.draft}`}
+        </p>
+        <h1 data-cat-perch>{txt.titulo.replace(/^Demo: (.)/, (_, c) => c.toUpperCase())}</h1>
+        <p class="lead">{txt.resumen}</p>
+        <p class="context">{txt.contexto}</p>
+        <div class="actions">
+          {data.links.demo ? (
+            <Button href={data.links.demo} external>{t.seeLive} <span aria-hidden="true">↗</span><span class="sr-only"> {ui("external")}</span></Button>
+          ) : (
+            <span class="soon">{t.comingSoon}</span>
+          )}
+          {data.links.repo && <Button href={data.links.repo} variant="ghost" external>{t.seeCode} <span aria-hidden="true">↗</span><span class="sr-only"> {ui("external")}</span></Button>}
+        </div>
+      </div>
+    </section>
+
+    <figure class="container cover" data-reveal>
+      {data.portada ? (
+        <Image src={data.portada} widths={[600, 1200]} sizes="(min-width: 1168px) 1120px, 100vw" alt="" loading="eager" />
+      ) : (
+        <div class="cover-empty" aria-hidden="true"><span>{data.nombre}</span></div>
+      )}
+    </figure>
+
+    <div class="container story">
+      <div class="story-main">
+        <section data-reveal>
+          <h2>{t.problem}</h2>
+          <p>{txt.problema}</p>
+        </section>
+        <section data-reveal>
+          <h2>{t.built}</h2>
+          <ul class="built">
+            {txt.hice.map((item) => <li>{item}</li>)}
+          </ul>
+        </section>
+        <section data-reveal>
+          <h2>{t.result}</h2>
+          <p>{txt.resultado}</p>
+        </section>
+      </div>
+      <aside class="story-side" data-reveal>
+        <h2 class="pixel-label">{t.stack}</h2>
+        <ul class="stack" role="list">
+          {data.stack.map((s) => <li><Tag tone="neutral">{s}</Tag></li>)}
+        </ul>
+      </aside>
+    </div>
+
+    {data.capturas.length > 0 && (
+      <section class="container shots">
+        <h2 data-reveal>{t.screens}</h2>
+        <div class="shots-grid">
+          {escritorio.map((c) => (
+            <figure class="shot shot-desktop" data-reveal>
+              <Image src={c.src} widths={[640, 1280]} sizes="(min-width: 900px) 760px, 100vw" alt={c.alt[lang]} />
+              <figcaption>{t.desktop}</figcaption>
+            </figure>
+          ))}
+          {movil.map((c) => (
+            <figure class="shot shot-mobile" data-reveal>
+              <Image src={c.src} widths={[300, 600]} sizes="280px" alt={c.alt[lang]} />
+              <figcaption>{t.mobile}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <aside class="container ask">
+      <h2>{t.askTitle}</h2>
+      <p>{t.askText}</p>
+      <Button href={waLink(t.askMsg.replace("{x}", data.nombre))} external>{ui("contact.whatsapp")}<span class="sr-only"> {ui("external")}</span></Button>
+    </aside>
+    <nav class="container pager" aria-label={t.back}>
+      {anterior ? (
+        <a href={rutaProyecto(lang, anterior.id)} rel="prev"><span>{t.prev}</span><strong>← {anterior.data.nombre}</strong></a>
+      ) : <span />}
+      {siguiente && (
+        <a class="next" href={rutaProyecto(lang, siguiente.id)} rel="next"><span>{t.next}</span><strong>{siguiente.data.nombre} →</strong></a>
+      )}
+    </nav>
+  </main>
+  <SiteFooter lang={lang} />
+  <div id="cats-stage" aria-hidden="true"></div>
+  <Cats lang={lang} />
+</BaseLayout>
+
+<style>
+  /* Cielo arriba, igual que en las páginas de apps: la barra se lee en blanco. */
+  .intro { background: var(--sky); color: var(--sky-text); padding: calc(68px + var(--space-6)) 0 var(--space-8); }
+  :global([data-theme="light"]) .intro { background: linear-gradient(180deg, #2B2440 0%, #5A3F7A 100%); }
+  :global([data-theme="dark"]) .intro { border-bottom: 1px solid var(--line); }
+  .intro-in { display: grid; gap: var(--space-4); justify-items: start; }
+  .back { color: var(--sky-muted); font-size: var(--text-sm); font-weight: 600; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; gap: var(--space-2); }
+  .back:hover { color: var(--sky-text); text-decoration: underline; }
+  .eyebrow { color: var(--sky-muted); }
+  h1 { font-size: clamp(2.1rem, 1.4rem + 2.8vw, 3.5rem); font-weight: 400; max-width: 20ch; }
+  .lead { font-size: var(--text-lg); max-width: 56ch; color: var(--sky-muted); }
+  .context { color: var(--sky-muted); font-size: var(--text-sm); }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; margin-top: var(--space-2); }
+  .intro :global(.ghost) { color: var(--sky-text); border-color: color-mix(in srgb, var(--sky-text) 45%, transparent); }
+  .intro :global(.ghost:hover) { background: color-mix(in srgb, var(--sky-text) 10%, transparent); }
+  .intro :global(:focus-visible) { outline-color: var(--sky-text); }
+  .soon { color: var(--sky-muted); font-style: italic; }
+
+  .cover { margin-block: var(--space-7); }
+  .cover :global(img), .cover-empty {
+    width: 100%; aspect-ratio: 1200 / 627; object-fit: cover;
+    border-radius: var(--radius-lg); border: 1px solid var(--line); box-shadow: var(--shadow-card);
+  }
+  .cover-empty {
+    display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--accent-soft), color-mix(in srgb, var(--accent) 35%, var(--accent-soft)));
+    font: italic 600 var(--text-2xl) / 1.1 var(--font-display);
+    color: var(--text);
+  }
+  :global([data-theme="dark"]) .cover-empty { color: var(--on-accent); }
+
+  .story { display: grid; gap: var(--space-7); }
+  .story-main { display: grid; gap: var(--space-7); max-width: 68ch; }
+  h2 { font-size: var(--text-2xl); margin-bottom: var(--space-4); }
+  .built { padding-left: 1.2em; display: grid; gap: var(--space-3); }
+  .built li::marker { color: var(--accent); }
+  .story-side h2 { font-size: var(--text-sm); color: var(--muted); margin-bottom: var(--space-3); }
+  .stack { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  @media (min-width: 900px) {
+    .story { grid-template-columns: minmax(0, 1fr) 260px; }
+    .story-side { position: sticky; top: var(--space-6); align-self: start; }
+  }
+
+  .shots { margin-top: var(--space-9); }
+  .shots-grid { display: grid; gap: var(--space-6); align-items: start; }
+  @media (min-width: 900px) {
+    .shots-grid { grid-template-columns: minmax(0, 1fr) 280px; }
+  }
+  .shot { display: grid; gap: var(--space-2); }
+  .shot :global(img) { width: 100%; border-radius: var(--radius-md); border: 1px solid var(--line); box-shadow: var(--shadow-card); }
+  .shot-mobile { max-width: 280px; justify-self: center; }
+  figcaption { font-size: var(--text-sm); color: var(--muted); }
+
+  .pager {
+    display: flex; justify-content: space-between; gap: var(--space-4);
+    margin-top: var(--space-8); padding-block: var(--space-6) var(--space-9);
+    border-top: 1px solid var(--line);
+  }
+  .pager a { display: grid; gap: var(--space-1); text-decoration: none; color: var(--text); }
+  .pager a:hover strong { color: var(--accent); }
+  .pager span { font-size: var(--text-sm); color: var(--muted); }
+  .pager strong { font-family: var(--font-display); font-size: var(--text-xl); }
+  .pager .next { text-align: right; margin-left: auto; }
+  .ask { margin-top: var(--space-9); display: grid; gap: var(--space-3); justify-items: start; }
+  .ask h2 { margin-bottom: 0; }
+  .ask p { color: var(--muted); max-width: 52ch; margin-bottom: var(--space-2); }
+</style>

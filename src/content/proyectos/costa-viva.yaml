@@ -1,0 +1,57 @@
+nombre: Costa Viva Terrenos
+orden: 7
+tipo: demo
+estado: en-vivo
+anio: 2026
+stack: [Astro, JavaScript, CSS]
+links:
+  demo: https://costa-viva-demo.netlify.app
+  repo: https://github.com/Amadaney/inmobiliaria-costa-demo
+portada: ../../assets/proyectos/costa-viva/portada.png
+capturas:
+  - src: ../../assets/proyectos/costa-viva/escritorio.png
+    formato: escritorio
+    alt:
+      es: Portada de la inmobiliaria Costa Viva con una playa de Manabí.
+      en: Costa Viva real estate home page with a beach in Manabí.
+  - src: ../../assets/proyectos/costa-viva/movil.png
+    formato: movil
+    alt:
+      es: Costa Viva en el celular.
+      en: Costa Viva on a phone.
+es:
+  titulo: "Demo: web inmobiliaria con filtros de búsqueda"
+  resumen: >-
+    Los compradores encuentran la propiedad que buscan con filtros y escriben
+    por WhatsApp desde la ficha.
+  contexto: Inmobiliaria ficticia de terrenos en la costa de Manabí, Ecuador
+  problema: >-
+    Las inmobiliarias pequeñas publican sus terrenos en grupos y redes, donde se
+    pierden entre cientos de posts. El comprador extranjero no encuentra fotos,
+    precio ni ubicación en un solo lugar.
+  hice:
+    - Filtros por tipo, zona y precio que responden al instante.
+    - Ficha de cada propiedad con fotos, video tour y mapa.
+    - Botón de WhatsApp que menciona la propiedad exacta.
+    - Web en español e inglés para compradores de fuera.
+  resultado: >-
+    Demo en línea que puedes probar. Cada propiedad tiene su propio enlace para
+    compartir, y el mensaje de WhatsApp ya dice cuál interesa.
+en:
+  titulo: "Demo: real estate website with search filters"
+  resumen: >-
+    Buyers find the right property with filters and message the agent on
+    WhatsApp from the listing.
+  contexto: Fictional beach land agency in Manabí, Ecuador
+  problema: >-
+    Small agencies post their listings in social groups, where they get lost
+    among hundreds of posts. Buyers from abroad can't find photos, price and
+    location in one place.
+  hice:
+    - Filters by type, area and price that respond instantly.
+    - A detail view for each property with photos, video tour and map.
+    - WhatsApp button that names the exact property.
+    - Site in Spanish and English for buyers from abroad.
+  resultado: >-
+    A live demo you can try. Every listing has its own shareable link, and the
+    WhatsApp message already says which property the buyer wants.

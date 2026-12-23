@@ -36,3 +36,7 @@ _originales/
 # --- Local de Claude y bocetos con la foto provisional (no van al repo público) ---
 .claude/
 propuestas-diseno/
+
+# --- Casos de estudio que aún no se pueden mostrar (falta permiso o demo) ---
+# Este repo es público: los borradores y las notas internas se quedan en la Mac.
+src/content/borradores/

@@ -1,0 +1,58 @@
+nombre: SolMar Energía
+orden: 9
+tipo: demo
+estado: por-publicar
+anio: 2026
+stack: [Next.js, React, TypeScript, Tailwind CSS, Vitest]
+portada: ../../assets/proyectos/solmar-energia/portada.png
+capturas:
+  - src: ../../assets/proyectos/solmar-energia/escritorio.png
+    formato: escritorio
+    alt:
+      es: Portada de SolMar con un techo solar ilustrado y tarjetas de producción y batería.
+      en: SolMar home page with an illustrated solar roof and production and battery cards.
+  - src: ../../assets/proyectos/solmar-energia/movil.png
+    formato: movil
+    alt:
+      es: SolMar en el celular.
+      en: SolMar on a phone.
+es:
+  titulo: "Demo: web para instalador solar con calculadora de ahorro"
+  resumen: >-
+    El cliente pone su factura de luz y en un minuto ve cuántos paneles
+    necesita, cuánto ahorra y en cuántos años recupera la inversión.
+  contexto: Instalador solar ficticio en Manta, Ecuador
+  problema: >-
+    Un instalador solar pierde horas cotizando a mano a personas que solo
+    querían saber "más o menos cuánto cuesta". Sin un número rápido, muchos
+    interesados se van antes de escribir.
+  hice:
+    - "Calculadora al instante: factura, tipo de hogar o negocio, región y baterías para apagones."
+    - Resultado claro con paneles, metros de techo, ahorro, rango de inversión, años de retorno y CO₂ evitado.
+    - Gráfico antes/después de la factura de 12 meses, con colores revisados para daltonismo.
+    - Botón que manda la cotización ya escrita por WhatsApp.
+    - Web bilingüe español/inglés y 8 pruebas automáticas de la lógica de cálculo.
+  resultado: >-
+    Una plantilla para instaladores: se cambian tarifas, horas de sol y
+    contacto. Los cálculos son una estimación, no una cotización final.
+    Es la versión 2.0 de mi proyecto universitario de paneles solares (2025).
+en:
+  titulo: "Demo: solar installer website with a savings calculator"
+  resumen: >-
+    Homeowners enter their power bill and in a minute see how many panels they
+    need, how much they save and their payback time.
+  contexto: Fictional solar installer in Manta, Ecuador
+  problema: >-
+    Solar installers lose hours writing quotes by hand for people who only
+    wanted a rough number. Without a quick estimate, many leads leave before
+    they ever reach out.
+  hice:
+    - "Instant calculator: power bill, home or business, region and battery backup for outages."
+    - Clear result with panels, roof area, savings, investment range, payback years and CO₂ avoided.
+    - 12-month before/after bill chart, with colorblind-safe colors.
+    - A button that sends the ready-made quote on WhatsApp.
+    - Bilingual Spanish/English site and 8 automated tests for the calculation logic.
+  resultado: >-
+    A template for installers: change rates, sun hours and contact details. The
+    figures are an estimate, not a final quote.
+    It is version 2.0 of my university solar panel project (2025).

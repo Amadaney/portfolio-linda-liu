@@ -1,0 +1,60 @@
+nombre: Dulce Cacao
+orden: 3
+tipo: demo
+estado: en-vivo
+anio: 2026
+stack: [Astro, TypeScript, Preact, Supabase, CSS]
+links:
+  demo: https://dulce-cacao-demo.netlify.app
+  repo: https://github.com/Amadaney/tienda-whatsapp-demo
+portada: ../../assets/proyectos/dulce-cacao/portada.webp
+capturas:
+  - src: ../../assets/proyectos/dulce-cacao/escritorio.png
+    formato: escritorio
+    alt:
+      es: Portada de la tienda Dulce Cacao en escritorio.
+      en: Dulce Cacao shop home page on desktop.
+  - src: ../../assets/proyectos/dulce-cacao/movil.png
+    formato: movil
+    alt:
+      es: Dulce Cacao en el celular.
+      en: Dulce Cacao on a phone.
+es:
+  titulo: "Demo: tienda con pedidos por WhatsApp y panel para el dueño"
+  resumen: >-
+    El cliente arma su pedido y lo envía por WhatsApp; el dueño cambia precios,
+    fotos y promos desde su celular, sin tocar código.
+  contexto: Chocolatería ficticia, en español e inglés
+  problema: >-
+    Los negocios pequeños venden por WhatsApp, pero los pedidos llegan
+    incompletos ("¿cuánto es?", "¿qué sabores hay?") y una tienda online con
+    pasarela de pago cobra comisiones que no les alcanzan.
+  hice:
+    - Catálogo con fotos, precios y carrito que suma el total en vivo.
+    - Mensaje de pedido armado automáticamente con productos, cantidades y total.
+    - Panel del dueño con vista previa de la web real, deshacer e historial para volver atrás.
+    - Promos que empiezan y terminan solas, productos agotados y aviso de abierto o cerrado.
+    - Permisos de la base de datos con pruebas automáticas, y web en español e inglés.
+  resultado: >-
+    Demo en línea: puedes armar un pedido y también probar el panel en /panel/
+    (los cambios se quedan en tu navegador). Sirve de base para una tienda
+    pequeña real.
+en:
+  titulo: "Demo: shop with WhatsApp orders and an owner panel"
+  resumen: >-
+    Customers build an order and send it on WhatsApp; the owner changes prices,
+    photos and promos from a phone, without touching code.
+  contexto: Fictional chocolate shop, in Spanish and English
+  problema: >-
+    Small businesses sell on WhatsApp, but orders arrive incomplete ("how
+    much?", "which flavors?"), and an online store with a payment gateway
+    charges fees they can't afford.
+  hice:
+    - Catalog with photos, prices and a cart that adds up the total live.
+    - Order message built automatically with products, quantities and total.
+    - Owner panel with a live preview of the real page, undo and a history to go back to.
+    - Promos that start and end on their own, sold-out items and an open-now status.
+    - Database permissions with automated tests, and a site in Spanish and English.
+  resultado: >-
+    A live demo: build an order, and try the owner panel at /panel/ too (changes
+    stay in your browser). It is a starting point for a real small shop.

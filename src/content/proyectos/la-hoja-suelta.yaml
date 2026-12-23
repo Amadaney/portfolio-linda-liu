@@ -1,0 +1,57 @@
+nombre: La Hoja Suelta
+orden: 10
+tipo: demo
+estado: por-publicar
+anio: 2026
+stack: [Next.js, React, TypeScript, Tailwind CSS, Supabase, Vitest]
+portada: ../../assets/proyectos/la-hoja-suelta/portada.png
+capturas:
+  - src: ../../assets/proyectos/la-hoja-suelta/escritorio.png
+    formato: escritorio
+    alt:
+      es: Portada de la librería La Hoja Suelta.
+      en: La Hoja Suelta bookstore home page.
+  - src: ../../assets/proyectos/la-hoja-suelta/movil.png
+    formato: movil
+    alt:
+      es: Catálogo de La Hoja Suelta en el celular, con filtros.
+      en: La Hoja Suelta catalog on a phone, with filters.
+es:
+  titulo: "Demo: catálogo de librería con apartado por WhatsApp"
+  resumen: >-
+    Los clientes buscan por autor o género, ven qué hay en stock y mandan su
+    lista por WhatsApp para recogerla en la tienda.
+  contexto: Librería ficticia de libros en español en Los Ángeles
+  problema: >-
+    Una tienda con inventario recibe todo el día la misma pregunta: "¿lo
+    tienen?". Sin un catálogo en línea, el cliente llama, espera o se va a una
+    tienda grande.
+  hice:
+    - Catálogo con búsqueda que no se confunde con las tildes, filtros por género e idioma y orden.
+    - Aviso de stock ("Quedan 2", "Agotado", "Avísame").
+    - "Mi lista para apartar: se guarda en el navegador, suma el total y se envía por WhatsApp."
+    - Base de datos Supabase opcional con RLS de solo lectura.
+    - Web en español e inglés y 9 pruebas automáticas.
+  resultado: >-
+    Una plantilla que sirve para cualquier negocio con inventario: ferreterías,
+    farmacias, repuestos o papelerías. Es la versión 2.0 de mi primer proyecto
+    en GitHub (2024).
+en:
+  titulo: "Demo: bookstore catalog with holds on WhatsApp"
+  resumen: >-
+    Customers search by author or genre, see what's in stock and send their
+    hold list on WhatsApp for in-store pickup.
+  contexto: Fictional Spanish-language bookstore in Los Angeles
+  problema: >-
+    A store with inventory hears the same question all day: "do you have it?".
+    Without an online catalog, customers call, wait or go to a big chain.
+  hice:
+    - Accent-insensitive search, filters by genre and language, and sorting.
+    - Stock labels ("2 left", "Sold out", "Notify me").
+    - "Hold list: saved in the browser, adds up the total and goes out on WhatsApp."
+    - Optional Supabase database with read-only RLS.
+    - Site in Spanish and English, with 9 automated tests.
+  resultado: >-
+    A template for any business with inventory: hardware stores, pharmacies,
+    auto parts or stationery shops. It is version 2.0 of my first GitHub
+    project (2024).

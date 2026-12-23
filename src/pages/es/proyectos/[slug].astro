@@ -1,0 +1,17 @@
+---
+// Una página por proyecto, generada desde la colección (ver src/content/proyectos).
+import CaseStudy from "../../../components/sections/CaseStudy.astro";
+import { getProyectos, type Proyecto } from "../../../lib/proyectos";
+
+export async function getStaticPaths() {
+  const proyectos = await getProyectos();
+  return proyectos.map((proyecto, i) => ({
+    params: { slug: proyecto.id },
+    props: { proyecto, anterior: proyectos[i - 1], siguiente: proyectos[i + 1] },
+  }));
+}
+
+interface Props { proyecto: Proyecto; anterior?: Proyecto; siguiente?: Proyecto }
+const { proyecto, anterior, siguiente } = Astro.props;
+---
+<CaseStudy lang="es" proyecto={proyecto} anterior={anterior} siguiente={siguiente} />

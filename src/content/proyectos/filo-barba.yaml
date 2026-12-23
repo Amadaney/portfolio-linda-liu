@@ -1,0 +1,57 @@
+nombre: Filo & Barba
+orden: 4
+tipo: demo
+estado: en-vivo
+anio: 2026
+stack: [Astro, TypeScript, CSS]
+links:
+  demo: https://filo-barba-demo.netlify.app
+  repo: https://github.com/Amadaney/barberia-demo
+portada: ../../assets/proyectos/filo-barba/portada.png
+capturas:
+  - src: ../../assets/proyectos/filo-barba/escritorio.png
+    formato: escritorio
+    alt:
+      es: Portada de la barbería Filo & Barba con una silla de barbero antigua.
+      en: Filo & Barba home page with a vintage barber chair.
+  - src: ../../assets/proyectos/filo-barba/movil.png
+    formato: movil
+    alt:
+      es: Filo & Barba en el celular.
+      en: Filo & Barba on a phone.
+es:
+  titulo: "Demo: web para barbería con reservas por WhatsApp"
+  resumen: >-
+    El cliente elige servicio, barbero y hora en 3 pasos y al barbero le llega
+    el mensaje listo en WhatsApp.
+  contexto: Barbería ficticia en Queens, Nueva York
+  problema: >-
+    Una barbería con pocas manos no puede contestar el teléfono mientras corta.
+    Se pierden citas, quedan huecos en la agenda y los clientes no saben
+    precios ni horarios antes de llegar.
+  hice:
+    - Reserva en 3 pasos (servicio, barbero y hora) que termina en un mensaje de WhatsApp.
+    - Precios, barberos, galería de trabajos y preguntas frecuentes a la vista.
+    - Web en inglés y español, como se habla en el barrio.
+    - Pruebas automáticas del flujo de reserva.
+  resultado: >-
+    Demo en línea que puedes probar. El mensaje llega con servicio, barbero y
+    hora, así que al barbero solo le queda confirmar.
+en:
+  titulo: "Demo: barbershop website with WhatsApp booking"
+  resumen: >-
+    Clients pick a service, barber and time in 3 steps, and the barber gets a
+    ready-made WhatsApp message.
+  contexto: Fictional barbershop in Queens, New York
+  problema: >-
+    A small barbershop can't answer the phone while cutting hair. Bookings get
+    lost, the schedule has gaps and clients don't know prices or hours before
+    they show up.
+  hice:
+    - 3-step booking (service, barber, time) that ends in a WhatsApp message.
+    - Prices, barbers, a work gallery and FAQ up front.
+    - Site in English and Spanish, the way the neighborhood talks.
+    - Automated tests for the booking flow.
+  resultado: >-
+    A live demo you can try. The message arrives with service, barber and time,
+    so the barber only has to confirm.

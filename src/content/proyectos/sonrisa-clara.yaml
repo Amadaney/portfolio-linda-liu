@@ -1,0 +1,57 @@
+nombre: Sonrisa Clara Dental
+orden: 6
+tipo: demo
+estado: en-vivo
+anio: 2026
+stack: [Astro, TypeScript, CSS]
+links:
+  demo: https://sonrisa-clara-demo.netlify.app
+  repo: https://github.com/Amadaney/clinica-dental-demo
+portada: ../../assets/proyectos/sonrisa-clara/portada.png
+capturas:
+  - src: ../../assets/proyectos/sonrisa-clara/escritorio.png
+    formato: escritorio
+    alt:
+      es: Portada de la clínica Sonrisa Clara.
+      en: Sonrisa Clara dental office home page.
+  - src: ../../assets/proyectos/sonrisa-clara/movil.png
+    formato: movil
+    alt:
+      es: Sonrisa Clara en el celular.
+      en: Sonrisa Clara on a phone.
+es:
+  titulo: "Demo: web bilingüe para clínica dental"
+  resumen: >-
+    Los pacientes piden cita en inglés o español y ven qué seguros se aceptan
+    antes de llamar.
+  contexto: Clínica dental ficticia en Houston, Texas
+  problema: >-
+    En una clínica con pacientes hispanos, la recepción pasa el día contestando
+    las mismas preguntas: si aceptan su seguro, qué hacer en una emergencia y
+    cuándo hay cita.
+  hice:
+    - Solicitud de cita con formulario sencillo, en inglés y español.
+    - Lista de seguros aceptados a la vista, antes de llamar.
+    - Servicios, doctores y aviso de emergencias en la portada.
+    - Diseño claro y accesible, pensado para personas de todas las edades.
+  resultado: >-
+    Demo en línea que puedes probar. Las preguntas que más se repiten en
+    recepción (seguros, emergencias, citas) se responden en la misma página.
+en:
+  titulo: "Demo: bilingual website for a dental office"
+  resumen: >-
+    Patients request a visit in English or Spanish and check accepted insurance
+    before calling.
+  contexto: Fictional dental office in Houston, Texas
+  problema: >-
+    At an office with many Hispanic patients, the front desk spends the day on
+    the same questions: do you take my insurance, what do I do in an emergency,
+    when is there an opening.
+  hice:
+    - Visit request with a simple form, in English and Spanish.
+    - Accepted insurance plans listed up front, before calling.
+    - Services, dentists and emergency contact on the home page.
+    - Clear, accessible design for patients of every age.
+  resultado: >-
+    A live demo you can try. The questions a front desk hears most (insurance,
+    emergencies, openings) are answered on the page itself.

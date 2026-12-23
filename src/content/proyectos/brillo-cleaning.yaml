@@ -1,0 +1,56 @@
+nombre: Brillo Cleaning Co.
+orden: 5
+tipo: demo
+estado: en-vivo
+anio: 2026
+stack: [Astro, JavaScript, CSS, Vitest]
+links:
+  demo: https://brillo-cleaning-demo.netlify.app
+  repo: https://github.com/Amadaney/limpieza-demo
+portada: ../../assets/proyectos/brillo-cleaning/portada.png
+capturas:
+  - src: ../../assets/proyectos/brillo-cleaning/escritorio.png
+    formato: escritorio
+    alt:
+      es: Portada de Brillo Cleaning con el cotizador.
+      en: Brillo Cleaning home page with the quote tool.
+  - src: ../../assets/proyectos/brillo-cleaning/movil.png
+    formato: movil
+    alt:
+      es: Brillo Cleaning en el celular.
+      en: Brillo Cleaning on a phone.
+es:
+  titulo: "Demo: web de limpieza con cotizador instantáneo"
+  resumen: >-
+    El cliente ve el precio en segundos y reserva por WhatsApp con todos los
+    detalles, sin idas y vueltas.
+  contexto: Empresa de limpieza ficticia en Charlotte, Carolina del Norte
+  problema: >-
+    Cotizar una limpieza por mensaje toma muchas preguntas (cuartos, baños,
+    tipo de limpieza, extras). El cliente se cansa y contrata al primero que le
+    da un precio.
+  hice:
+    - Cotizador que da el precio al instante según cuartos, baños, tipo de limpieza y extras.
+    - Reserva por WhatsApp con todos los datos ya escritos.
+    - Web en inglés y español.
+    - 20 pruebas automáticas con Vitest para que el precio siempre salga bien.
+  resultado: >-
+    Demo en línea que puedes probar. El precio cambia al instante mientras
+    eliges, y el mensaje de WhatsApp sale con todos los datos de la reserva.
+en:
+  titulo: "Demo: cleaning company website with an instant quote"
+  resumen: >-
+    Customers see a price in seconds and book on WhatsApp with every detail
+    filled in, no back and forth.
+  contexto: Fictional cleaning company in Charlotte, North Carolina
+  problema: >-
+    Quoting a cleaning by text takes many questions (bedrooms, bathrooms, type
+    of clean, extras). Customers get tired and hire whoever answers first.
+  hice:
+    - Quote tool that prices the job instantly from bedrooms, bathrooms, cleaning type and extras.
+    - WhatsApp booking with every detail already written.
+    - Site in English and Spanish.
+    - 20 automated tests with Vitest so the price is always right.
+  resultado: >-
+    A live demo you can try. The price updates as you choose, and the WhatsApp
+    message goes out with every booking detail.
