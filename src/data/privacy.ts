@@ -1,12 +1,12 @@
 /*
  * Políticas de privacidad: una por app (Life 2027 y las MicroApps con Google).
  * Lo común está en components/Privacy.astro; aquí va solo lo que cambia.
- * Cada frase sale de revisar el código de la app (20 dic 2026). Si una app
+ * Cada frase sale de revisar el código de la app (22 dic 2026). Si una app
  * guarda algo nuevo, pide otro permiso o suma un servicio, cambia esto primero.
  */
 export const contactEmail = "linliu.dev@gmail.com";
 /** Fecha de publicación. Cámbiala cada vez que cambie el texto. */
-export const updated = "2026-12-21";
+export const updated = "2026-12-22";
 
 type Bi<T = string> = { en: T; es: T };
 export interface Policy {
@@ -20,6 +20,10 @@ export interface Policy {
   browser: Bi;
   /** Cómo borrar lo del navegador */
   erase: Bi;
+  /** La app guarda el enlace a la foto de perfil de Google (campo `foto` en su google.ts) */
+  googlePhoto?: boolean;
+  /** Carga sus letras desde Google Fonts (enlace en su index.html) */
+  googleFonts?: boolean;
   /** Otros servicios, además de Google y Netlify */
   extra?: Bi<{ title: string; items: string[] }>;
 }
@@ -28,6 +32,7 @@ export const policies: Policy[] = [
   {
     slug: "life-2027",
     name: "Life 2027",
+    googleFonts: true,
     content: {
       es: "tus hábitos y registro diario (sueño, ejercicio, pasos, ánimo y notas), tu dinero (movimientos, cuentas, saldos y categorías), tus metas, cursos y postulaciones de trabajo.",
       en: "your habits and daily log (sleep, exercise, steps, mood and notes), your money (transactions, accounts, balances and categories), your goals, courses and job applications.",
@@ -61,8 +66,8 @@ export const policies: Policy[] = [
       en: "Your data and settings are kept in your browser (localStorage). If you turn on AI, your key is also stored only there and is not included in the Drive copy.",
     },
     erase: {
-      es: "Para borrar tu inventario del navegador, usa “Borrar todo” en Ajustes. Para quitarlo todo, incluidos los ajustes y la clave de IA, borra los datos de este sitio en tu navegador.",
-      en: "To delete your inventory from the browser, use “Borrar todo” (delete all) in Settings. To remove everything, including settings and the AI key, clear this site's data in your browser.",
+      es: "Para borrar del navegador tu inventario, los ajustes, la clave de IA y la cuenta recordada, usa “Borrar todos mis datos” en Ajustes. También puedes borrar los datos de este sitio en tu navegador.",
+      en: "To delete your inventory, settings, AI key and remembered account from the browser, use “Borrar todos mis datos” (delete all my data) in Settings. You can also clear this site's data in your browser.",
     },
     extra: {
       es: {
@@ -88,6 +93,8 @@ export const policies: Policy[] = [
   {
     slug: "mis-pasatiempos",
     name: "Mis pasatiempos",
+    googleFonts: true,
+    googlePhoto: true,
     content: {
       es: "tus pasatiempos, metas semanales, sesiones (fecha, minutos, avances, notas y cómo te sentiste) y las fotos que agregues.",
       en: "your hobbies, weekly goals, sessions (date, minutes, progress, notes and how you felt) and any photos you add.",
@@ -108,6 +115,8 @@ export const policies: Policy[] = [
   {
     slug: "mis-mascotas",
     name: "Mis mascotas",
+    googleFonts: true,
+    googlePhoto: true,
     content: {
       es: "los datos de tus mascotas (nombre, raza, nacimiento, chip, comida y alergias), sus vacunas, visitas al veterinario, medicinas, peso, costos y notas, y las fotos que agregues.",
       en: "your pets' details (name, breed, birth date, chip, food and allergies), their vaccines, vet visits, medicines, weight, costs and notes, and any photos you add.",
