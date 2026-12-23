@@ -17,6 +17,7 @@
     const b = blocks.find(el => { const r = el.getBoundingClientRect(); return r.top <= y && r.bottom > y; });
     nav.classList.toggle('on-paper', !!b && (b.classList.contains('paper') || b.classList.contains('red')));
     nav.classList.toggle('on-red', !!b && b.classList.contains('red'));
+    nav.classList.toggle('is-scrolled', scrollY > 24);
   };
   addEventListener('scroll', navColor, { passive: true }); navColor();
 

@@ -65,9 +65,13 @@ button{cursor:pointer;background:none;border:0}
 .nav{position:fixed;top:var(--f);left:var(--f);right:var(--f);z-index:60;display:flex;justify-content:space-between;align-items:center;padding:16px var(--g);pointer-events:none;color:var(--paper);transition:color .3s}
 .nav>*{pointer-events:auto}
 .nav.on-paper{color:var(--ink)}
-.logo{display:flex;align-items:center;gap:9px;font-weight:900;font-stretch:125%;font-size:24px;letter-spacing:-.05em;text-decoration:none;min-height:44px}
+.logo{display:flex;align-items:center;gap:9px;transition:background .3s,color .3s;font-weight:900;font-stretch:125%;font-size:24px;letter-spacing:-.05em;text-decoration:none;min-height:44px}
 .logo i{width:12px;height:12px;border-radius:50%;background:var(--red)}
 .logo small{font-family:"Mono",monospace;font-size:11px;font-weight:400;letter-spacing:.02em;opacity:.65;margin-left:6px}
+/* Al bajar, el logo va en su propia placa (como los botones del menú): así ningún texto se le encima */
+.nav.is-scrolled .logo{padding:0 14px;margin-left:-14px;border-radius:12px;background:var(--paper);color:var(--ink)}
+.nav.is-scrolled.on-paper .logo{background:var(--ink);color:var(--paper)}
+.nav.is-scrolled.on-red .logo i{background:var(--red)}
 .menu{display:flex;gap:6px}
 .menu a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;background:var(--paper);color:var(--ink);font-weight:700;font-size:14px;font-stretch:110%;text-decoration:none;transition:background .25s,color .25s,transform .3s var(--ease)}
 .menu a:hover{transform:translateY(-1px)}
