@@ -34,20 +34,20 @@ export const policies: Policy[] = [
     name: "Life 2027",
     googleFonts: true,
     content: {
-      es: "tus hábitos y registro diario (sueño, ejercicio, pasos, ánimo y notas), tu dinero (movimientos, cuentas, saldos y categorías), tus metas, cursos y postulaciones de trabajo.",
-      en: "your habits and daily log (sleep, exercise, steps, mood and notes), your money (transactions, accounts, balances and categories), your goals, courses and job applications.",
+      es: "tus hábitos y registro diario (sueño, ejercicio, pasos, ánimo y notas), tu dinero (movimientos, cuentas, saldos, categorías y topes de gasto), tus metas, cursos y postulaciones de trabajo.",
+      en: "your habits and daily log (sleep, exercise, steps, mood and notes), your money (transactions, accounts, balances, categories and spending limits), your goals, courses and job applications.",
     },
     drive: {
-      es: "Con tu permiso, la app crea la carpeta “Life 2027” y la hoja “Life 2027 · Mis datos” en tu propio Google Drive. Ahí se guardan tu dinero y tu registro diario. Tus metas, cursos y postulaciones se quedan en tu navegador.",
-      en: "With your permission, the app creates a “Life 2027” folder and a “Life 2027 · Mis datos” spreadsheet in your own Google Drive. Your money and daily log are saved there. Your goals, courses and job applications stay in your browser.",
+      es: "Con tu permiso, la app crea la carpeta “Life 2027” y la hoja “Life 2027 · Mis datos” en tu propio Google Drive. Ahí se guardan tus movimientos, cuentas y saldos, y tu registro diario. Cada movimiento lleva en la columna “Nota” un código interno para no anotarlo dos veces. Tus topes por categoría, metas, cursos y postulaciones se quedan solo en tu navegador.",
+      en: "With your permission, the app creates a “Life 2027” folder and a “Life 2027 · Mis datos” spreadsheet in your own Google Drive. Your transactions, accounts and balances, and your daily log are saved there. Each transaction carries an internal code in the “Nota” (note) column so it is not added twice. Your spending limits per category, goals, courses and job applications stay only in your browser.",
     },
     browser: {
-      es: "Una copia de lo que anotas y tus ajustes se guardan en tu navegador (localStorage), para que la app funcione también sin internet.",
-      en: "A copy of what you enter and your settings are kept in your browser (localStorage), so the app also works offline.",
+      es: "Una copia de lo que anotas y tus ajustes se guardan en tu navegador (localStorage), para que la app funcione también sin internet. Si conectas Google, también se guarda ahí cómo estaba tu registro diario en la hoja la última vez que se leyó, para saber qué falta sincronizar.",
+      en: "A copy of what you enter and your settings are kept in your browser (localStorage), so the app also works offline. If you connect Google, it also keeps there how your daily log looked in the spreadsheet the last time it was read, to know what still needs syncing.",
     },
     erase: {
-      es: "Para borrar lo guardado en el navegador, usa “Borrar y empezar de cero” en Ajustes. Para quitarlo todo, incluidos los ajustes, borra los datos de este sitio en tu navegador.",
-      en: "To delete what is stored in the browser, use “Borrar y empezar de cero” (erase and start over) in Settings. To remove everything, including settings, clear this site's data in your browser.",
+      es: "En Ajustes, “Borrar todos mis datos” borra del navegador lo que anotaste, tus ajustes, la copia para sincronizar y la cuenta recordada. Si en ese momento tienes la sesión de Google abierta, también le quita a la app el permiso. No borra tus archivos de Google Drive. “Borrar y empezar de cero” borra solo lo que anotaste: deja tus ajustes, tu cuenta y la copia para sincronizar.",
+      en: "In Settings, “Borrar todos mis datos” (delete all my data) deletes from the browser what you entered, your settings, the sync copy and the remembered account. If your Google session is open at that moment, it also removes the app's permission. It does not delete your Google Drive files. “Borrar y empezar de cero” (erase and start over) deletes only what you entered: it keeps your settings, your account and the sync copy.",
     },
   },
   {

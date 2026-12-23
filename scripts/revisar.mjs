@@ -25,6 +25,12 @@ for (const f of archivos.filter((f) => /^(demos|app)\//.test(f) && f.endsWith(".
   }
 }
 
+// Google revoca el permiso en oauth2.googleapis.com. Si la CSP de la app lo bloquea, falla sin avisar.
+for (const f of archivos.filter((f) => /^app\/.*\.html$/.test(f))) {
+  const csp = leer(f).match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)?.[1];
+  if (csp?.includes("accounts.google.com") && !/connect-src[^;]*oauth2\.googleapis\.com/.test(csp)) fallos.push(`${f}: a su CSP le falta https://oauth2.googleapis.com en connect-src`);
+}
+
 const existe = (url) => {
   const p = path.join(dist, decodeURIComponent(url));
   return url.endsWith("/") ? existsSync(path.join(p, "index.html")) : existsSync(p);
