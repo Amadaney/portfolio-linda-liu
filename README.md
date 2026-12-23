@@ -5,7 +5,8 @@ trayectoria. Sitio **estático** hecho con [Astro](https://astro.build), publica
 en Netlify. Incluye a **Daemon** y **Crystal**, dos gatitos en pixel art que
 pasean por la página. 🐈‍⬛🐈
 
-> Estado: **Fase 0 — Preparación**. Todavía no hay diseño ni contenido.
+> En línea: <https://linda-liu-portfolio.netlify.app>. Netlify publica la rama
+> **`apps-microapps`** con cada push.
 
 ---
 
@@ -27,7 +28,12 @@ Otros comandos:
 | Comando           | Qué hace                                                        |
 | :---------------- | :-------------------------------------------------------------- |
 | `npm run build`   | Genera el sitio final en `dist/` (lo mismo que hará Netlify).   |
-| `npm run preview` | Sirve `dist/` localmente para revisar el build antes de publicar. |
+| `npm run servir`  | Sirve `dist/` en <http://127.0.0.1:4355> con las mismas cabeceras que Netlify (CSP incluida). Úsalo antes de publicar. |
+| `npm run check`   | Revisa `dist/`: enlaces rotos, borradores o datos que no deben salir y los hashes de la CSP. |
+| `npm run check:contrast` | Revisa el contraste de los colores en sol y luna. |
+
+Las páginas de trabajo `/design/` y `/gatos/` solo existen con `npm run dev`
+(viven en `src/dev/`); no se publican.
 
 ## Estructura de carpetas
 
@@ -36,7 +42,7 @@ public/              Archivos que se sirven tal cual, sin procesar
 ├── fonts/           Fuentes autoalojadas (máx. 2 familias)
 ├── sprites/         Sprite sheets de Daemon y Crystal (PNG pixel art)
 ├── images/          Imágenes ya optimizadas (WebP)
-└── cv/              CV público en PDF (EN y ES, sin teléfono)
+└── cv/              CV público en PDF (EN y ES)
 src/
 ├── pages/           Cada archivo = una URL. index.astro → "/", es/ → "/es/"
 ├── layouts/         Esqueleto HTML común (head, SEO, tema)
@@ -45,6 +51,8 @@ src/
 │   ├── ui/          Piezas reutilizables (botón, tarjeta, modal, carrusel)
 │   └── cats/        Lógica y estilos de los gatitos
 ├── data/            Contenido en JSON: proyectos, arte, enlaces, perfil
+├── content/         Casos de estudio (un YAML por proyecto)
+├── dev/             Páginas que solo se ven en desarrollo
 ├── i18n/            Textos de la interfaz en inglés y español
 ├── lib/             Funciones de ayuda en JavaScript
 └── styles/          tokens.css, themes.css, global.css, motion.css
@@ -59,36 +67,34 @@ No hay panel de administración (decisión de la Fase 0: el sitio cambia poco y
 así evitamos login, base de datos y riesgos de seguridad). Para agregar un
 proyecto, un certificado o un dibujo:
 
-1. Agrega la imagen optimizada en `public/images/...`.
-2. Agrega una entrada en el JSON correspondiente dentro de `src/data/`.
-3. Haz commit en una rama nueva, abre un Pull Request y fusiónalo. Netlify
-   publica solo.
-
-_(Los pasos exactos se documentarán en la Fase 2, cuando existan los JSON.)_
-
-## Publicación
-
-Netlify se conecta al repositorio de GitHub y publica automáticamente cada vez
-que se fusiona algo en `main`. La configuración se hará en la Fase 5.
+- **Proyecto de la portada:** imagen en `public/images/projects/` y entrada en
+  `src/data/projects.json`.
+- **Precio de un servicio:** `price` en `src/data/services.json`. El precio de
+  la portada sale de ahí. Sin precio se muestra "Según tu caso".
+- **Caso de estudio:** `src/content/proyectos/<slug>.yaml` y sus capturas en
+  `src/assets/proyectos/<slug>/`. El `<slug>` es la URL. Copia la forma de
+  `dulce-cacao.yaml`.
+- **Borradores** (sin permiso del cliente todavía): `src/content/borradores/`.
+  Git los ignora porque **este repositorio es público**; se ven solo con
+  `npm run dev`. Haz tú la copia de seguridad.
+- **Imagen para compartir:** `public/og-en.jpg`, `og-es.jpg` y
+  `og-life-2027.jpg` (1200 × 630, JPG).
+- **Política de privacidad de una app:** `src/data/privacy.ts`. Cámbiala junto
+  con la app, no después.
 
 ## Seguridad
 
 - El sitio no tiene backend ni secretos: no hay claves de API que proteger.
 - Aun así, `.gitignore` bloquea `.env`, llaves y archivos de credenciales desde
   el primer commit.
+- **CSP:** Astro calcula la de sus páginas (`astro.config.mjs`); la de cada demo
+  está en `netlify.toml`. Si una demo o app nueva usa un servicio externo, hay
+  que sumarlo ahí o el navegador lo bloquea.
+- El sitio no usa cookies, analítica ni letras de terceros. En el navegador solo
+  recuerda el tema, los gatitos y el "me gusta". Si eso cambia, hará falta una
+  política propia.
 - Si alguna vez se sube un secreto real por error: **rotarlo** (revocarlo y
   crear uno nuevo). Borrarlo del repo no basta, porque queda en el historial.
-
-## Fases
-
-| Fase | Contenido                                                     | Estado     |
-| :--: | :------------------------------------------------------------ | :--------- |
-| 0    | Preparación: repo, estructura, README                         | En curso   |
-| 1    | Sistema de diseño: tokens, tema sol/luna, tipografía          | Pendiente  |
-| 2    | Landing bilingüe con contenido real + CV ATS (EN/ES)          | Pendiente  |
-| 3    | Daemon y Crystal                                              | Pendiente  |
-| 4    | Pulido: rendimiento, accesibilidad, SEO, cabeceras            | Pendiente  |
-| 5    | Publicación en Netlify y dominio                              | Pendiente  |
 
 ## Apps y MicroApps
 
