@@ -179,6 +179,51 @@
     }
   },
   {
+    "slug": "miga-y-lena",
+    "name": "Miga y Leña",
+    "status": "demo",
+    "tag": {
+      "en": "Demo",
+      "es": "Demo"
+    },
+    "kind": {
+      "en": "Bakery · owner panel",
+      "es": "Panadería · panel para el dueño"
+    },
+    "summary": {
+      "en": "Tap a loaf on the table and it joins your WhatsApp order. The owner decides what comes out of the oven each day.",
+      "es": "Tocas un pan de la mesa y se suma a tu pedido de WhatsApp. El dueño decide qué sale del horno cada día."
+    },
+    "details": {
+      "en": [
+        "The bread table is the shop: each loaf shows its price and is added with one tap.",
+        "Today's bread by day and time, without offering days the bakery is closed.",
+        "Custom cakes: pick size and flavor, and see your message written on the cake.",
+        "Owner panel at /panel/ with \"sold out today\" (it comes back by itself tomorrow), live preview, undo and history. In this demo, changes stay in your browser."
+      ],
+      "es": [
+        "La mesa de panes es la tienda: cada pan muestra su precio y se agrega con un toque.",
+        "Pan del día según la fecha y la hora, sin ofrecer días en que la panadería cierra.",
+        "Tortas por encargo: eliges tamaño y sabor, y ves tu mensaje escrito sobre la torta.",
+        "Panel del dueño en /panel/ con \"se acabó hoy\" (mañana vuelve solo), vista previa en vivo, deshacer e historial. En esta demo, los cambios se quedan en tu navegador."
+      ]
+    },
+    "stack": [
+      "Astro",
+      "TypeScript",
+      "Preact",
+      "Supabase",
+      "CSS"
+    ],
+    "site": "https://miga-y-lena-demo.netlify.app",
+    "repo": "https://github.com/Amadaney/panaderia-demo",
+    "image": "/images/projects/miga-y-lena",
+    "note": {
+      "en": "Fictional business made as a reusable template. Phone, prices and hours are examples.",
+      "es": "Negocio ficticio hecho como plantilla reutilizable. Teléfono, precios y horarios son de ejemplo."
+    }
+  },
+  {
     "slug": "costa-viva",
     "name": "Costa Viva Terrenos",
     "status": "demo",

@@ -1,0 +1,60 @@
+nombre: Miga y Leña
+orden: 3.5 # justo después de Dulce Cacao
+tipo: demo
+estado: en-vivo
+anio: 2026
+stack: [Astro, TypeScript, Preact, Supabase, CSS]
+links:
+  demo: https://miga-y-lena-demo.netlify.app
+  repo: https://github.com/Amadaney/panaderia-demo
+portada: ../../assets/proyectos/miga-y-lena/portada.webp
+capturas:
+  - src: ../../assets/proyectos/miga-y-lena/escritorio.webp
+    formato: escritorio
+    alt:
+      es: Portada de Miga y Leña en escritorio, con los panes sobre una mesa azul.
+      en: Miga y Leña home page on desktop, with loaves on a blue table.
+  - src: ../../assets/proyectos/miga-y-lena/movil.webp
+    formato: movil
+    alt:
+      es: Miga y Leña en el celular.
+      en: Miga y Leña on a phone.
+es:
+  titulo: "Demo: panadería con pan del día y tortas por encargo"
+  resumen: >-
+    El cliente aparta el pan que sale hoy o encarga una torta por WhatsApp; el
+    dueño marca "se acabó" desde su celular.
+  contexto: Panadería ficticia en Cuenca, en español e inglés
+  problema: >-
+    En una panadería el surtido cambia cada día y a cada hora. La gente
+    pregunta por chat qué pan hay, llega cuando ya se acabó, y los encargos de
+    tortas llegan sin tamaño, sabor o fecha.
+  hice:
+    - Mesa de panes vista desde arriba, donde cada pan se agrega al pedido con un toque.
+    - Pan del día según la fecha y la hora en que sale del horno, sin ofrecer días cerrados.
+    - Encargo de tortas con tamaño, sabor y el mensaje escrito sobre la torta mientras lo escribes.
+    - Panel del dueño con "se acabó hoy" (mañana vuelve solo), vista previa, deshacer e historial.
+    - Aviso si dos personas publican a la vez, para que nadie pise los cambios del otro.
+  resultado: >-
+    Demo en línea: puedes armar un pedido y también probar el panel en /panel/
+    (los cambios se quedan en tu navegador). Sirve de base para una panadería o
+    pastelería real.
+en:
+  titulo: "Demo: bakery with daily bread and custom cakes"
+  resumen: >-
+    Customers set aside today's bread or order a cake on WhatsApp; the owner
+    marks "sold out" from a phone.
+  contexto: Fictional bakery in Cuenca, Ecuador, in Spanish and English
+  problema: >-
+    A bakery's stock changes by the day and by the hour. People ask on chat
+    what bread there is, arrive after it sold out, and cake orders come in
+    without a size, flavor or date.
+  hice:
+    - Bread table seen from above, where one tap adds a loaf to the order.
+    - Today's bread by date and oven time, without offering days the bakery is closed.
+    - Cake orders with size, flavor and the message shown on the cake as you type.
+    - Owner panel with "sold out today" (back by itself tomorrow), live preview, undo and history.
+    - A warning when two people publish at once, so nobody overwrites the other.
+  resultado: >-
+    A live demo: build an order, and try the owner panel at /panel/ too (changes
+    stay in your browser). It is a starting point for a real bakery.
